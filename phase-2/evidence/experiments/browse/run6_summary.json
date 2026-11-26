@@ -1,0 +1,22 @@
+{
+  "experiment": "browse",
+  "run": 6,
+  "finished_at": "2026-11-25T11:39:21.979149+00:00",
+  "rate_per_s": 200,
+  "warmup_s": 30,
+  "duration_s": 60,
+  "seatmap": {
+    "requests": 12000,
+    "outcomes": {
+      "ok": 12000
+    },
+    "error_rate": 0.0,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "p50": 4.09,
+      "p95": 7.91,
+      "p99": 10.31,
+      "max": 33.53
+    }
+  }
+}

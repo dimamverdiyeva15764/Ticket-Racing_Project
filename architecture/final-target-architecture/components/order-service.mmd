@@ -1,0 +1,35 @@
+%% C4 Level 3 - order-service components - TARGET STATE
+flowchart TB
+    nginx["NGINX"]
+    subgraph OS["order-service container (one of two identical replicas)"]
+        routers["API routers<br/>auth.py, orders.py, kv.py, admin.py<br/>validation, request_id"]
+        authm["Auth module<br/>bcrypt, JWT HS256, roles"]
+        idem["Idempotency guard<br/>idempotency_keys table:<br/>store / replay response"]
+        adm["Admission control<br/>polls queue depth + outbox backlog;<br/>429 above high-water mark"]
+        kv["KV module<br/>namespaced PUT / GET / DELETE,<br/>If-Match versions"]
+        orch["Saga orchestrator<br/>transition table, validator,<br/>command builder"]
+        rec["Saga recovery loop<br/>every 1 s: sagas WHERE next_action_at <= now()"]
+        inbox["Inbox consumer<br/>order.saga-replies, order.saga-events;<br/>dedup by message_id; ack after commit"]
+        outbox["Outbox relay<br/>woken after commit + 500 ms poll;<br/>publisher confirms"]
+        dal["Data access: run_txn<br/>serializable, 40001 retry x5,<br/>40003 -> OutcomeUnknown"]
+        met["/metrics<br/>prometheus-client"]
+    end
+    db[("orders_db")]
+    mq["RabbitMQ"]
+
+    nginx -->|"HTTP"| routers
+    routers --> authm
+    routers --> idem
+    routers --> adm
+    routers --> kv
+    idem -->|"new order: start Saga"| orch
+    orch --> dal
+    rec --> orch
+    inbox -->|"reply / event"| orch
+    kv --> dal
+    authm --> dal
+    dal -->|"SQL"| db
+    outbox -->|"SELECT unsent outbox rows"| db
+    outbox -.->|"AMQP publish"| mq
+    mq -.->|"AMQP deliver"| inbox
+    adm -.->|"queue depth (passive declare)"| mq

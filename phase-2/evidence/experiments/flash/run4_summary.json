@@ -1,0 +1,47 @@
+{
+  "experiment": "flash",
+  "run": 4,
+  "finished_at": "2026-11-25T10:01:41.998572+00:00",
+  "buyers": 1000,
+  "start_spread_s": 10.0,
+  "seats": 500,
+  "event_id": "9c50dc86-56b6-45f2-af0d-2c7b91a9e309",
+  "holds_ok": 500,
+  "all_seats_held": true,
+  "seconds_until_last_seat_held": 7.805,
+  "db_seconds_from_sale_open_until_all_seats_held": 7.394,
+  "hold": {
+    "requests": 1000,
+    "outcomes": {
+      "ok": 500,
+      "business": 500
+    },
+    "error_rate": 0.0,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "p50": 547.71,
+      "p95": 4129.01,
+      "p99": 5058.15,
+      "max": 6112.53
+    }
+  },
+  "audit": {
+    "checked_at": "2026-11-25T10:01:41.961760+00:00",
+    "events": [
+      "9c50dc86-56b6-45f2-af0d-2c7b91a9e309"
+    ],
+    "seats_total": 500,
+    "seats_taken": 500,
+    "live_held_orders": 500,
+    "live_held_seats": 500,
+    "DOUBLE_SALE": 0,
+    "ORDER_WITHOUT_SEAT": 0,
+    "SEAT_WITHOUT_ORDER": 0,
+    "examples": {
+      "double": [],
+      "order_without_seat": [],
+      "seat_without_order": []
+    },
+    "ok": true
+  }
+}

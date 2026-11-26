@@ -1,0 +1,50 @@
+{
+  "experiment": "steady",
+  "run": 2,
+  "finished_at": "2026-11-25T10:57:29.161578+00:00",
+  "rate_per_s": 200,
+  "duration_s": 20,
+  "events_on_sale": 8,
+  "sections": 80,
+  "seats": 4000,
+  "hold": {
+    "requests": 4000,
+    "outcomes": {
+      "ok": 4000
+    },
+    "error_rate": 0.0,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "p50": 42080.62,
+      "p95": 89228.01,
+      "p99": 95463.68,
+      "max": 102216.95
+    }
+  },
+  "audit": {
+    "checked_at": "2026-11-25T10:57:29.139134+00:00",
+    "events": [
+      "bf7d0098-3a33-4f6a-ad1d-0986d4590b79",
+      "5d12d5da-e94a-488a-aa3e-da2ad29c618f",
+      "1117f72d-3c26-482e-bc31-9014532d7ab1",
+      "45dacb12-43ad-49f3-bf5e-dec9fed17515",
+      "879084ee-592f-402e-8dc1-1d644475b09b",
+      "fec2103d-585d-4ecf-883b-7acb3a45524c",
+      "1e20fb89-8800-4747-b288-fd0f1256ed63",
+      "22297a45-cb91-48eb-9dc4-0a9a96e0a4b8"
+    ],
+    "seats_total": 4000,
+    "seats_taken": 4000,
+    "live_held_orders": 4000,
+    "live_held_seats": 4000,
+    "DOUBLE_SALE": 0,
+    "ORDER_WITHOUT_SEAT": 0,
+    "SEAT_WITHOUT_ORDER": 0,
+    "examples": {
+      "double": [],
+      "order_without_seat": [],
+      "seat_without_order": []
+    },
+    "ok": true
+  }
+}

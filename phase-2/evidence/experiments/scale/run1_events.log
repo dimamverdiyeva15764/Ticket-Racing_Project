@@ -1,0 +1,7 @@
+10:47:11.252 baseline: 1 order-service, 1 inventory-service
+10:47:25.740 load started (10 holds/s + 20 reads/s for 60s)
+10:47:40.036 SCALE to 3 + 3
+10:47:53.431 scaled: 3 order-service, 3 inventory-service
+10:48:26.216 load finished
+10:48:33.982 restored to 2 + 2
+10:48:34.015 done
