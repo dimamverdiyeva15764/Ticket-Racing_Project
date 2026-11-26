@@ -1,0 +1,5 @@
+10:32:10.038 load started (10 holds/s + 20 reads/s for 60s)
+10:32:30.135 FAULT network disconnect crdb3
+10:32:50.248 RECOVER network connect crdb3
+10:33:10.415 load finished
+10:33:26.357 done

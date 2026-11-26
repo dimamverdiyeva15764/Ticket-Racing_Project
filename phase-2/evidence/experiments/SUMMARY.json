@@ -1,0 +1,382 @@
+[
+  {
+    "requirement": "LIV-3",
+    "target": "all 500 seats held within 30 s (1,000 buyers starting within 10 s)",
+    "experiment": "flash",
+    "runs": {
+      "3": {
+        "measured": "all seats held after 19.45 s",
+        "met": true
+      },
+      "4": {
+        "measured": "all seats held after 7.394 s",
+        "met": true
+      },
+      "5": {
+        "measured": "all seats held after 21.51 s",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "PERF-4",
+    "target": "< 1 % timeouts / 5xx during a flash sale",
+    "experiment": "flash",
+    "runs": {
+      "3": {
+        "measured": "error rate 0.00%",
+        "met": true
+      },
+      "4": {
+        "measured": "error rate 0.00%",
+        "met": true
+      },
+      "5": {
+        "measured": "error rate 0.00%",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "LIV-2",
+    "target": "every request answered within 5 s",
+    "experiment": "flash",
+    "runs": {
+      "3": {
+        "measured": "max 24.3 s",
+        "met": false
+      },
+      "4": {
+        "measured": "max 6.1 s",
+        "met": false
+      },
+      "5": {
+        "measured": "max 25.7 s",
+        "met": false
+      }
+    },
+    "status": "NOT met"
+  },
+  {
+    "requirement": "SAF-1 (under load)",
+    "target": "0 double-sold seats",
+    "experiment": "flash",
+    "runs": {
+      "1": {
+        "measured": "double sales 0",
+        "met": true
+      },
+      "2": {
+        "measured": "double sales 0",
+        "met": true
+      },
+      "3": {
+        "measured": "double sales 0",
+        "met": true
+      },
+      "4": {
+        "measured": "double sales 0",
+        "met": true
+      },
+      "5": {
+        "measured": "double sales 0",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "AVL-1",
+    "target": ">= 99 % success while 1 of 3 nodes is down",
+    "experiment": "node-kill",
+    "runs": {
+      "10": {
+        "measured": "holds 100.00%, reads 100.00%",
+        "met": true
+      },
+      "11": {
+        "measured": "holds 99.22%, reads 99.56%",
+        "met": true
+      },
+      "12": {
+        "measured": "holds 100.00%, reads 100.00%",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "FT-2",
+    "target": "writes resume within 10 s after a node crash",
+    "experiment": "node-kill",
+    "runs": {
+      "10": {
+        "measured": "holds normal again 0 s after the kill",
+        "met": true
+      },
+      "11": {
+        "measured": "holds normal again 4 s after the kill",
+        "met": true
+      },
+      "12": {
+        "measured": "holds normal again 0 s after the kill",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "LIV-4",
+    "target": "restarted node catches up: all live, 0 under-replicated / unavailable ranges",
+    "experiment": "node-kill",
+    "runs": {
+      "10": {
+        "measured": "3 nodes, all live and fully replicated: True",
+        "met": true
+      },
+      "11": {
+        "measured": "3 nodes, all live and fully replicated: True",
+        "met": true
+      },
+      "12": {
+        "measured": "3 nodes, all live and fully replicated: True",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "FT-1 (f=1 crash)",
+    "target": "safety + availability with 1 node crashed",
+    "experiment": "node-kill",
+    "runs": {
+      "10": {
+        "measured": "safe True, holds 100.00%",
+        "met": true
+      },
+      "11": {
+        "measured": "safe True, holds 99.22%",
+        "met": true
+      },
+      "12": {
+        "measured": "safe True, holds 100.00%",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "FT-1 (f=1 partition)",
+    "target": "safety + availability with 1 node partitioned",
+    "experiment": "partition",
+    "runs": {
+      "3": {
+        "measured": "safe True, holds 99.00%",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "FT-1 (f=2)",
+    "target": "safety kept with 2 of 3 nodes down",
+    "experiment": "two-down",
+    "runs": {
+      "3": {
+        "measured": "safe True, outcomes {'ok': 514, 'error': 186}",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "FT-4",
+    "target": "instance crash loses nothing; traffic moved within 10 s",
+    "experiment": "replica-kill",
+    "runs": {
+      "1": {
+        "measured": "holds 99.83%, reads 99.92%",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "FT-6",
+    "target": "crash after commit, before publish, loses no command",
+    "experiment": "crash-publish",
+    "runs": {
+      "1": {
+        "measured": "outcomes {'ok': 299, 'pending': 1}, replica crashed at the crash point: True",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "F-09 (inbox)",
+    "target": "crash after commit, before ack: redelivery has no second effect",
+    "experiment": "crash-ack",
+    "runs": {
+      "1": {
+        "measured": "outcomes {'ok': 300}, replica crashed: True (inbox metrics in events log)",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "AVL-4",
+    "target": "rolling restart of every DB node and service instance, >= 99 % success",
+    "experiment": "rolling",
+    "runs": {
+      "1": {
+        "measured": "success 100.00%",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "SCL-1",
+    "target": "1 -> 3 instances by configuration, 0 failures caused by scaling",
+    "experiment": "scale",
+    "runs": {
+      "1": {
+        "measured": "errors 0",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "SCL-3",
+    "target": "4th node joins without downtime",
+    "experiment": "add-node",
+    "runs": {
+      "1": {
+        "measured": "errors 0, nodes 4",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "PERF-1",
+    "target": "browse p95 <= 100 ms at 200 req/s (30 s warm-up, then 60 s measured)",
+    "experiment": "browse",
+    "runs": {
+      "4": {
+        "measured": "p95 1047.19 ms",
+        "met": false
+      },
+      "5": {
+        "measured": "p95 19260.8 ms",
+        "met": false
+      },
+      "6": {
+        "measured": "p95 7.91 ms",
+        "met": true
+      }
+    },
+    "status": "NOT met"
+  },
+  {
+    "requirement": "PERF-2",
+    "target": "hold p95 <= 250 ms, p99 <= 600 ms at 200 attempts/s",
+    "experiment": "steady",
+    "runs": {
+      "1": {
+        "measured": "p95 83113.36 ms, p99 93970.85 ms",
+        "met": false
+      },
+      "2": {
+        "measured": "p95 89228.01 ms, p99 95463.68 ms",
+        "met": false
+      },
+      "3": {
+        "measured": "p95 87288.7 ms, p99 94117.0 ms",
+        "met": false
+      }
+    },
+    "status": "NOT met"
+  },
+  {
+    "requirement": "SCL-4",
+    "target": "PERF-2 still met with >= 3 events on sale",
+    "experiment": "steady",
+    "runs": {
+      "1": {
+        "measured": "8 events, p95 83113.36 ms",
+        "met": false
+      },
+      "2": {
+        "measured": "8 events, p95 89228.01 ms",
+        "met": false
+      },
+      "3": {
+        "measured": "8 events, p95 87288.7 ms",
+        "met": false
+      }
+    },
+    "status": "NOT met"
+  },
+  {
+    "requirement": "SCL-2",
+    "target": "10 sections sustain >= 3x the hold throughput of 1 section",
+    "experiment": "contention",
+    "runs": {
+      "1": {
+        "measured": "ratio 4.29",
+        "met": true
+      },
+      "2": {
+        "measured": "ratio 3.82",
+        "met": true
+      },
+      "3": {
+        "measured": "ratio 2.14",
+        "met": false
+      }
+    },
+    "status": "NOT met"
+  },
+  {
+    "requirement": "LIV-1",
+    "target": "abandoned holds released within 120 s + 5 s",
+    "experiment": "expiry",
+    "runs": {
+      "1": {
+        "measured": "20/20 released, max delay 3.859566 s",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "MNT-1",
+    "target": "one command starts everything within 10 min on a clean host",
+    "experiment": "clean-start",
+    "runs": {
+      "1": {
+        "measured": "13 containers healthy after 32 s",
+        "met": true
+      }
+    },
+    "status": "met"
+  },
+  {
+    "requirement": "AVL-3 (restart part)",
+    "target": "NGINX and the broker back within 30 s",
+    "experiment": "restart-times",
+    "runs": {
+      "1": {
+        "measured": "restart times [6.79, 6.63] s",
+        "met": true
+      }
+    },
+    "status": "met"
+  }
+]

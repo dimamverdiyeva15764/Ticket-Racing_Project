@@ -1,0 +1,6 @@
+10:34:30.573 load started (10 holds/s + 20 reads/s for 60s)
+10:34:45.298 FAULT docker kill order-service-1
+10:35:00.209 FAULT docker kill inventory-service-1
+10:35:15.123 RECOVER start both
+10:35:30.403 load finished
+10:35:30.463 done

@@ -1,0 +1,21 @@
+10:43:09.347 load started (10 holds/s + 20 reads/s for 200s)
+10:43:19.434 RESTART ticketrace-crdb1-1
+10:43:29.524   ticketrace-crdb1-1 healthy
+10:43:37.611 RESTART ticketrace-crdb2-1
+10:43:46.649   ticketrace-crdb2-1 healthy
+10:43:54.739 RESTART ticketrace-crdb3-1
+10:44:05.187   ticketrace-crdb3-1 healthy
+10:44:13.278 RESTART ticketrace-order-service-1
+10:44:20.534   ticketrace-order-service-1 healthy
+10:44:28.602 RESTART ticketrace-order-service-2
+10:44:35.779   ticketrace-order-service-2 healthy
+10:44:43.852 RESTART ticketrace-inventory-service-1
+10:44:51.787   ticketrace-inventory-service-1 healthy
+10:44:59.928 RESTART ticketrace-inventory-service-2
+10:45:08.432   ticketrace-inventory-service-2 healthy
+10:45:16.529 RESTART ticketrace-payment-service-1
+10:45:23.146   ticketrace-payment-service-1 healthy
+10:45:31.227 RESTART ticketrace-payment-service-2
+10:45:38.867   ticketrace-payment-service-2 healthy
+10:46:29.419 load finished
+10:46:29.489 done

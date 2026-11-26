@@ -1,0 +1,2101 @@
+t_s,op,status,latency_ms,outcome,detail
+0.0004,seatmap,200,6.75,ok,
+0.0504,seatmap,200,5.75,ok,
+0.101,seatmap,200,6.04,ok,
+0.0001,hold,200,126.2,ok,
+0.1505,seatmap,200,5.1,ok,
+0.2015,seatmap,200,6.75,ok,
+0.1004,hold,200,138.37,ok,
+0.251,seatmap,200,4.67,ok,
+0.3015,seatmap,200,4.68,ok,
+0.2009,hold,200,115.91,ok,
+0.351,seatmap,200,4.66,ok,
+0.301,hold,200,96.79,ok,
+0.4014,seatmap,200,5.22,ok,
+0.4508,seatmap,200,5.14,ok,
+0.5017,seatmap,200,4.9,ok,
+0.401,hold,200,111.21,ok,
+0.5504,seatmap,200,4.71,ok,
+0.5012,hold,200,89.28,ok,
+0.6011,seatmap,200,4.03,ok,
+0.6513,seatmap,200,4.26,ok,
+0.6006,hold,200,80.01,ok,
+0.7015,seatmap,200,23.16,ok,
+0.7518,seatmap,200,4.48,ok,
+0.8011,seatmap,200,4.1,ok,
+0.7009,hold,200,117.73,ok,
+0.8509,seatmap,200,4.69,ok,
+0.8006,hold,200,95.54,ok,
+0.9008,seatmap,200,4.24,ok,
+0.9512,seatmap,200,5.06,ok,
+0.9003,hold,200,78.0,ok,
+1.001,seatmap,200,4.78,ok,
+1.051,seatmap,200,4.63,ok,
+1.0005,hold,200,88.86,ok,
+1.1012,seatmap,200,4.72,ok,
+1.1511,seatmap,200,4.54,ok,
+1.1006,hold,200,96.01,ok,
+1.2014,seatmap,200,4.94,ok,
+1.2506,seatmap,200,5.47,ok,
+1.2009,hold,200,94.92,ok,
+1.3015,seatmap,200,4.53,ok,
+1.3513,seatmap,200,4.9,ok,
+1.301,hold,200,101.5,ok,
+1.401,seatmap,200,4.57,ok,
+1.4508,seatmap,200,6.96,ok,
+1.4004,hold,200,100.05,ok,
+1.5009,seatmap,200,4.76,ok,
+1.5508,seatmap,200,6.13,ok,
+1.5005,hold,200,79.11,ok,
+1.6015,seatmap,200,4.75,ok,
+1.6504,seatmap,200,5.67,ok,
+1.6009,hold,200,102.69,ok,
+1.701,seatmap,200,6.01,ok,
+1.7512,seatmap,200,5.85,ok,
+1.7003,hold,200,93.39,ok,
+1.8014,seatmap,200,4.84,ok,
+1.8504,seatmap,200,5.44,ok,
+1.8009,hold,200,88.74,ok,
+1.9015,seatmap,200,5.5,ok,
+1.9513,seatmap,200,6.4,ok,
+2.0015,seatmap,200,5.37,ok,
+1.9009,hold,200,111.37,ok,
+2.0506,seatmap,200,5.0,ok,
+2.1015,seatmap,200,5.41,ok,
+2.0009,hold,200,120.11,ok,
+2.1512,seatmap,200,33.45,ok,
+2.1009,hold,200,106.23,ok,
+2.2015,seatmap,200,5.94,ok,
+2.2507,seatmap,200,4.86,ok,
+2.2009,hold,200,88.56,ok,
+2.3012,seatmap,200,4.81,ok,
+2.3512,seatmap,200,6.76,ok,
+2.3007,hold,200,87.24,ok,
+2.4029,seatmap,200,6.28,ok,
+2.4504,seatmap,200,5.58,ok,
+2.4022,hold,200,97.3,ok,
+2.5012,seatmap,200,5.32,ok,
+2.5508,seatmap,200,5.28,ok,
+2.5007,hold,200,79.75,ok,
+2.6011,seatmap,200,4.2,ok,
+2.6505,seatmap,200,5.82,ok,
+2.6006,hold,200,85.89,ok,
+2.7014,seatmap,200,5.46,ok,
+2.7511,seatmap,200,5.69,ok,
+2.7008,hold,200,89.75,ok,
+2.8012,seatmap,200,4.2,ok,
+2.8507,seatmap,200,4.32,ok,
+2.8008,hold,200,75.82,ok,
+2.9014,seatmap,200,5.08,ok,
+2.9507,seatmap,200,5.23,ok,
+2.9008,hold,200,87.89,ok,
+3.0014,seatmap,200,3.88,ok,
+3.0505,seatmap,200,5.86,ok,
+3.0009,hold,200,86.91,ok,
+3.1025,seatmap,200,4.08,ok,
+3.1508,seatmap,200,5.92,ok,
+3.1021,hold,200,76.82,ok,
+3.2017,seatmap,200,4.55,ok,
+3.2504,seatmap,200,5.87,ok,
+3.2012,hold,200,74.99,ok,
+3.3009,seatmap,200,4.08,ok,
+3.3512,seatmap,200,5.01,ok,
+3.3004,hold,200,86.05,ok,
+3.4013,seatmap,200,4.89,ok,
+3.4504,seatmap,200,4.76,ok,
+3.4007,hold,200,75.75,ok,
+3.5012,seatmap,200,4.13,ok,
+3.5505,seatmap,200,5.06,ok,
+3.5006,hold,200,72.84,ok,
+3.6014,seatmap,200,4.6,ok,
+3.6512,seatmap,200,6.21,ok,
+3.6007,hold,200,73.63,ok,
+3.7021,seatmap,200,4.62,ok,
+3.7509,seatmap,200,4.62,ok,
+3.7015,hold,200,85.99,ok,
+3.8021,seatmap,200,3.82,ok,
+3.8511,seatmap,200,4.95,ok,
+3.8017,hold,200,75.31,ok,
+3.9019,seatmap,200,4.94,ok,
+3.9511,seatmap,200,5.98,ok,
+3.9013,hold,200,97.21,ok,
+4.0011,seatmap,200,5.68,ok,
+4.051,seatmap,200,6.44,ok,
+4.0006,hold,200,102.42,ok,
+4.1015,seatmap,200,4.98,ok,
+4.1509,seatmap,200,26.05,ok,
+4.1006,hold,200,95.66,ok,
+4.2013,seatmap,200,6.44,ok,
+4.251,seatmap,200,5.94,ok,
+4.2005,hold,200,95.11,ok,
+4.3015,seatmap,200,5.19,ok,
+4.351,seatmap,200,8.45,ok,
+4.4017,seatmap,200,5.95,ok,
+4.3009,hold,200,114.65,ok,
+4.4508,seatmap,200,5.75,ok,
+4.4008,hold,200,93.78,ok,
+4.5012,seatmap,200,4.63,ok,
+4.5511,seatmap,200,5.4,ok,
+4.5007,hold,200,96.41,ok,
+4.6009,seatmap,200,4.35,ok,
+4.6505,seatmap,200,6.3,ok,
+4.6003,hold,200,93.59,ok,
+4.7016,seatmap,200,4.85,ok,
+4.7507,seatmap,200,6.1,ok,
+4.7011,hold,200,90.74,ok,
+4.8026,seatmap,200,4.75,ok,
+4.8506,seatmap,200,4.88,ok,
+4.8021,hold,200,78.65,ok,
+4.9016,seatmap,200,4.76,ok,
+4.9505,seatmap,200,5.15,ok,
+4.901,hold,200,79.0,ok,
+5.0017,seatmap,200,4.31,ok,
+5.0512,seatmap,200,4.74,ok,
+5.0012,hold,200,84.37,ok,
+5.1012,seatmap,200,3.99,ok,
+5.1504,seatmap,200,5.19,ok,
+5.1007,hold,200,95.3,ok,
+5.2017,seatmap,200,4.15,ok,
+5.2511,seatmap,200,4.61,ok,
+5.2012,hold,200,81.26,ok,
+5.3021,seatmap,200,4.09,ok,
+5.3504,seatmap,200,5.32,ok,
+5.3017,hold,200,76.3,ok,
+5.4017,seatmap,200,4.2,ok,
+5.4511,seatmap,200,4.85,ok,
+5.4012,hold,200,69.57,ok,
+5.5015,seatmap,200,4.53,ok,
+5.5512,seatmap,200,4.84,ok,
+5.5009,hold,200,69.54,ok,
+5.6013,seatmap,200,4.55,ok,
+5.651,seatmap,200,4.55,ok,
+5.6007,hold,200,83.72,ok,
+5.701,seatmap,200,3.82,ok,
+5.7511,seatmap,200,4.88,ok,
+5.7006,hold,200,74.74,ok,
+5.8011,seatmap,200,4.08,ok,
+5.8504,seatmap,200,5.36,ok,
+5.8006,hold,200,73.42,ok,
+5.9017,seatmap,200,4.44,ok,
+5.9504,seatmap,200,4.8,ok,
+5.9012,hold,200,87.42,ok,
+6.0012,seatmap,200,3.66,ok,
+6.0511,seatmap,200,5.82,ok,
+6.0008,hold,200,84.35,ok,
+6.101,seatmap,200,4.65,ok,
+6.1508,seatmap,200,13.87,ok,
+6.1004,hold,200,75.75,ok,
+6.2008,seatmap,200,4.03,ok,
+6.251,seatmap,200,4.5,ok,
+6.2003,hold,200,68.63,ok,
+6.3017,seatmap,200,3.91,ok,
+6.3508,seatmap,200,5.39,ok,
+6.3011,hold,200,85.77,ok,
+6.4016,seatmap,200,4.59,ok,
+6.4504,seatmap,200,5.28,ok,
+6.4011,hold,200,83.56,ok,
+6.5014,seatmap,200,3.86,ok,
+6.5506,seatmap,200,6.87,ok,
+6.5009,hold,200,88.94,ok,
+6.6016,seatmap,200,4.27,ok,
+6.6511,seatmap,200,4.87,ok,
+6.601,hold,200,86.08,ok,
+6.7018,seatmap,200,4.1,ok,
+6.7511,seatmap,200,5.27,ok,
+6.7013,hold,200,85.7,ok,
+6.8019,seatmap,200,5.08,ok,
+6.8512,seatmap,200,4.93,ok,
+6.8013,hold,200,85.21,ok,
+6.9012,seatmap,200,4.64,ok,
+6.9511,seatmap,200,5.26,ok,
+6.9007,hold,200,89.6,ok,
+7.0011,seatmap,200,4.47,ok,
+7.0508,seatmap,200,6.2,ok,
+7.0006,hold,200,102.22,ok,
+7.1017,seatmap,200,4.93,ok,
+7.1509,seatmap,200,5.51,ok,
+7.1012,hold,200,86.96,ok,
+7.201,seatmap,200,4.64,ok,
+7.2509,seatmap,200,7.2,ok,
+7.3012,seatmap,200,6.6,ok,
+7.2004,hold,200,111.89,ok,
+7.3505,seatmap,200,6.26,ok,
+7.4017,seatmap,200,6.45,ok,
+7.3004,hold,200,112.72,ok,
+7.4504,seatmap,200,6.03,ok,
+7.5015,seatmap,200,5.47,ok,
+7.4011,hold,200,110.1,ok,
+7.5504,seatmap,200,5.76,ok,
+7.5007,hold,200,101.68,ok,
+7.6011,seatmap,200,5.94,ok,
+7.6513,seatmap,200,5.04,ok,
+7.6004,hold,200,86.84,ok,
+7.7021,seatmap,200,5.31,ok,
+7.7507,seatmap,200,5.38,ok,
+7.7015,hold,200,90.34,ok,
+7.8025,seatmap,200,4.29,ok,
+7.851,seatmap,200,6.02,ok,
+7.802,hold,200,86.57,ok,
+7.9014,seatmap,200,4.47,ok,
+7.9511,seatmap,200,5.8,ok,
+7.9008,hold,200,102.0,ok,
+8.0017,seatmap,200,4.57,ok,
+8.0505,seatmap,200,6.08,ok,
+8.0011,hold,200,87.11,ok,
+8.1011,seatmap,200,4.7,ok,
+8.151,seatmap,200,13.2,ok,
+8.1006,hold,200,75.35,ok,
+8.2016,seatmap,200,4.07,ok,
+8.2509,seatmap,200,4.76,ok,
+8.2011,hold,200,79.32,ok,
+8.3011,seatmap,200,4.64,ok,
+8.351,seatmap,200,5.63,ok,
+8.3006,hold,200,78.95,ok,
+8.4013,seatmap,200,4.2,ok,
+8.4507,seatmap,200,4.66,ok,
+8.4008,hold,200,73.84,ok,
+8.5023,seatmap,200,3.93,ok,
+8.5505,seatmap,200,4.82,ok,
+8.5018,hold,200,80.0,ok,
+8.6016,seatmap,200,4.33,ok,
+8.6511,seatmap,200,4.48,ok,
+8.601,hold,200,74.85,ok,
+8.7015,seatmap,200,3.93,ok,
+8.7506,seatmap,200,4.85,ok,
+8.7011,hold,200,86.72,ok,
+8.8026,seatmap,200,4.53,ok,
+8.8503,seatmap,200,4.74,ok,
+8.802,hold,200,82.39,ok,
+8.901,seatmap,200,4.53,ok,
+8.9509,seatmap,200,5.32,ok,
+8.9006,hold,200,81.2,ok,
+9.0015,seatmap,200,4.01,ok,
+9.0507,seatmap,200,5.18,ok,
+9.001,hold,200,80.29,ok,
+9.1011,seatmap,200,4.7,ok,
+9.151,seatmap,200,4.87,ok,
+9.1005,hold,200,70.05,ok,
+9.2012,seatmap,200,3.93,ok,
+9.2504,seatmap,200,4.64,ok,
+9.2008,hold,200,77.86,ok,
+9.3015,seatmap,200,4.09,ok,
+9.3508,seatmap,200,5.01,ok,
+9.3008,hold,200,78.26,ok,
+9.401,seatmap,200,4.63,ok,
+9.4509,seatmap,200,4.9,ok,
+9.4004,hold,200,86.7,ok,
+9.5018,seatmap,200,4.36,ok,
+9.5504,seatmap,200,6.82,ok,
+9.5013,hold,200,95.99,ok,
+9.6011,seatmap,200,4.89,ok,
+9.6513,seatmap,200,5.52,ok,
+9.6006,hold,200,80.53,ok,
+9.7012,seatmap,200,5.75,ok,
+9.7511,seatmap,200,6.78,ok,
+9.7004,hold,200,97.52,ok,
+9.8017,seatmap,200,5.92,ok,
+9.8508,seatmap,200,6.68,ok,
+9.8011,hold,200,95.21,ok,
+9.9013,seatmap,200,5.75,ok,
+9.9512,seatmap,200,7.56,ok,
+10.0019,seatmap,200,6.41,ok,
+9.9007,hold,200,141.88,ok,
+10.0508,seatmap,200,7.05,ok,
+10.1017,seatmap,200,5.42,ok,
+10.0011,hold,200,112.77,ok,
+10.1511,seatmap,200,25.75,ok,
+10.1011,hold,200,94.43,ok,
+10.2013,seatmap,200,4.7,ok,
+10.2512,seatmap,200,5.68,ok,
+10.2008,hold,200,102.23,ok,
+10.3017,seatmap,200,6.03,ok,
+10.351,seatmap,200,6.16,ok,
+10.3011,hold,200,101.33,ok,
+10.4011,seatmap,200,5.55,ok,
+10.4508,seatmap,200,6.17,ok,
+10.502,seatmap,200,5.39,ok,
+10.4004,hold,200,123.62,ok,
+10.5513,seatmap,200,6.12,ok,
+10.5013,hold,200,95.62,ok,
+10.6016,seatmap,200,4.27,ok,
+10.651,seatmap,200,5.35,ok,
+10.6011,hold,200,85.8,ok,
+10.7016,seatmap,200,4.4,ok,
+10.7513,seatmap,200,6.13,ok,
+10.8015,seatmap,200,5.08,ok,
+10.7011,hold,200,120.41,ok,
+10.8507,seatmap,200,5.9,ok,
+10.8006,hold,200,96.64,ok,
+10.901,seatmap,200,4.5,ok,
+10.9507,seatmap,200,5.39,ok,
+10.9006,hold,200,75.81,ok,
+11.0011,seatmap,200,4.6,ok,
+11.051,seatmap,200,5.71,ok,
+11.0006,hold,200,90.62,ok,
+11.102,seatmap,200,4.57,ok,
+11.1508,seatmap,200,5.79,ok,
+11.1015,hold,200,83.33,ok,
+11.2015,seatmap,200,4.02,ok,
+11.2507,seatmap,200,4.99,ok,
+11.201,hold,200,84.33,ok,
+11.3012,seatmap,200,4.67,ok,
+11.3511,seatmap,200,4.8,ok,
+11.3006,hold,200,78.31,ok,
+11.4017,seatmap,200,4.6,ok,
+11.4505,seatmap,200,4.96,ok,
+11.4011,hold,200,71.56,ok,
+11.5016,seatmap,200,5.19,ok,
+11.551,seatmap,200,6.68,ok,
+11.5009,hold,200,105.74,ok,
+11.6014,seatmap,200,5.62,ok,
+11.6513,seatmap,200,5.76,ok,
+11.7019,seatmap,200,5.13,ok,
+11.6009,hold,200,106.94,ok,
+11.751,seatmap,200,7.14,ok,
+11.8012,seatmap,200,5.48,ok,
+11.7013,hold,200,123.85,ok,
+11.8504,seatmap,200,6.86,ok,
+11.9012,seatmap,200,6.47,ok,
+11.8004,hold,200,113.46,ok,
+11.9511,seatmap,200,7.7,ok,
+12.0012,seatmap,200,7.42,ok,
+11.9005,hold,200,136.57,ok,
+12.0514,seatmap,200,8.94,ok,
+12.1014,seatmap,200,6.73,ok,
+12.0018,hold,200,127.37,ok,
+12.1505,seatmap,200,7.53,ok,
+12.2021,seatmap,200,6.11,ok,
+12.1006,hold,200,112.09,ok,
+12.251,seatmap,200,8.07,ok,
+12.3014,seatmap,200,8.07,ok,
+12.2013,hold,200,130.65,ok,
+12.3512,seatmap,200,7.09,ok,
+12.4015,seatmap,200,6.91,ok,
+12.3006,hold,200,119.83,ok,
+12.4507,seatmap,200,7.09,ok,
+12.5022,seatmap,200,8.74,ok,
+12.4007,hold,200,125.28,ok,
+12.5512,seatmap,200,8.86,ok,
+12.5013,hold,200,103.58,ok,
+12.6014,seatmap,200,6.57,ok,
+12.6512,seatmap,200,8.21,ok,
+12.7015,seatmap,200,7.42,ok,
+12.6004,hold,200,111.08,ok,
+12.7508,seatmap,200,7.47,ok,
+12.8014,seatmap,200,7.92,ok,
+12.7008,hold,200,111.49,ok,
+12.8505,seatmap,200,7.32,ok,
+12.902,seatmap,200,7.57,ok,
+12.8006,hold,200,110.67,ok,
+12.9505,seatmap,200,7.5,ok,
+12.9011,hold,200,99.7,ok,
+13.0016,seatmap,200,6.37,ok,
+13.0512,seatmap,200,7.34,ok,
+13.0009,hold,200,106.87,ok,
+13.1018,seatmap,200,7.38,ok,
+13.1504,seatmap,200,6.21,ok,
+13.1009,hold,200,93.56,ok,
+13.2011,seatmap,200,4.9,ok,
+13.2513,seatmap,200,6.22,ok,
+13.3013,seatmap,200,5.96,ok,
+13.2006,hold,200,106.78,ok,
+13.3506,seatmap,200,6.57,ok,
+13.3007,hold,200,95.42,ok,
+13.401,seatmap,200,5.4,ok,
+13.4506,seatmap,200,5.72,ok,
+13.4004,hold,200,88.52,ok,
+13.5017,seatmap,200,4.61,ok,
+13.5505,seatmap,200,5.52,ok,
+13.5011,hold,200,80.35,ok,
+13.6013,seatmap,200,5.14,ok,
+13.6507,seatmap,200,5.47,ok,
+13.6007,hold,200,85.82,ok,
+13.7013,seatmap,200,4.26,ok,
+13.7507,seatmap,200,5.39,ok,
+13.7007,hold,200,84.98,ok,
+13.8015,seatmap,200,4.6,ok,
+13.8503,seatmap,200,5.38,ok,
+13.801,hold,200,93.32,ok,
+13.901,seatmap,200,4.71,ok,
+13.9509,seatmap,200,5.54,ok,
+13.9005,hold,200,91.6,ok,
+14.0029,seatmap,200,4.81,ok,
+14.051,seatmap,200,5.29,ok,
+14.0023,hold,200,84.79,ok,
+14.1018,seatmap,200,4.17,ok,
+14.1512,seatmap,200,6.67,ok,
+14.1013,hold,200,71.22,ok,
+14.2012,seatmap,200,4.28,ok,
+14.2507,seatmap,200,5.15,ok,
+14.2008,hold,200,75.41,ok,
+14.3012,seatmap,200,5.28,ok,
+14.3507,seatmap,200,5.03,ok,
+14.3006,hold,200,78.08,ok,
+14.4014,seatmap,200,4.45,ok,
+14.4511,seatmap,200,4.73,ok,
+14.4009,hold,200,78.43,ok,
+14.5011,seatmap,200,4.01,ok,
+14.5513,seatmap,200,5.9,ok,
+14.5006,hold,200,75.07,ok,
+14.6013,seatmap,200,4.19,ok,
+14.6507,seatmap,200,4.75,ok,
+14.6009,hold,200,68.5,ok,
+14.7012,seatmap,200,4.14,ok,
+14.7505,seatmap,200,5.07,ok,
+14.7006,hold,200,86.76,ok,
+14.8022,seatmap,200,4.74,ok,
+14.8512,seatmap,200,5.78,ok,
+14.8016,hold,200,85.32,ok,
+14.9017,seatmap,200,4.3,ok,
+14.9512,seatmap,200,4.86,ok,
+14.9012,hold,200,68.54,ok,
+15.0015,seatmap,200,4.22,ok,
+15.0509,seatmap,200,5.87,ok,
+15.0009,hold,200,89.8,ok,
+15.1018,seatmap,200,4.73,ok,
+15.1507,seatmap,200,5.77,ok,
+15.101,hold,200,81.4,ok,
+15.2024,seatmap,200,5.3,ok,
+15.2509,seatmap,200,6.23,ok,
+15.2017,hold,200,99.19,ok,
+15.3016,seatmap,200,6.37,ok,
+15.3512,seatmap,200,7.16,ok,
+15.301,hold,200,85.49,ok,
+15.4013,seatmap,200,5.94,ok,
+15.4506,seatmap,200,7.66,ok,
+15.4007,hold,200,100.48,ok,
+15.5016,seatmap,200,5.96,ok,
+15.5508,seatmap,200,7.5,ok,
+15.5012,hold,200,97.3,ok,
+15.6013,seatmap,200,5.79,ok,
+15.6504,seatmap,200,6.01,ok,
+15.6007,hold,200,90.05,ok,
+15.7016,seatmap,200,5.08,ok,
+15.7509,seatmap,200,5.89,ok,
+15.701,hold,200,92.49,ok,
+15.8014,seatmap,200,5.48,ok,
+15.8511,seatmap,200,5.43,ok,
+15.8007,hold,200,86.46,ok,
+15.902,seatmap,200,4.72,ok,
+15.9509,seatmap,200,5.49,ok,
+15.9014,hold,200,88.48,ok,
+16.0017,seatmap,200,4.76,ok,
+16.0507,seatmap,200,6.57,ok,
+16.0012,hold,200,95.59,ok,
+16.1015,seatmap,200,5.29,ok,
+16.151,seatmap,200,15.27,ok,
+16.101,hold,200,82.1,ok,
+16.2008,seatmap,200,4.62,ok,
+16.2506,seatmap,200,5.2,ok,
+16.2003,hold,200,86.98,ok,
+16.3022,seatmap,200,5.01,ok,
+16.3504,seatmap,200,5.28,ok,
+16.3016,hold,200,73.93,ok,
+16.4013,seatmap,200,4.55,ok,
+16.451,seatmap,200,5.16,ok,
+16.4007,hold,200,88.78,ok,
+16.5011,seatmap,200,4.15,ok,
+16.5505,seatmap,200,6.08,ok,
+16.5006,hold,200,80.78,ok,
+16.6011,seatmap,200,4.34,ok,
+16.6508,seatmap,200,7.62,ok,
+16.6006,hold,200,82.54,ok,
+16.701,seatmap,200,4.37,ok,
+16.7506,seatmap,200,5.46,ok,
+16.7004,hold,200,82.85,ok,
+16.8012,seatmap,200,5.49,ok,
+16.851,seatmap,200,6.24,ok,
+16.8006,hold,200,104.55,ok,
+16.9005,seatmap,200,5.5,ok,
+16.9513,seatmap,200,5.91,ok,
+16.9013,hold,200,91.55,ok,
+17.0016,seatmap,200,5.1,ok,
+17.051,seatmap,200,6.47,ok,
+17.0011,hold,200,95.8,ok,
+17.1016,seatmap,200,4.56,ok,
+17.1504,seatmap,200,5.85,ok,
+17.1011,hold,200,85.83,ok,
+17.2017,seatmap,200,5.07,ok,
+17.2509,seatmap,200,7.48,ok,
+17.3014,seatmap,200,6.85,ok,
+17.2011,hold,200,118.36,ok,
+17.3507,seatmap,200,7.2,ok,
+17.4012,seatmap,200,7.68,ok,
+17.3007,hold,200,121.06,ok,
+17.4511,seatmap,200,6.3,ok,
+17.5014,seatmap,200,6.34,ok,
+17.402,hold,200,116.2,ok,
+17.5505,seatmap,200,8.48,ok,
+17.6018,seatmap,200,5.28,ok,
+17.5007,hold,200,118.78,ok,
+17.6507,seatmap,200,6.29,ok,
+17.6012,hold,200,102.77,ok,
+17.7018,seatmap,200,5.58,ok,
+17.7507,seatmap,200,6.04,ok,
+17.7012,hold,200,104.47,ok,
+17.8016,seatmap,200,5.98,ok,
+17.8508,seatmap,200,6.26,ok,
+17.801,hold,200,101.41,ok,
+17.9011,seatmap,200,5.8,ok,
+17.9511,seatmap,200,6.87,ok,
+17.9004,hold,200,99.2,ok,
+18.0015,seatmap,200,5.91,ok,
+18.0507,seatmap,200,5.71,ok,
+18.0009,hold,200,90.88,ok,
+18.1027,seatmap,200,5.55,ok,
+18.1505,seatmap,200,27.08,ok,
+18.102,hold,200,94.32,ok,
+18.2011,seatmap,200,5.76,ok,
+18.2511,seatmap,200,5.67,ok,
+18.2006,hold,200,98.12,ok,
+18.3015,seatmap,200,5.02,ok,
+18.3507,seatmap,200,6.46,ok,
+18.4012,seatmap,200,5.42,ok,
+18.3009,hold,200,107.35,ok,
+18.4505,seatmap,200,6.22,ok,
+18.501,seatmap,200,5.51,ok,
+18.4006,hold,200,109.17,ok,
+18.5509,seatmap,200,5.96,ok,
+18.6018,seatmap,200,5.05,ok,
+18.5016,hold,200,108.58,ok,
+18.6504,seatmap,200,5.75,ok,
+18.701,seatmap,200,5.58,ok,
+18.6012,hold,200,108.53,ok,
+18.7509,seatmap,200,5.67,ok,
+18.7004,hold,200,100.09,ok,
+18.801,seatmap,200,4.83,ok,
+18.8511,seatmap,200,5.83,ok,
+18.8006,hold,200,84.13,ok,
+18.9015,seatmap,200,5.02,ok,
+18.9507,seatmap,200,5.23,ok,
+18.9009,hold,200,95.88,ok,
+19.0015,seatmap,200,4.86,ok,
+19.0506,seatmap,200,6.6,ok,
+19.001,hold,200,97.92,ok,
+19.1016,seatmap,200,4.78,ok,
+19.1506,seatmap,200,5.68,ok,
+19.1011,hold,200,79.87,ok,
+19.2017,seatmap,200,4.31,ok,
+19.2512,seatmap,200,5.12,ok,
+19.2012,hold,200,82.94,ok,
+19.301,seatmap,200,4.8,ok,
+19.3511,seatmap,200,5.33,ok,
+19.3004,hold,200,84.82,ok,
+19.4013,seatmap,200,5.9,ok,
+19.4505,seatmap,200,5.5,ok,
+19.4006,hold,200,105.3,ok,
+19.5021,seatmap,200,5.13,ok,
+19.5505,seatmap,200,5.94,ok,
+19.5013,hold,200,93.08,ok,
+19.6011,seatmap,200,4.58,ok,
+19.6509,seatmap,200,5.46,ok,
+19.6006,hold,200,82.93,ok,
+19.7011,seatmap,200,4.27,ok,
+19.7506,seatmap,200,5.0,ok,
+19.7006,hold,200,79.29,ok,
+19.8018,seatmap,200,5.58,ok,
+19.8506,seatmap,200,6.47,ok,
+19.8012,hold,200,102.47,ok,
+19.902,seatmap,200,6.72,ok,
+19.951,seatmap,200,6.15,ok,
+20.0011,seatmap,200,5.24,ok,
+19.9013,hold,200,123.62,ok,
+20.0522,seatmap,503,2007.37,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cf595ac30445cab4"
+20.1004,hold,503,2006.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""be21b368b7e205fb"
+20.1509,seatmap,503,2008.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3ea06107e67ce477"
+20.2018,seatmap,503,2007.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""996d673be113edcb"
+20.2012,hold,503,2008.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""06e494a42ecc0c48"
+20.1011,seatmap,503,9006.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5150fa5dd0d2017c"
+20.2505,seatmap,503,9010.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""495423c57a2ab54a"
+20.3012,hold,503,9010.48,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1bc01a19517e74f7"
+20.3018,seatmap,503,9010.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6926909a2eb97d73"
+20.3506,seatmap,503,9012.76,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8f451491d2e6cca9"
+20.4017,seatmap,503,9009.78,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9def94a8ce80f8b6"
+20.4011,hold,503,9010.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fb4d2447990b08f7"
+20.4511,seatmap,503,9008.49,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8952ce591f7be1ec"
+20.5009,hold,503,9008.55,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""335224f14370be63"
+20.5016,seatmap,503,9010.27,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2540e88e3e032599"
+20.5514,seatmap,503,9007.9,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0623645fc693cd7d"
+20.6005,hold,503,9009.3,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7d958bb6ea89e68c"
+20.6011,seatmap,503,9010.74,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""acef73ba2a17fbfa"
+20.6511,seatmap,503,9008.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d10749702fd4ae07"
+20.7006,hold,503,9008.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5108b7ea48c18537"
+20.7012,seatmap,503,9010.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2b7bb708273c52f6"
+20.7508,seatmap,503,9008.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fb02b2eb0169ce46"
+20.8007,hold,503,9010.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""93fac949eff32ec8"
+20.8016,seatmap,503,9009.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2eb8cc4b2d15e6b3"
+20.8507,seatmap,503,9008.69,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6e2c64071077a56f"
+20.9004,hold,503,9010.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f023f42c9b50ff84"
+20.901,seatmap,503,9010.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""dd0b5552c4817161"
+20.9512,seatmap,503,9009.84,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4233ce959a0115c1"
+20.0004,hold,0,10003.32,error,ReadTimeout
+21.0021,seatmap,503,9009.03,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4c406a2065bf6a47"
+21.0013,hold,503,9011.49,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""91e9335f61a6d51c"
+21.0509,seatmap,503,9008.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""aac983ac5f7a0992"
+21.1013,seatmap,503,9008.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f8ce0ef216ca1017"
+21.1007,hold,503,9009.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b7d4059836eaf82b"
+21.151,seatmap,503,9007.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3aad69ad35c234b9"
+21.2018,seatmap,503,9010.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""13f2b67e574f64df"
+21.201,hold,503,9012.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9a2e9038ce8bd846"
+21.2508,seatmap,503,9010.62,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c561a989b5a71462"
+21.301,hold,503,9009.48,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2394c64e736fb841"
+21.3017,seatmap,503,9009.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4c87263a1a0fa4f6"
+21.3513,seatmap,503,9009.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""55a4071bc504223d"
+21.4014,seatmap,503,9009.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8fab3cba97114b23"
+21.4008,hold,503,9011.83,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b470e9245c1eef49"
+21.4509,seatmap,503,9011.17,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""edab242e83fb3efc"
+21.5012,hold,503,9008.42,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d5b2ebee2213f6dc"
+21.5019,seatmap,503,9029.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7bcd2d0df2459124"
+21.5511,seatmap,503,9009.94,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b29520ab3a55447f"
+21.6012,seatmap,503,9011.55,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e3581363e2c681c8"
+21.6006,hold,503,9012.77,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5de82647d3bddb4a"
+21.6512,seatmap,503,9033.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bafb25c5a85b82b8"
+21.701,hold,503,9008.08,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""05762f125151d97e"
+21.7019,seatmap,503,9009.01,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ffc446ab0a4cdf9c"
+21.7514,seatmap,503,9009.77,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a8a4577ba204df1f"
+21.8009,seatmap,503,9009.95,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4e8d95d6097634e8"
+21.8003,hold,503,9011.08,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b460b5852e895415"
+21.8504,seatmap,503,9008.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d644cff52e772b21"
+21.9016,seatmap,503,9009.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""56a1ee33180e816f"
+21.9009,hold,503,9010.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""893e6b908bdd137b"
+21.9511,seatmap,503,9022.84,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6ed30c1385e59dcc"
+22.002,seatmap,503,9007.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5665b33064cea9f8"
+22.0014,hold,503,9009.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""19a3efee95285ad6"
+22.0506,seatmap,503,9009.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""efc22dc47661c9d9"
+22.1009,hold,503,9009.3,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0ced502836800450"
+22.1014,seatmap,503,9009.83,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5e0ba12ac2616959"
+22.1513,seatmap,503,9009.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""61ecf0619ae6644b"
+22.2011,seatmap,503,9010.96,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4852a9b5d40d8955"
+22.2004,hold,503,9012.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""84c41d5093738452"
+22.2507,seatmap,503,9006.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f9e200b65962a048"
+22.3009,hold,503,9009.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ba601c0248668ac6"
+22.3015,seatmap,503,9009.99,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""31bdb4ca2d0e24b3"
+22.3512,seatmap,503,9009.13,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ed15cf7366d860ae"
+22.4015,seatmap,503,9010.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""652c9ea316365f4a"
+22.4008,hold,503,9011.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""92b10a673f3f9354"
+22.451,seatmap,503,9008.61,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1a139e71113a40ee"
+22.502,seatmap,503,9008.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2d2e931629444cb7"
+22.5013,hold,503,9011.39,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""346a1cc0e910bb6b"
+22.5511,seatmap,503,9006.48,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a91eab8e06f0a439"
+22.6012,seatmap,503,9007.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""165b46b78a99eb8c"
+22.6006,hold,503,9009.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""69dfdb646156fc87"
+22.6508,seatmap,503,9008.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7d8776bd4db13459"
+22.7012,hold,503,9009.57,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d66c1ff7bc269797"
+22.7018,seatmap,503,9009.71,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e890413e0c69b543"
+22.7508,seatmap,503,9010.49,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""45babbda0fc8282b"
+22.8004,hold,503,9010.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f5205127da569579"
+22.8011,seatmap,503,9010.21,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""271282bc8fe6dcc1"
+22.8504,seatmap,503,9010.86,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3428cac24ac28628"
+22.9016,seatmap,503,9007.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bbb87499c8afeab1"
+22.901,hold,503,9009.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""26868efa90428d55"
+22.9508,seatmap,503,9009.43,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e471e930378b115a"
+23.001,seatmap,503,9010.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d3db226f5faf5a42"
+23.0004,hold,503,9044.52,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ebcf827119367833"
+23.0508,seatmap,503,9008.0,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""abb8a86c557dfe1b"
+23.1019,seatmap,503,9006.95,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e2543bc6112c2fad"
+23.1012,hold,503,9030.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9a96f96c265f8d94"
+23.1506,seatmap,503,9010.3,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f8c31d76b5b6493c"
+23.2016,seatmap,503,9009.0,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0b6c53de33296231"
+23.201,hold,503,9011.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""25948eb648e94856"
+23.2512,seatmap,503,9009.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e4226ac3b5b6b098"
+23.3009,hold,503,9011.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""327b2f762f501937"
+23.3016,seatmap,503,9011.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8586f9b326d874c6"
+23.3504,seatmap,503,9013.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""96c4ac884bfd3a46"
+23.4019,seatmap,503,9010.15,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ec08da525bdd7e12"
+23.4009,hold,503,9012.83,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6d183fa09a4da935"
+23.4503,seatmap,503,9010.07,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""942d37d161365c0e"
+23.5013,hold,503,9011.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e39878854bd21d23"
+23.5024,seatmap,503,9011.33,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""65c6e54dc300a524"
+23.5507,seatmap,503,9008.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a9624df80d1d3a7e"
+23.6021,seatmap,503,9008.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""461ec766e89ca288"
+23.6012,hold,503,9011.57,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""155c23adb517747c"
+23.6505,seatmap,503,9008.4,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5ee1e86d3c50c6bf"
+23.7004,hold,503,9010.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""073918745d9eaece"
+23.7014,seatmap,503,9010.62,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0f7e05a5d906dc50"
+23.7505,seatmap,503,9010.0,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""62383b38e4c05ae3"
+23.8007,hold,503,9010.05,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""debc3bf8e0eae683"
+23.8014,seatmap,503,9010.06,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""37b46ee5707131ce"
+23.8509,seatmap,503,9008.82,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1d5a797cc74f58af"
+23.9012,hold,503,9011.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0c6eacda7708c07d"
+23.9019,seatmap,503,9011.59,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fae6b4e616cf0537"
+23.9507,seatmap,503,9008.73,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e83aff5eabfdc9e2"
+24.0013,seatmap,503,9010.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ee1738e5495c1a82"
+24.0006,hold,503,9011.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""651c3334121e2325"
+24.051,seatmap,503,9008.12,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""21b006b9ba921075"
+24.1021,seatmap,503,9007.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b03c79dd10dadb25"
+24.1013,hold,503,9008.84,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""507ccd37dd2aadb4"
+24.1511,seatmap,503,9008.24,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""79d0c78119ace24c"
+24.2022,seatmap,503,9009.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""82f84f14f1a60c4d"
+24.201,hold,503,9011.62,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c7184537a9ab0d5c"
+24.2504,seatmap,503,9035.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8fbf0299b7f05579"
+24.3016,seatmap,503,9009.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c32c230bd555dc07"
+24.3006,hold,503,9011.0,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7e903cc5fdf35caf"
+24.3507,seatmap,503,9012.06,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ec2a5c75b97a6eac"
+24.4019,seatmap,503,9009.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""02e8b298f55180ac"
+24.4012,hold,503,9011.94,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ffb1d8df57ad1d0a"
+24.4513,seatmap,503,9009.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""51c3ef1f08896dae"
+24.501,seatmap,503,9009.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""87f2ba7df2fe9da6"
+24.5003,hold,503,9011.08,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ae11757472cc6cd6"
+24.5505,seatmap,503,9009.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""52f4f59dd6162464"
+24.6024,seatmap,503,9010.39,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c29ebb88654cfc9e"
+24.6014,hold,503,9011.96,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0243b278974c995d"
+24.6506,seatmap,503,9034.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b09d043644d50f20"
+24.7014,seatmap,503,9010.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7aac3c4e9121d736"
+24.7007,hold,503,9012.19,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ad6295abdadc661c"
+24.7507,seatmap,503,9008.34,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0e4fb8c339522195"
+24.8011,seatmap,503,9010.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""49e7e700c48d741c"
+24.8003,hold,503,9011.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cce866926832d7a9"
+24.8512,seatmap,503,9008.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""317a319cad413976"
+24.9006,hold,503,9009.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e8db8c89287d89ac"
+24.9014,seatmap,503,9009.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""07fa6a270ca64ca1"
+24.9506,seatmap,503,9008.93,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f24771c2fbb1b560"
+25.0003,hold,503,9008.93,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ec84a9d43e279f3c"
+25.001,seatmap,503,9008.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0d739c8e9a8bce0b"
+25.0504,seatmap,503,9010.41,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bbe02f3ba47aa2ff"
+25.1013,seatmap,503,9009.7,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""50572c0f0f56bbce"
+25.1005,hold,503,9011.42,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cef5a6b263fbbc9e"
+25.1506,seatmap,503,9011.15,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2575d10051bca648"
+25.2026,seatmap,503,9010.43,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7825d5de8fb734e1"
+25.2014,hold,503,9012.5,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""22f0eedcf0ad201a"
+25.2508,seatmap,503,9007.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""35f248fdf19396e6"
+25.3018,seatmap,503,9010.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""334c03c96548d261"
+25.301,hold,503,9012.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""14511d5ccafe6b1a"
+25.3514,seatmap,503,9011.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""16e5a85f6c0d4e87"
+25.4017,seatmap,503,9012.59,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""921baf85df9e8b51"
+25.4007,hold,503,9014.19,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""444ce6e36f10611d"
+25.4507,seatmap,503,9009.58,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""acba141f7270f190"
+25.5019,seatmap,503,9009.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6a531eaa18829b45"
+25.5011,hold,503,9013.05,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e97035ebd9c0609d"
+25.5512,seatmap,503,9008.37,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""00bf4a0d8f47b903"
+25.601,seatmap,503,9007.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""dbf6eb7e2cbe05f5"
+25.6004,hold,503,9008.95,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d789dfffa11fb78c"
+25.6506,seatmap,503,9009.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""34478973ab2559c9"
+25.7014,seatmap,503,9009.5,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c5a1639527487538"
+25.7007,hold,503,9011.86,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1dded20f58582aeb"
+25.7513,seatmap,503,9009.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ea9f5d53105ec21b"
+25.8018,seatmap,503,9008.52,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2438c2f1ae749fe8"
+25.8012,hold,503,9010.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9e1f20d9d9c03c99"
+25.8512,seatmap,503,9011.08,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""09d7e82e433ca28e"
+25.901,seatmap,503,9009.37,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""07800e5c2559ee8b"
+25.9003,hold,503,9010.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5878e1bb28a9734b"
+25.9503,seatmap,503,9009.86,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d30070ab7216174f"
+26.0017,seatmap,503,9010.82,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ef0ffdf417623f28"
+26.0007,hold,503,9045.43,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""92323cf4baab6b59"
+26.0508,seatmap,503,9007.17,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9d663dfcb3ccf8df"
+26.1012,seatmap,503,9007.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9c6fccd19ee64daa"
+26.1006,hold,503,9033.47,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""627ab99f7a7a0193"
+26.1508,seatmap,503,9010.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6a5d9fc4ec04245d"
+26.2022,seatmap,503,9008.9,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""096073875bd182db"
+26.2011,hold,503,9011.84,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d481466a873d01d2"
+26.2505,seatmap,503,9009.09,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e3bf75e296e68558"
+26.3013,hold,503,9012.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3aa4648347fd8fab"
+26.3028,seatmap,503,9011.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2f546412e5ded305"
+26.3511,seatmap,503,9009.62,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2e00c2a3a9af6bc7"
+26.4006,hold,503,9009.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cf3c443666bf4171"
+26.4013,seatmap,503,9009.16,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cf10f1ba4ac9902e"
+26.4513,seatmap,503,9009.27,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9da247fcf89d76df"
+26.5016,seatmap,503,9009.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""098bea1f0ce5ee35"
+26.5005,hold,503,9011.1,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""75b37b59f701ec6a"
+26.5514,seatmap,503,9008.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""01162caed46d87cc"
+26.6018,seatmap,503,9007.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7627ba065311b326"
+26.6011,hold,503,9009.02,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""88679b61663a90d7"
+26.6504,seatmap,503,9008.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4be010fec15c9da8"
+26.7009,hold,503,9009.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""875f239d41b87a6c"
+26.7017,seatmap,503,9009.57,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4795aa541bbc6d18"
+26.7506,seatmap,503,9009.9,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1dcd9a4db9389961"
+26.802,seatmap,503,9009.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""71bb07ee70f6380b"
+26.8011,hold,503,9011.08,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0da46bf000528238"
+26.8507,seatmap,503,9009.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e453096567d440ea"
+26.9013,seatmap,503,9008.12,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a35083331e942e82"
+26.9006,hold,503,9010.0,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""81306a26973161ad"
+26.9512,seatmap,503,9009.24,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f8e736cfa15871ec"
+27.0025,seatmap,503,9010.4,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a2175fe8f53107b0"
+27.0012,hold,503,9012.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""74f218c90bf80d67"
+27.0513,seatmap,503,9009.55,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a9d61c898121c1c4"
+27.1018,seatmap,503,9008.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""508fd6a92b8beeb0"
+27.1011,hold,503,9009.62,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""83d86b17b476429e"
+27.1506,seatmap,503,9010.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""aa22d1743016a24d"
+27.2024,seatmap,503,9010.33,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b54f901532f7963e"
+27.2013,hold,503,9011.93,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9aedd25e00eae01d"
+27.2504,seatmap,503,9009.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""615933ebc6dcb7c6"
+27.3008,hold,503,9011.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c2f1589e2ec634ea"
+27.3016,seatmap,503,9011.42,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4ae9a9cf181020f7"
+27.3508,seatmap,503,9008.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7e41708a6da62dc5"
+27.4015,seatmap,503,9010.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""04a456e61f7fc66e"
+27.4007,hold,503,9013.84,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c2e96660e113e750"
+27.4513,seatmap,503,9006.74,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""513c0a31ca8336d4"
+27.5021,seatmap,503,9009.73,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2a8e8b3c951c5d4c"
+27.5011,hold,503,9011.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""161001f334748e53"
+27.5506,seatmap,503,9009.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2014ac6879e00891"
+27.6004,hold,503,9008.05,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""16edbb41361ec816"
+27.6012,seatmap,503,9007.93,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2ac6f8bbee230b9c"
+27.6508,seatmap,503,9008.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ac3f114ca6aaa3b8"
+27.7014,seatmap,503,9011.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5ab04f2a93800605"
+27.7004,hold,503,9013.15,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1b1fed93160246e4"
+27.7505,seatmap,503,9009.8,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""05f4c92e6850c618"
+27.8022,seatmap,503,9009.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0b3675166001fb5b"
+27.8011,hold,503,9011.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""97a72356e02a1e17"
+27.8505,seatmap,503,9007.69,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""94c9e3140e358626"
+27.9018,seatmap,503,9009.3,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c54a0a33ede784da"
+27.901,hold,503,9010.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""39f93213a7d259e8"
+27.9508,seatmap,503,9010.79,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""67474085851f2ee7"
+28.0015,seatmap,503,9009.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ab3ed58ee978cb21"
+28.0007,hold,503,9011.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""38a13ee584c23a3b"
+28.0512,seatmap,503,9007.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""24f5b0fb0d52f570"
+28.1009,hold,503,9010.53,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""33b8d394cebd0365"
+28.1017,seatmap,503,9010.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f9c34c576cdcb5a2"
+28.1505,seatmap,503,9012.24,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ff66117205591055"
+28.2013,hold,503,9013.55,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e050f1511224b567"
+28.2029,seatmap,503,9012.47,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1cbc8121fa992995"
+28.2508,seatmap,503,9010.06,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6d2ec5a2110c7fba"
+28.3021,seatmap,503,9012.02,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""79ccc7962099174e"
+28.3005,hold,503,9017.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1540e18151cc1b9f"
+28.3513,seatmap,503,9012.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""23a20209f658d148"
+28.4011,hold,503,9011.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3469bff16dac559f"
+28.4029,seatmap,503,9012.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ffd1551b1918db29"
+28.4506,seatmap,503,9012.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b5d5f5f4d6e31f00"
+28.5013,hold,503,9011.11,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7ab7ca5ab0d6f723"
+28.5026,seatmap,503,9052.71,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1e19ac6ac89e38c8"
+28.5511,seatmap,503,9007.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""227a833d13468959"
+28.6015,seatmap,503,9010.48,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6c285fb15376aafa"
+28.6007,hold,503,9012.06,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e644d0a08333d80e"
+28.6511,seatmap,503,9010.73,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6f9a39f607b3afb1"
+28.7022,seatmap,503,9010.4,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ba95c0d7d9a23ac3"
+28.7012,hold,503,9013.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""50c5d71cec1d0a2a"
+28.7506,seatmap,503,9009.83,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""20f815cffe2b7d4e"
+28.8016,seatmap,503,9010.27,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""734595a07e11153a"
+28.8007,hold,503,9015.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9783478641dd438e"
+28.8506,seatmap,503,9008.49,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""303c495483d8c3dc"
+28.9009,hold,503,9011.17,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c5676c6348060290"
+28.9017,seatmap,503,9011.43,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bd19085cee0581c9"
+28.9512,seatmap,503,9011.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""269c7b721464a389"
+29.0021,seatmap,503,9012.81,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""61cfcf8b1c537aab"
+29.0008,hold,503,9047.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c146159792b313bf"
+29.0512,seatmap,503,9009.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bed94bdf47c56d26"
+29.1014,seatmap,503,9009.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""66638db54407703d"
+29.1006,hold,503,9036.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""83bac1d0b5962f04"
+29.151,seatmap,503,9007.5,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b4a8a76ba0cac2d9"
+29.2011,seatmap,503,9007.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c8b495c20b587258"
+29.2003,hold,503,9010.79,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c276fe9b75da9a18"
+29.2512,seatmap,503,9011.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1c904e8ab5967e4c"
+29.3018,seatmap,503,9009.73,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""30ff9ac1e9825a0f"
+29.3009,hold,503,9011.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""96cfb9656113e3a5"
+29.3508,seatmap,503,9008.06,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8986a6a9248f1bc6"
+29.4018,seatmap,503,9007.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""92b953284cbf910e"
+29.4008,hold,503,9009.81,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b4c605caf8919dc3"
+29.4513,seatmap,503,9009.07,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a6b1ce3f29cb8b75"
+29.5017,seatmap,503,9007.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""69efe8f5d5fd78e9"
+29.5009,hold,503,9010.14,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""06947760e299f6f4"
+29.5512,seatmap,503,9007.15,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b312df235e00f18f"
+29.6013,seatmap,503,9009.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fd9a969ac655aece"
+29.6005,hold,503,9011.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1b6f711f16da3bbd"
+29.6511,seatmap,503,9008.19,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9f00d36ac0ce77bd"
+29.7024,seatmap,503,9008.93,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1b0439cf673ed58a"
+29.7011,hold,503,9011.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7ef762be933a1f11"
+29.751,seatmap,503,9009.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6e0d533f4c8749d8"
+29.8006,hold,503,9010.1,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bc30b6a6b38def32"
+29.8015,seatmap,503,9009.94,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a833faffeffb4313"
+29.8507,seatmap,503,9007.57,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e6a967f950573980"
+29.9016,seatmap,503,9008.09,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ba70f39a191f9fee"
+29.9007,hold,503,9012.16,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""219a617e128e50cd"
+29.9509,seatmap,503,9007.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2ee217f1d28e248d"
+30.0023,seatmap,503,9007.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e3eeec8b28f82732"
+30.0013,hold,503,9010.77,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""96a0a5fe2c34142d"
+30.0511,seatmap,503,9007.58,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ea305ebd623ee3c3"
+30.1007,hold,503,9013.0,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b3a04589227d4818"
+30.102,seatmap,503,9013.09,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bda6d2ad532bb2a8"
+30.1506,seatmap,503,9007.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1f76efefffe24d24"
+30.2012,hold,503,9009.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b3fd7858176c25e5"
+30.2027,seatmap,503,9008.71,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cc413e3d4f9b6c75"
+30.2508,seatmap,503,9007.27,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ed269b37ef844a7c"
+30.3019,seatmap,503,9007.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""112cc0b566646db9"
+30.3007,hold,503,9009.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""53f7ab813be37414"
+30.3512,seatmap,503,9008.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""91b546961c4d7e3e"
+30.4012,hold,503,9009.51,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2a7ef56aa3c863f3"
+30.4021,seatmap,503,9009.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""72799aa9f6ad1a2a"
+30.4509,seatmap,503,9008.21,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8c073ea18cd240ca"
+30.5022,seatmap,503,9009.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e956ad3fb0e258b5"
+30.5014,hold,503,9010.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6c12da723852c0a1"
+30.5507,seatmap,503,9007.53,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""75572cc029d98aac"
+30.6023,seatmap,503,9007.56,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4a99761c1fece1be"
+30.6015,hold,503,9009.13,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""91fff6f35bb2c9bb"
+30.6505,seatmap,503,9007.68,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f9b9a440606d71de"
+30.7016,seatmap,503,9007.34,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cd896391096921ae"
+30.7007,hold,503,9009.4,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""36167dd63bc1e6da"
+30.7512,seatmap,503,9006.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""10d114437366a2b0"
+30.8004,hold,503,9009.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""543eeb2fec5667e7"
+30.8016,seatmap,503,9008.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""756fa7937c5eca92"
+30.8506,seatmap,503,9007.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a7b366e69304d7e9"
+30.9017,seatmap,503,9007.77,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""94184252b2c35803"
+30.9007,hold,503,9012.24,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""efe3bb771b76f890"
+30.9505,seatmap,503,9009.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""91a7d70d92d07362"
+31.0022,seatmap,503,9007.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b3c02904d44972c8"
+31.0012,hold,503,9009.59,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f2dbabeaa10cdb41"
+31.0513,seatmap,503,9008.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""648885bb68157015"
+31.1026,seatmap,503,9008.12,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""dd8c177ed52f63da"
+31.1013,hold,503,9012.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a429e92483f65f33"
+31.1506,seatmap,503,9008.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a395f955a6730d38"
+31.2021,seatmap,503,9007.79,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""db7fcb9f4385d59d"
+31.2013,hold,503,9011.37,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ccf06a01b3d658f0"
+31.2509,seatmap,503,9009.86,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""45262e30d12b5701"
+31.3047,seatmap,503,9010.47,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c079222c837e6ac2"
+31.3013,hold,503,9014.57,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7b089371a35e79f3"
+31.3508,seatmap,503,9009.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5b821097356876fb"
+31.4007,hold,503,9012.64,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9d2b4a043258bb35"
+31.4023,seatmap,503,9011.76,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""817a2257b711b5d4"
+31.451,seatmap,503,9008.83,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""427cea23bd31231f"
+31.5017,seatmap,503,9008.39,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4c4ea33c9cfbbf08"
+31.5009,hold,503,9011.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ce33b0566de8cfd2"
+31.551,seatmap,503,9007.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3deda84f24f23179"
+31.6018,seatmap,503,9008.5,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""78b57415f4cfca26"
+31.6008,hold,503,9010.27,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""750177a4c586562e"
+31.6512,seatmap,503,9009.69,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e53104dbf3e5be89"
+31.7007,hold,503,9012.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0cadd4555b07c151"
+31.7016,seatmap,503,9012.43,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6df8b2202707caf5"
+31.7508,seatmap,503,9008.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5260c73ebc258e1a"
+31.8017,seatmap,503,9009.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b3fff31042856d24"
+31.8005,hold,503,9011.76,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""679b2eaf63cd67c8"
+31.8505,seatmap,503,9010.05,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cc97a8540466b13f"
+31.9015,seatmap,503,9008.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9fd45c47d1157e10"
+31.9006,hold,503,9009.94,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""71d461a452fe0b3e"
+31.9509,seatmap,503,9008.09,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""74f7ca8b49a32571"
+32.002,seatmap,503,9009.16,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4b612feea535dc8a"
+32.0006,hold,503,9011.37,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""dd6c8a9666227323"
+32.0511,seatmap,503,9006.47,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a76dc85626648751"
+32.1021,seatmap,503,9007.78,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""06e6fe518fb0992c"
+32.1011,hold,503,9009.56,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e3e80a67d08cc861"
+32.1507,seatmap,503,9008.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a5e95089c31d0fb3"
+32.2022,seatmap,503,9007.97,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b5b8f5b7cb89a0a5"
+32.2012,hold,503,9010.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1bfa52b6ba0a5ed9"
+32.2511,seatmap,503,9009.78,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7b1920ac65911693"
+32.302,seatmap,503,9008.51,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b21a352bf5c277ea"
+32.3011,hold,503,9012.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1beb50713a963446"
+32.3512,seatmap,503,9008.7,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""55812897606e3f45"
+32.4019,seatmap,503,9007.78,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""28458ce066b88de5"
+32.401,hold,503,9010.61,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b2caa695dfa99442"
+32.451,seatmap,503,9008.34,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""aff73593cf3ba54a"
+32.5017,seatmap,503,9008.16,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""efab2d2e34e27a87"
+32.5007,hold,503,9009.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9b6d061c59ffae99"
+32.551,seatmap,503,9008.03,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a541a20f50bbaeeb"
+32.6028,seatmap,503,9009.48,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""facb8e2a640f03bb"
+32.6014,hold,503,9012.02,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e495923e33a38586"
+32.651,seatmap,503,9007.82,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d439d7708f4775bb"
+32.7022,seatmap,503,9007.7,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4f20eeef9cf03c63"
+32.7012,hold,503,9010.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""db01e5c64f90f9aa"
+32.7512,seatmap,503,9008.51,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f8c09f75095294a7"
+32.8009,hold,503,9010.8,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3866a5298f2a1116"
+32.8022,seatmap,503,9010.83,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4e7d34c59e6a9636"
+32.8507,seatmap,503,9009.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7c483b7474d398ce"
+32.9023,seatmap,503,9008.02,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c10e16111266339a"
+32.901,hold,503,9012.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0bc0c5822d1c7b1b"
+32.9508,seatmap,503,9007.41,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e487a19e3bbc057d"
+33.0022,seatmap,503,9007.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9428ed29a22e8ddd"
+33.0007,hold,503,9012.8,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e66435bc0dcb7d59"
+33.0506,seatmap,503,9008.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""55f0c584c2f7d230"
+33.1029,seatmap,503,9008.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d44e014bb27f179b"
+33.1015,hold,503,9012.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fc5133239da115b8"
+33.1505,seatmap,503,9007.41,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4401e7f1c025f40f"
+33.2006,hold,503,9008.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""922948ce6c54dc7a"
+33.2016,seatmap,503,9008.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2bdca543c104ce25"
+33.2508,seatmap,503,9007.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fea67b07086d05a5"
+33.3016,seatmap,503,9007.01,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""dc9c8ff546d521e4"
+33.3007,hold,503,9009.96,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""38e9e8d620e4a3d0"
+33.3509,seatmap,503,9009.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""69cc3954901a1c71"
+33.401,hold,503,9009.99,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""09e72e799b8987be"
+33.402,seatmap,503,9009.78,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8d617b7fb31e9c7d"
+33.4504,seatmap,503,9007.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b8b06978b0a88d6d"
+33.5017,seatmap,503,9009.8,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f358361f9a950e2a"
+33.5009,hold,503,9011.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""14951b1326aced96"
+33.5506,seatmap,503,9009.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""abb98823974ca657"
+33.6022,seatmap,503,9007.14,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""38984ecabefefd49"
+33.6012,hold,503,9010.03,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""247916af63a741ca"
+33.6506,seatmap,503,9009.11,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""afc03d75e6f1b5ce"
+33.7014,seatmap,503,9008.95,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c1663ffe7e993dae"
+33.7006,hold,503,9010.82,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9102c67ca4623fac"
+33.7512,seatmap,503,9007.39,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""09cc592fbb17fd96"
+33.8013,hold,503,9009.26,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""328ba7af9e363cee"
+33.8025,seatmap,503,9009.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1a0088e67ebacca3"
+33.8513,seatmap,503,9007.9,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d5fdfeb37ae1d9b4"
+33.9018,seatmap,503,9008.93,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fc3ed41ccc191961"
+33.9008,hold,503,9013.49,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8e02500602b9d86f"
+33.9514,seatmap,503,9010.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d54f304d7dd7d7b3"
+34.0017,seatmap,503,9007.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9eca39ef050ef5fd"
+34.0008,hold,503,9010.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d523ab5a3b54b23b"
+34.051,seatmap,503,9008.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""51f36a212e247708"
+34.1012,hold,503,9010.27,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""532046e8c00fc52a"
+34.1026,seatmap,503,9010.09,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""13b52a83dfe5a65b"
+34.1511,seatmap,503,9010.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c61f26e3b95b3fc5"
+34.2024,seatmap,503,9009.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b232b166eb0c424b"
+34.2011,hold,503,9010.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6f615813cbb09bfb"
+34.2512,seatmap,503,9009.71,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""eec107ae9b3d8b4a"
+34.3022,seatmap,503,9009.9,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""55ec258c5da4e23e"
+34.3013,hold,503,9011.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f630e4322784ff4c"
+34.3507,seatmap,503,9008.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c50b3ec5b2b2e0f5"
+34.4022,seatmap,503,9009.91,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""12881ba0e733b5a0"
+34.4013,hold,503,9011.53,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""07a47cf010d0f0de"
+34.4523,seatmap,503,9007.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6cabdef09d545169"
+34.5018,seatmap,503,9008.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""09f6eccffc9fbd4f"
+34.5006,hold,503,9013.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""19bfce995b9a9aab"
+34.5513,seatmap,503,9008.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e04ee452c6424752"
+34.6016,seatmap,503,9009.5,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d60a15cdc2b7c74f"
+34.6008,hold,503,9012.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""48c7314a1cff2654"
+34.6506,seatmap,503,9008.15,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""eb35d048b4fab701"
+34.7013,hold,503,9012.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e695a006945c3cbe"
+34.7024,seatmap,503,9012.39,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c238f7fb3d8735c8"
+34.7508,seatmap,503,9007.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""dd5b2d296b314b34"
+34.8024,seatmap,503,9008.31,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4194aa06573c45f5"
+34.8011,hold,503,9010.21,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""580fdc39da71cb5a"
+34.8509,seatmap,503,9008.32,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b9d620b9dd23c56f"
+34.9015,seatmap,503,9007.91,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""91b68a3831e422a4"
+34.9006,hold,503,9011.55,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""41be70818bee4770"
+34.9511,seatmap,503,9007.95,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""063c18ec4cf8b42f"
+35.002,seatmap,503,9010.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7f50be16afc2cc35"
+35.0006,hold,503,9013.09,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""07b0d3fe74038ade"
+35.0503,seatmap,503,9009.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""40c4bee45b796d4b"
+35.1013,hold,503,9010.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""625e14647da8f31c"
+35.1022,seatmap,503,9010.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""581b8d17912a7e38"
+35.1512,seatmap,503,9008.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3f0059da893cfe83"
+35.2013,seatmap,503,9009.73,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c7b89dcbd9c2029b"
+35.2006,hold,503,9011.42,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d1d524eb946ade07"
+35.2512,seatmap,503,9007.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a82d64dea4c53460"
+35.3022,seatmap,503,9008.99,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9aa75705edb894a7"
+35.3009,hold,503,9012.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""62969ba87ef5ca87"
+35.3518,seatmap,503,9009.69,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""fcfbfec41b9da671"
+35.4021,seatmap,503,9009.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""2a9e469dc9cf1d46"
+35.401,hold,503,9012.77,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bf5418d4f26f53eb"
+35.4507,seatmap,503,9010.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e821c7dd0574a6c4"
+35.501,hold,503,9010.97,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cd5bde03cfb6ceb6"
+35.5021,seatmap,503,9010.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""50a313398393e2ec"
+35.5508,seatmap,503,9009.21,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0889beb14ffa3b3a"
+35.6018,seatmap,503,9012.05,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e77c35fdbeff5830"
+35.6009,hold,503,9013.95,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8e2fe1948a90c746"
+35.6503,seatmap,503,9010.02,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""08ea8eb34ce62428"
+35.7026,seatmap,503,9009.21,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f2e4f151661c31f5"
+35.7012,hold,503,9011.86,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""944222f21df33107"
+35.7505,seatmap,503,9010.01,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""99f86b6b786aefee"
+35.8019,seatmap,503,9009.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d5cb8d963a81c6a0"
+35.8008,hold,503,9011.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""58afef541cd71cf0"
+35.8504,seatmap,503,9010.01,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3568eab3c539b3d3"
+35.9011,hold,503,9010.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""619a3a5d7373d900"
+35.902,seatmap,503,9011.19,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c9b9eeee7390964f"
+35.9508,seatmap,503,9009.12,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""290c03294464fa10"
+36.0008,hold,503,9009.94,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ef1febe131af6300"
+36.0016,seatmap,503,9009.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f2437937cfb653b4"
+36.0508,seatmap,503,9009.21,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b2a7d53fe6583d31"
+36.1019,seatmap,503,9008.97,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""510e7ead88abc670"
+36.1011,hold,503,9012.17,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""38ec95eb860c55b6"
+36.151,seatmap,503,9010.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""29c2bc07b1221ab5"
+36.2024,seatmap,503,9008.81,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""25cb2948261a936c"
+36.2011,hold,503,9011.47,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""588a85535aa6da10"
+36.2504,seatmap,503,9008.08,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""41b0105d86190d2c"
+36.3022,seatmap,503,9007.33,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0c5a18d2f049265e"
+36.3013,hold,503,9009.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0466c570c71bd56e"
+36.3513,seatmap,503,9008.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""bcda22e71de6558f"
+36.4008,hold,503,9011.44,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7bed1786d584e9dd"
+36.402,seatmap,503,9011.29,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d816e2fe2e81863f"
+36.4518,seatmap,503,9006.88,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""eec8059d1e7cec22"
+36.5027,seatmap,503,9010.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b236dc886dc5ef9d"
+36.5013,hold,503,9013.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8cf3c9567c210091"
+36.5506,seatmap,503,9008.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""78365e6fecb4f7f5"
+36.6019,seatmap,503,9008.58,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6e4f03152868e192"
+36.6011,hold,503,9010.16,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7a80b0d66891adab"
+36.6504,seatmap,503,9008.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""159f0e6a8bcfbd76"
+36.7015,seatmap,503,9009.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0234dd23a36adc30"
+36.7007,hold,503,9013.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""c5827d2d9e5769d3"
+36.7507,seatmap,503,9008.76,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""52a3a4b85d227462"
+36.8006,hold,503,9009.7,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""83a7652499a45839"
+36.8015,seatmap,503,9009.7,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""89712680c27a8679"
+36.8505,seatmap,503,9009.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1eaeb823de61b64e"
+36.9006,hold,503,9009.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7109a110ee248113"
+36.9019,seatmap,503,9009.18,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""18e77012a400a73a"
+36.9512,seatmap,503,9008.13,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""b42cf6a513b6a08c"
+37.0018,seatmap,503,9009.98,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""96e809c0c519a577"
+37.0009,hold,503,9011.85,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ef73af9c451fca6d"
+37.0512,seatmap,503,9008.37,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""63e65a5b59e5081b"
+37.1013,seatmap,503,9008.05,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7c22169b88be6c58"
+37.1004,hold,503,9011.75,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""72c3dca69bc09495"
+37.1512,seatmap,503,9011.45,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a412c6d4ee74198d"
+37.2021,seatmap,503,9008.54,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""492a8383d9eaeb7d"
+37.201,hold,503,9011.33,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""847495e048826b6e"
+37.2507,seatmap,503,9008.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""55986a692e2f636b"
+37.3025,seatmap,503,9010.11,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""d60c2b1e6e77fa51"
+37.3012,hold,503,9012.25,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""aa1491e30dee5abb"
+37.351,seatmap,503,9008.86,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""45dff313b554f427"
+37.4022,seatmap,503,9011.42,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""19b74aa357b79427"
+37.401,hold,503,9013.36,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0bd6ba8a202a77f5"
+37.4504,seatmap,503,9009.24,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e7a1b9ba3ec9b847"
+37.5021,seatmap,503,9009.38,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1b908de8ece531e2"
+37.501,hold,503,9011.76,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4f27d26fb2098803"
+37.5506,seatmap,503,9010.63,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""18b3725c9c322f29"
+37.6023,seatmap,503,9010.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ddddd9c605003d26"
+37.6011,hold,503,9012.46,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""8280d1c6da7ccd64"
+37.651,seatmap,503,9008.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0c257d4269bfd0e2"
+37.7025,seatmap,503,9012.94,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""56062a241dcca809"
+37.7011,hold,503,9015.72,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""9a2f64989407f7bf"
+37.7522,seatmap,503,9007.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""99501cadc7f787a8"
+37.8008,hold,503,9010.56,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""eccdac691364edab"
+37.8019,seatmap,503,9010.22,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""07248037bf603680"
+37.8512,seatmap,503,9012.12,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""79e6612379f42564"
+37.9036,seatmap,503,9008.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1fd73f5c38257446"
+37.9015,hold,503,9011.53,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""822ee82b7c71a97c"
+37.9503,seatmap,503,9007.98,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0da916604ef2318f"
+38.0022,seatmap,503,9010.36,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""ede3e76f92b296da"
+38.0007,hold,503,9013.01,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""6cc0f36dcbc2f6ad"
+38.0513,seatmap,503,9008.57,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""0012c2857b70cafc"
+38.1009,hold,503,9011.2,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e4b8b824294ef589"
+38.102,seatmap,503,9011.04,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a610e5a1a30d0187"
+38.1512,seatmap,503,9010.67,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""5eec239837ab4b67"
+38.2017,seatmap,503,9009.92,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""665b97d4ce9178e0"
+38.2007,hold,503,9011.9,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1a2b46ab2f84e36a"
+38.2504,seatmap,503,9009.35,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""caf651e06d3b1718"
+38.3019,seatmap,503,9010.76,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""f1b5485e13ace0a8"
+38.3008,hold,503,9012.89,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4ed1977190309dc6"
+38.3505,seatmap,503,9011.28,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""4dec54b11f5ff99b"
+38.4022,seatmap,503,9009.91,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""296aa466e49dfcba"
+38.4011,hold,503,9012.23,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""a679e5337a02374a"
+38.4509,seatmap,503,9008.65,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""1548f8c8d717791b"
+38.5006,hold,503,9009.66,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""707ba0858d0aad7b"
+38.5017,seatmap,503,9012.87,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""cc3b04524d448896"
+38.5512,seatmap,503,9010.19,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""7bfc08154fcf5250"
+38.6018,seatmap,503,9013.6,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""e60a6f69b3253827"
+38.6512,seatmap,503,9010.48,error,"{""error"":""SALES_PAUSED"",""message"":""database unavailable – nothing was changed, try again"",""request_id"":""3e791adf310c38c6"
+41.8513,seatmap,200,5822.03,ok,
+44.8509,seatmap,200,2823.21,ok,
+38.8507,seatmap,200,8825.27,ok,
+41.9505,seatmap,200,5741.94,ok,
+44.9505,seatmap,200,2743.41,ok,
+38.9511,seatmap,200,8744.0,ok,
+41.7021,seatmap,200,5999.35,ok,
+44.7018,seatmap,200,3001.23,ok,
+38.7016,seatmap,200,9002.04,ok,
+42.0508,seatmap,200,5659.2,ok,
+45.0507,seatmap,200,2659.84,ok,
+39.0513,seatmap,200,8664.58,ok,
+41.8021,seatmap,200,5929.4,ok,
+41.7513,seatmap,200,5982.51,ok,
+38.8022,seatmap,200,8932.35,ok,
+38.7506,seatmap,200,8984.8,ok,
+44.8021,seatmap,200,2934.77,ok,
+44.7513,seatmap,200,2986.35,ok,
+45.2509,seatmap,200,2500.32,ok,
+42.2512,seatmap,200,5501.74,ok,
+45.3512,seatmap,200,2405.51,ok,
+39.2506,seatmap,200,8507.0,ok,
+41.9017,seatmap,200,5858.4,ok,
+38.9016,seatmap,200,8859.73,ok,
+42.3509,seatmap,200,5412.63,ok,
+39.3512,seatmap,200,8413.41,ok,
+44.9019,seatmap,200,2864.59,ok,
+45.1025,seatmap,200,2672.8,ok,
+42.1025,seatmap,200,5674.92,ok,
+45.1505,seatmap,200,2629.08,ok,
+39.102,seatmap,200,8679.9,ok,
+42.1513,seatmap,200,5632.4,ok,
+39.1504,seatmap,200,8636.36,ok,
+42.0016,seatmap,200,5808.26,ok,
+45.0024,seatmap,200,2808.91,ok,
+39.0009,seatmap,200,8817.76,ok,
+45.4506,seatmap,200,2384.39,ok,
+39.4508,seatmap,200,8386.62,ok,
+42.4511,seatmap,200,5387.83,ok,
+45.2019,seatmap,200,2641.37,ok,
+42.2019,seatmap,200,5643.7,ok,
+39.2015,seatmap,200,8645.69,ok,
+45.5517,seatmap,200,2304.46,ok,
+42.5503,seatmap,200,5308.01,ok,
+39.5514,seatmap,200,8309.64,ok,
+45.7512,seatmap,200,2112.5,ok,
+42.7507,seatmap,200,5114.91,ok,
+45.8504,seatmap,200,2017.93,ok,
+39.7513,seatmap,200,8118.91,ok,
+42.851,seatmap,200,5022.72,ok,
+39.8508,seatmap,200,8025.01,ok,
+45.9513,seatmap,200,1929.6,ok,
+42.9518,seatmap,200,4931.52,ok,
+46.051,seatmap,200,1837.17,ok,
+39.9512,seatmap,200,7939.15,ok,
+43.0507,seatmap,200,4841.79,ok,
+40.0511,seatmap,200,7844.82,ok,
+45.302,seatmap,200,2599.06,ok,
+42.3014,seatmap,200,5602.12,ok,
+39.3014,seatmap,200,8605.55,ok,
+46.1503,seatmap,200,1759.19,ok,
+43.151,seatmap,200,4761.08,ok,
+46.2506,seatmap,200,1665.56,ok,
+40.1515,seatmap,200,7767.21,ok,
+43.2513,seatmap,200,4673.1,ok,
+40.2509,seatmap,200,7676.11,ok,
+46.3507,seatmap,200,1578.92,ok,
+43.3511,seatmap,200,4581.23,ok,
+40.3512,seatmap,200,7583.82,ok,
+46.4517,seatmap,200,1485.99,ok,
+43.4511,seatmap,200,4489.25,ok,
+45.6505,seatmap,200,2302.71,ok,
+42.6504,seatmap,200,5305.98,ok,
+40.4513,seatmap,200,7509.85,ok,
+46.551,seatmap,200,1415.13,ok,
+42.4018,seatmap,200,5567.88,ok,
+39.402,seatmap,200,8571.36,ok,
+45.4021,seatmap,200,2576.21,ok,
+43.5513,seatmap,200,4430.36,ok,
+40.551,seatmap,200,7434.06,ok,
+46.6508,seatmap,200,1339.62,ok,
+39.6509,seatmap,200,8344.89,ok,
+43.6503,seatmap,200,4350.09,ok,
+40.6503,seatmap,200,7353.99,ok,
+46.7511,seatmap,200,1256.85,ok,
+43.7521,seatmap,200,4261.26,ok,
+40.7513,seatmap,200,7281.49,ok,
+46.8504,seatmap,200,1186.79,ok,
+43.8507,seatmap,200,4190.53,ok,
+40.8505,seatmap,200,7194.56,ok,
+46.9513,seatmap,200,1097.72,ok,
+40.9508,seatmap,200,7102.56,ok,
+43.9504,seatmap,200,4107.68,ok,
+47.0509,seatmap,200,1011.21,ok,
+44.051,seatmap,200,4015.8,ok,
+41.0512,seatmap,200,7020.27,ok,
+44.2513,seatmap,200,3834.46,ok,
+47.1513,seatmap,200,939.04,ok,
+47.2509,seatmap,200,844.29,ok,
+44.1508,seatmap,200,3949.74,ok,
+41.1509,seatmap,200,6955.86,ok,
+41.2511,seatmap,200,6860.75,ok,
+47.3509,seatmap,200,770.06,ok,
+41.3506,seatmap,200,6776.23,ok,
+44.351,seatmap,200,3780.94,ok,
+47.5518,seatmap,200,585.87,ok,
+47.4507,seatmap,200,693.06,ok,
+44.4511,seatmap,200,3698.47,ok,
+41.4508,seatmap,200,6705.2,ok,
+41.5508,seatmap,200,6610.68,ok,
+44.551,seatmap,200,3615.6,ok,
+45.5023,seatmap,200,2671.12,ok,
+42.5022,seatmap,200,5676.7,ok,
+39.5015,seatmap,200,8682.51,ok,
+45.7016,seatmap,200,2503.13,ok,
+42.7021,seatmap,200,5508.51,ok,
+45.8019,seatmap,200,2414.6,ok,
+39.7022,seatmap,200,8520.39,ok,
+42.8019,seatmap,200,5426.28,ok,
+39.8019,seatmap,200,8431.75,ok,
+42.9017,seatmap,200,5338.17,ok,
+45.9022,seatmap,200,2345.17,ok,
+39.9018,seatmap,200,8351.63,ok,
+42.6022,seatmap,200,5657.21,ok,
+39.6016,seatmap,200,8665.24,ok,
+45.602,seatmap,200,2670.8,ok,
+43.1022,seatmap,200,5176.48,ok,
+46.1019,seatmap,200,2183.82,ok,
+44.6521,seatmap,200,3712.53,ok,
+47.6507,seatmap,200,720.57,ok,
+47.753,seatmap,200,624.77,ok,
+41.6506,seatmap,200,6737.66,ok,
+43.0021,seatmap,200,5396.01,ok,
+46.2018,seatmap,200,2205.33,ok,
+40.0016,seatmap,200,8418.31,ok,
+46.0017,seatmap,200,2431.69,ok,
+47.8504,seatmap,200,589.99,ok,
+40.2023,seatmap,200,8245.76,ok,
+43.2025,seatmap,200,5252.81,ok,
+46.4024,seatmap,200,2059.8,ok,
+43.4015,seatmap,200,5067.46,ok,
+40.1022,seatmap,200,8376.05,ok,
+40.3022,seatmap,200,8185.81,ok,
+43.3023,seatmap,200,5193.36,ok,
+46.3015,seatmap,200,2201.82,ok,
+40.4023,seatmap,200,8111.02,ok,
+46.502,seatmap,200,2019.78,ok,
+43.502,seatmap,200,5030.68,ok,
+40.5022,seatmap,200,8039.54,ok,
+46.702,seatmap,200,1849.75,ok,
+43.702,seatmap,200,4858.04,ok,
+46.8018,seatmap,200,1792.82,ok,
+40.7024,seatmap,200,7900.81,ok,
+43.8017,seatmap,200,4809.54,ok,
+40.8017,seatmap,200,7819.58,ok,
+46.9018,seatmap,200,1727.89,ok,
+43.9017,seatmap,200,4737.8,ok,
+47.0017,seatmap,200,1646.82,ok,
+40.9022,seatmap,200,7756.89,ok,
+44.0025,seatmap,200,4665.52,ok,
+41.0024,seatmap,200,7674.19,ok,
+44.1021,seatmap,200,4587.1,ok,
+47.1022,seatmap,200,1602.2,ok,
+40.6018,seatmap,200,8117.61,ok,
+46.6018,seatmap,200,2127.56,ok,
+43.6019,seatmap,200,5140.83,ok,
+41.1024,seatmap,200,7652.87,ok,
+47.2021,seatmap,200,1562.82,ok,
+41.2024,seatmap,200,7575.02,ok,
+44.2025,seatmap,200,4585.47,ok,
+44.3016,seatmap,200,4497.55,ok,
+47.3021,seatmap,200,1507.73,ok,
+41.3024,seatmap,200,7519.59,ok,
+41.4023,seatmap,200,7432.89,ok,
+47.4022,seatmap,200,1443.38,ok,
+44.4019,seatmap,200,4457.62,ok,
+41.6036,seatmap,200,7266.36,ok,
+47.6021,seatmap,200,1277.3,ok,
+44.6025,seatmap,200,4286.24,ok,
+41.5019,seatmap,200,7397.39,ok,
+44.5021,seatmap,200,4408.06,ok,
+47.5024,seatmap,200,1423.27,ok,
+38.8009,hold,200,10136.18,ok,
+42.1012,hold,200,6846.52,ok,
+39.002,hold,200,9960.4,ok,
+45.2006,hold,200,3775.04,ok,
+42.3005,hold,200,6691.23,ok,
+42.2011,hold,200,6805.31,ok,
+45.4009,hold,200,3618.16,ok,
+42.5012,hold,200,6530.22,ok,
+47.8034,seatmap,200,1252.23,ok,
+47.7052,seatmap,200,1363.49,ok,
+39.4009,hold,200,10160.79,ok,
+45.6008,hold,200,3977.42,ok,
+42.4009,hold,200,7191.61,ok,
+45.7004,hold,200,3904.73,ok,
+45.0012,hold,200,4617.88,ok,
+42.701,hold,200,6929.66,ok,
+46.1008,hold,200,3543.93,ok,
+45.901,hold,200,3756.54,ok,
+39.9008,hold,200,9772.48,ok,
+42.6012,hold,200,7087.62,ok,
+39.7007,hold,200,10001.34,ok,
+42.9006,hold,200,6819.75,ok,
+42.8009,hold,200,6940.36,ok,
+39.801,hold,200,9958.83,ok,
+39.6006,hold,200,10176.14,ok,
+45.8008,hold,200,3992.42,ok,
+42.0005,hold,200,7806.1,ok,
+43.0009,hold,200,6819.42,ok,
+40.0005,hold,200,9833.95,ok,
+38.9006,hold,200,10952.74,ok,
+46.2009,hold,200,3670.77,ok,
+39.2005,hold,200,10688.62,ok,
+41.6013,hold,200,8304.34,ok,
+43.1007,hold,200,6823.9,ok,
+39.1009,hold,200,10839.09,ok,
+46.3004,hold,200,3652.69,ok,
+43.3012,hold,200,6666.17,ok,
+39.3003,hold,200,10684.57,ok,
+40.1012,hold,200,9901.07,ok,
+40.3011,hold,200,9722.6,ok,
+45.501,hold,200,4537.39,ok,
+47.7037,hold,200,2349.97,ok,
+46.5009,hold,200,3573.3,ok,
+40.2012,hold,200,9949.48,ok,
+43.2015,hold,200,6966.24,ok,
+43.4006,hold,200,6782.14,ok,
+46.4012,hold,200,3794.82,ok,
+38.6006,hold,200,11609.07,ok,
+46.701,hold,200,3523.55,ok,
+46.0006,hold,200,4240.84,ok,
+40.5011,hold,200,9755.06,ok,
+46.9007,hold,200,3368.32,ok,
+45.3008,hold,200,4980.68,ok,
+41.801,hold,200,8493.72,ok,
+43.701,hold,200,6608.73,ok,
+46.6006,hold,200,3723.16,ok,
+40.4012,hold,200,9936.7,ok,
+40.7012,hold,200,9650.96,ok,
+45.1014,hold,200,5264.46,ok,
+40.9011,hold,200,9478.99,ok,
+43.9007,hold,200,6492.5,ok,
+43.6009,hold,200,6805.67,ok,
+43.5009,hold,200,6918.6,ok,
+40.6006,hold,200,9831.5,ok,
+41.3012,hold,200,9145.22,ok,
+44.101,hold,200,6359.09,ok,
+41.1009,hold,200,9372.17,ok,
+41.0014,hold,200,9487.02,ok,
+44.2011,hold,200,6305.24,ok,
+40.8007,hold,200,9720.17,ok,
+47.501,hold,200,3034.55,ok,
+44.3005,hold,200,6248.93,ok,
+41.7011,hold,200,8862.07,ok,
+44.9008,hold,200,5678.11,ok,
+44.5009,hold,200,6092.25,ok,
+43.8007,hold,200,6806.99,ok,
+46.8007,hold,200,3821.59,ok,
+44.4007,hold,200,6235.67,ok,
+39.5004,hold,200,11152.36,ok,
+47.4011,hold,200,3267.06,ok,
+44.7007,hold,200,5982.24,ok,
+41.2012,hold,200,9495.96,ok,
+47.1012,hold,200,3609.87,ok,
+47.6009,hold,200,3124.02,ok,
+44.0013,hold,200,6738.99,ok,
+41.4012,hold,200,9354.5,ok,
+41.9007,hold,200,8869.98,ok,
+38.7007,hold,200,12085.23,ok,
+47.3011,hold,200,3499.56,ok,
+44.8009,hold,200,6014.01,ok,
+47.0006,hold,200,3830.57,ok,
+47.2011,hold,200,3645.47,ok,
+44.6013,hold,200,6261.04,ok,
+48.0134,hold,200,2865.42,ok,
+47.801,hold,200,3093.18,ok,
+41.5007,hold,200,9408.15,ok,
+48.0182,seatmap,200,3874.97,ok,
+48.2858,seatmap,200,4192.04,ok,
+48.3017,seatmap,200,4218.62,ok,
+48.3163,seatmap,200,4269.94,ok,
+48.3095,seatmap,200,4760.38,ok,
+49.0951,hold,200,4018.28,ok,
+49.1316,hold,200,4088.66,ok,
+52.5862,seatmap,200,645.51,ok,
+48.3242,hold,200,4914.25,ok,
+50.9778,seatmap,200,2284.67,ok,
+50.9939,seatmap,200,2270.45,ok,
+53.0147,seatmap,200,328.91,ok,
+52.0016,seatmap,200,1360.23,ok,
+52.6853,seatmap,200,783.81,ok,
+53.1868,seatmap,200,292.43,ok,
+49.232,seatmap,200,4252.56,ok,
+51.0953,seatmap,200,2425.12,ok,
+51.0258,seatmap,200,2540.68,ok,
+52.7148,seatmap,200,923.8,ok,
+52.0958,seatmap,200,1560.89,ok,
+53.0463,hold,200,648.73,ok,
+52.6395,seatmap,200,1088.94,ok,
+53.2004,hold,200,535.93,ok,
+49.3428,seatmap,200,4398.82,ok,
+51.0589,seatmap,200,2764.4,ok,
+51.2099,seatmap,200,2616.49,ok,
+52.1145,seatmap,200,1725.55,ok,
+52.977,seatmap,200,863.49,ok,
+52.0795,seatmap,200,1791.17,ok,
+52.2075,seatmap,200,1678.08,ok,
+52.8324,hold,200,1053.51,ok,
+48.293,seatmap,200,5623.73,ok,
+51.3041,seatmap,200,2655.39,ok,
+52.1306,seatmap,200,1844.4,ok,
+53.6078,hold,200,418.85,ok,
+53.5042,hold,200,522.79,ok,
+49.2069,seatmap,200,4828.72,ok,
+52.9979,seatmap,200,1045.14,ok,
+51.3371,seatmap,200,2713.97,ok,
+49.264,seatmap,200,4799.59,ok,
+51.1948,seatmap,200,2885.66,ok,
+51.3214,seatmap,200,2772.2,ok,
+52.8074,hold,200,1291.53,ok,
+51.1278,seatmap,200,2978.34,ok,
+53.7039,seatmap,200,416.62,ok,
+51.4483,seatmap,200,2702.77,ok,
+49.3272,seatmap,200,4855.76,ok,
+49.4369,seatmap,200,4747.71,ok,
+51.3689,seatmap,200,2830.24,ok,
+52.3356,hold,200,1899.24,ok,
+52.6204,seatmap,200,1635.08,ok,
+51.4826,seatmap,200,2784.8,ok,
+53.1806,seatmap,200,1112.87,ok,
+52.0174,seatmap,200,2289.34,ok,
+49.0687,hold,200,5239.92,ok,
+53.7922,seatmap,200,522.34,ok,
+53.9791,seatmap,200,342.38,ok,
+52.1927,seatmap,200,2157.67,ok,
+52.3774,hold,200,1992.83,ok,
+52.8198,hold,200,1559.36,ok,
+54.1205,seatmap,200,262.04,ok,
+53.1728,seatmap,200,1217.52,ok,
+51.2246,seatmap,200,3208.64,ok,
+49.3114,seatmap,200,5127.55,ok,
+51.9837,seatmap,200,2461.95,ok,
+52.1492,seatmap,200,2323.51,ok,
+52.1784,seatmap,200,2357.12,ok,
+53.0223,seatmap,200,1514.72,ok,
+51.6591,hold,200,2901.52,ok,
+51.6434,hold,200,2973.6,ok,
+49.382,seatmap,200,5248.29,ok,
+49.3951,seatmap,200,5245.61,ok,
+51.6102,hold,200,3033.77,ok,
+54.2208,seatmap,200,436.5,ok,
+51.7286,hold,200,2928.79,ok,
+53.0063,seatmap,200,1669.41,ok,
+53.0382,hold,200,1663.45,ok,
+53.0536,hold,200,1660.73,ok,
+53.4078,seatmap,200,1317.48,ok,
+52.3637,hold,200,2369.28,ok,
+54.4649,seatmap,200,298.58,ok,
+54.4628,hold,200,303.17,ok,
+52.6019,seatmap,200,2174.04,ok,
+49.1927,hold,200,5590.09,ok,
+52.67,seatmap,200,2127.8,ok,
+53.5126,seatmap,200,1298.29,ok,
+52.0468,seatmap,200,2778.4,ok,
+53.9005,hold,200,935.06,ok,
+53.9031,seatmap,200,935.59,ok,
+49.3564,seatmap,200,5484.52,ok,
+49.1147,hold,200,5728.61,ok,
+54.1231,seatmap,200,726.94,ok,
+51.7464,hold,200,3136.19,ok,
+50.9445,seatmap,200,3974.25,ok,
+51.5626,hold,200,3372.87,ok,
+51.0429,seatmap,200,3903.28,ok,
+51.0097,seatmap,200,3949.26,ok,
+54.2627,hold,200,699.47,ok,
+53.701,seatmap,200,1273.13,ok,
+51.5302,seatmap,200,3458.73,ok,
+52.2551,seatmap,200,2738.03,ok,
+51.5776,hold,200,3428.38,ok,
+51.1625,seatmap,200,3846.16,ok,
+51.0785,seatmap,200,3963.04,ok,
+48.3323,hold,200,6724.77,ok,
+54.3521,hold,200,706.5,ok,
+51.6747,hold,200,3385.49,ok,
+54.2228,seatmap,200,845.06,ok,
+49.2786,seatmap,200,5798.21,ok,
+52.1639,seatmap,200,2923.32,ok,
+52.3034,hold,200,2799.22,ok,
+49.2203,seatmap,200,5889.23,ok,
+52.6551,seatmap,200,2479.45,ok,
+52.7507,seatmap,200,2419.47,ok,
+51.1777,seatmap,200,3997.45,ok,
+54.8516,seatmap,200,326.19,ok,
+54.6123,seatmap,200,573.51,ok,
+49.1455,hold,200,6047.09,ok,
+51.7961,hold,200,3397.36,ok,
+51.2539,seatmap,200,3980.15,ok,
+51.9677,seatmap,200,3281.04,ok,
+51.4668,seatmap,200,3804.87,ok,
+54.0656,hold,200,1212.01,ok,
+54.6588,hold,200,619.6,ok,
+51.4989,seatmap,200,3788.32,ok,
+55.1935,seatmap,200,96.65,ok,
+54.7706,seatmap,200,526.12,ok,
+54.9823,seatmap,200,328.95,ok,
+52.2217,seatmap,200,3098.12,ok,
+49.0815,hold,200,6242.64,ok,
+54.3217,seatmap,200,1019.19,ok,
+53.9769,hold,200,1396.41,ok,
+52.3499,hold,200,3024.18,ok,
+52.6997,seatmap,200,2677.28,ok,
+54.8974,seatmap,200,496.12,ok,
+53.2988,seatmap,200,2096.15,ok,
+51.3536,seatmap,200,4057.8,ok,
+54.7681,seatmap,200,654.6,ok,
+51.844,hold,200,3587.27,ok,
+55.2918,seatmap,200,143.6,ok,
+55.3334,seatmap,200,118.98,ok,
+52.2704,seatmap,200,3191.86,ok,
+52.9864,seatmap,200,2478.03,ok,
+49.2945,seatmap,200,6183.68,ok,
+52.7667,seatmap,200,2721.7,ok,
+52.0614,seatmap,200,3429.07,ok,
+51.239,seatmap,200,4257.84,ok,
+51.8121,hold,200,3694.69,ok,
+54.9371,seatmap,200,573.99,ok,
+55.2488,hold,200,267.06,ok,
+51.4314,seatmap,200,4091.37,ok,
+55.1372,seatmap,200,390.47,ok,
+54.8501,hold,200,688.65,ok,
+51.3844,seatmap,200,4155.51,ok,
+52.2375,seatmap,200,3304.95,ok,
+55.0426,hold,200,503.56,ok,
+51.1112,seatmap,200,4439.65,ok,
+55.4325,seatmap,200,127.58,ok,
+51.5466,seatmap,200,4016.62,ok,
+51.7792,hold,200,3784.85,ok,
+51.1463,seatmap,200,4421.71,ok,
+54.5214,seatmap,200,1050.79,ok,
+55.381,seatmap,200,192.39,ok,
+52.0321,seatmap,200,3546.99,ok,
+53.2931,seatmap,200,2290.36,ok,
+51.4006,seatmap,200,4188.57,ok,
+53.982,seatmap,200,1613.94,ok,
+55.568,seatmap,200,32.11,ok,
+55.2512,seatmap,200,356.52,ok,
+51.5144,seatmap,200,4111.77,ok,
+53.4009,hold,200,2232.8,ok,
+51.2693,seatmap,200,4371.0,ok,
+54.766,hold,200,875.51,ok,
+50.9619,seatmap,200,4690.29,ok,
+55.4695,seatmap,200,184.04,ok,
+51.2864,seatmap,200,4375.09,ok,
+54.5236,seatmap,200,1140.35,ok,
+55.6119,seatmap,200,57.06,ok,
+51.4158,seatmap,200,4255.16,ok,
+53.7948,seatmap,200,1880.74,ok,
+55.5243,seatmap,200,154.83,ok,
+55.0954,seatmap,200,588.67,ok,
+55.0439,seatmap,200,646.85,ok,
+49.3681,seatmap,200,6329.22,ok,
+54.7144,seatmap,200,1001.91,ok,
+52.9567,seatmap,200,2773.89,ok,
+49.4135,seatmap,200,6317.64,ok,
+53.5085,seatmap,200,2223.2,ok,
+54.407,seatmap,200,1334.12,ok,
+52.9666,seatmap,200,2774.79,ok,
+49.2507,seatmap,200,6493.19,ok,
+55.1357,hold,200,624.88,ok,
+51.8288,hold,200,3932.03,ok,
+52.2875,hold,200,3473.73,ok,
+49.1588,hold,200,6605.6,ok,
+54.6607,seatmap,200,1107.68,ok,
+53.6118,seatmap,200,2164.18,ok,
+52.3915,hold,200,3395.98,ok,
+53.0297,hold,200,2758.0,ok,
+49.4592,seatmap,200,6331.6,ok,
+54.0681,seatmap,200,1722.94,ok,
+53.1931,seatmap,200,2598.13,ok,
+53.4128,seatmap,200,2380.49,ok,
+52.7315,seatmap,200,3062.05,ok,
+55.7644,seatmap,200,32.78,ok,
+53.6153,seatmap,200,2190.05,ok,
+55.7085,seatmap,200,98.02,ok,
+53.9055,seatmap,200,1910.52,ok,
+55.6594,seatmap,200,156.89,ok,
+54.3237,seatmap,200,1496.52,ok,
+53.3043,seatmap,200,2523.45,ok,
+55.4313,hold,200,434.62,ok,
+51.593,hold,200,4282.74,ok,
+53.698,hold,200,2179.13,ok,
+55.5234,hold,200,355.09,ok,
+53.2065,hold,200,2677.22,ok,
+54.1658,hold,200,1718.83,ok,
+55.8083,seatmap,200,100.6,ok,
+55.8511,seatmap,200,59.15,ok,
+55.9024,seatmap,200,16.62,ok,
+51.6909,hold,200,4281.15,ok,
+52.7938,hold,200,3192.49,ok,
+51.6276,hold,200,4368.27,ok,
+55.9514,seatmap,200,48.34,ok,
+52.4083,hold,200,3599.37,ok,
+51.7636,hold,200,4251.27,ok,
+53.3107,hold,200,2707.49,ok,
+56.0052,seatmap,200,20.93,ok,
+56.0505,seatmap,200,10.19,ok,
+56.1039,seatmap,200,13.38,ok,
+52.3199,hold,200,3805.68,ok,
+55.3312,hold,200,795.94,ok,
+52.4233,hold,200,3704.29,ok,
+51.7078,hold,200,4421.24,ok,
+55.6109,hold,200,518.55,ok,
+54.5607,hold,200,1576.4,ok,
+55.7077,hold,200,430.91,ok,
+55.8073,hold,200,332.61,ok,
+51.8602,hold,200,4281.36,ok,
+49.1757,hold,200,6966.36,ok,
+54.9355,hold,200,1207.67,ok,
+56.1505,seatmap,200,14.64,ok,
+55.9011,hold,200,286.4,ok,
+52.8441,hold,200,3347.1,ok,
+52.7808,hold,200,3414.05,ok,
+53.7893,hold,200,2408.01,ok,
+56.0014,hold,200,197.87,ok,
+56.2025,seatmap,200,11.45,ok,
+56.2515,seatmap,200,10.37,ok,
+56.1018,hold,200,224.07,ok,
+56.3026,seatmap,200,53.12,ok,
+56.3512,seatmap,200,10.77,ok,
+56.2007,hold,200,199.59,ok,
+56.4016,seatmap,200,12.33,ok,
+56.4514,seatmap,200,13.15,ok,
+56.3012,hold,200,184.38,ok,
+56.5031,seatmap,200,14.8,ok,
+56.4004,hold,200,164.6,ok,
+56.5512,seatmap,200,15.62,ok,
+56.6029,seatmap,200,13.94,ok,
+56.6511,seatmap,200,10.75,ok,
+56.501,hold,200,168.23,ok,
+56.7023,seatmap,200,13.91,ok,
+56.6012,hold,200,154.52,ok,
+56.7506,seatmap,200,11.24,ok,
+56.8025,seatmap,200,12.53,ok,
+56.8524,seatmap,200,13.38,ok,
+56.7008,hold,200,172.17,ok,
+56.9027,seatmap,200,11.23,ok,
+56.9512,seatmap,200,9.43,ok,
+56.8012,hold,200,163.14,ok,
+57.0044,seatmap,200,13.09,ok,
+56.9013,hold,200,124.78,ok,
+57.0506,seatmap,200,9.34,ok,
+57.1026,seatmap,200,9.79,ok,
+57.1509,seatmap,200,13.3,ok,
+57.0017,hold,200,167.39,ok,
+57.2028,seatmap,200,14.17,ok,
+57.1012,hold,200,143.05,ok,
+57.2507,seatmap,200,11.24,ok,
+57.3028,seatmap,200,14.95,ok,
+57.3511,seatmap,200,14.45,ok,
+57.2014,hold,200,189.36,ok,
+57.4042,seatmap,200,14.18,ok,
+57.4508,seatmap,200,17.28,ok,
+57.502,seatmap,200,12.64,ok,
+57.3014,hold,200,241.18,ok,
+57.5511,seatmap,200,16.28,ok,
+57.4014,hold,200,212.34,ok,
+57.6027,seatmap,200,15.45,ok,
+57.6506,seatmap,200,12.01,ok,
+57.5006,hold,200,198.28,ok,
+57.7027,seatmap,200,12.36,ok,
+57.601,hold,200,152.62,ok,
+57.7504,seatmap,200,10.87,ok,
+57.8021,seatmap,200,13.06,ok,
+57.8507,seatmap,200,10.21,ok,
+57.7012,hold,200,162.46,ok,
+57.9031,seatmap,200,12.39,ok,
+57.8007,hold,200,148.86,ok,
+57.9508,seatmap,200,9.64,ok,
+58.0022,seatmap,200,11.65,ok,
+58.0512,seatmap,200,11.21,ok,
+57.9011,hold,200,164.66,ok,
+58.1025,seatmap,200,8.65,ok,
+58.0008,hold,200,145.89,ok,
+58.1509,seatmap,200,9.47,ok,
+58.2021,seatmap,200,12.41,ok,
+58.1011,hold,200,135.15,ok,
+58.2506,seatmap,200,8.94,ok,
+58.3022,seatmap,200,20.59,ok,
+58.2007,hold,200,143.4,ok,
+58.3504,seatmap,200,9.14,ok,
+58.4027,seatmap,200,10.47,ok,
+58.3008,hold,200,138.41,ok,
+58.4505,seatmap,200,11.12,ok,
+58.5023,seatmap,200,10.84,ok,
+58.401,hold,200,139.08,ok,
+58.5513,seatmap,200,10.54,ok,
+58.6026,seatmap,200,9.76,ok,
+58.501,hold,200,132.61,ok,
+58.6509,seatmap,200,7.36,ok,
+58.7019,seatmap,200,9.73,ok,
+58.6013,hold,200,128.55,ok,
+58.7511,seatmap,200,8.97,ok,
+58.8016,seatmap,200,9.37,ok,
+58.7006,hold,200,129.66,ok,
+58.8505,seatmap,200,7.18,ok,
+58.9021,seatmap,200,9.32,ok,
+58.8004,hold,200,124.98,ok,
+58.9506,seatmap,200,6.54,ok,
+58.901,hold,200,109.09,ok,
+59.0017,seatmap,200,9.26,ok,
+59.0512,seatmap,200,7.5,ok,
+59.1022,seatmap,200,6.93,ok,
+59.0004,hold,200,117.68,ok,
+59.1504,seatmap,200,7.63,ok,
+59.2026,seatmap,200,8.49,ok,
+59.101,hold,200,135.59,ok,
+59.2509,seatmap,200,7.0,ok,
+59.3024,seatmap,200,8.29,ok,
+59.2013,hold,200,124.19,ok,
+59.3507,seatmap,200,6.81,ok,
+59.402,seatmap,200,8.59,ok,
+59.3012,hold,200,112.47,ok,
+59.4509,seatmap,200,7.82,ok,
+59.5022,seatmap,200,6.93,ok,
+59.4008,hold,200,125.6,ok,
+59.5506,seatmap,200,7.8,ok,
+59.6022,seatmap,200,10.44,ok,
+59.501,hold,200,113.97,ok,
+59.6522,seatmap,200,6.62,ok,
+59.7023,seatmap,200,7.83,ok,
+59.6009,hold,200,118.57,ok,
+59.7508,seatmap,200,7.73,ok,
+59.8018,seatmap,200,7.73,ok,
+59.7012,hold,200,120.51,ok,
+59.851,seatmap,200,6.39,ok,
+59.9017,seatmap,200,7.41,ok,
+59.8008,hold,200,125.16,ok,
+59.9512,seatmap,200,6.23,ok,
+59.9007,hold,200,103.49,ok,
+60.0019,seatmap,200,8.74,ok,
+60.0509,seatmap,200,6.0,ok,
+60.1022,seatmap,200,6.64,ok,
+60.0007,hold,200,123.09,ok,
+60.151,seatmap,200,50.29,ok,
+60.2021,seatmap,200,7.8,ok,
+60.1012,hold,200,122.76,ok,
+60.2512,seatmap,200,8.64,ok,
+60.3025,seatmap,200,9.81,ok,
+60.2014,hold,200,117.47,ok,
+60.3511,seatmap,200,7.23,ok,
+60.4019,seatmap,200,7.92,ok,
+60.3012,hold,200,119.73,ok,
+60.4513,seatmap,200,8.15,ok,
+60.4006,hold,200,105.03,ok,
+60.5018,seatmap,200,7.36,ok,
+60.5504,seatmap,200,7.55,ok,
+60.6024,seatmap,200,7.71,ok,
+60.5008,hold,200,110.23,ok,
+60.6512,seatmap,200,6.4,ok,
+60.702,seatmap,200,8.02,ok,
+60.6012,hold,200,122.44,ok,
+60.7509,seatmap,200,7.57,ok,
+60.8018,seatmap,200,5.81,ok,
+60.7009,hold,200,113.06,ok,
+60.8512,seatmap,200,6.26,ok,
+60.9017,seatmap,200,7.31,ok,
+60.8008,hold,200,124.99,ok,
+60.9511,seatmap,200,5.87,ok,
+60.9008,hold,200,103.06,ok,
+61.0022,seatmap,200,6.42,ok,
+61.0508,seatmap,200,7.08,ok,
+61.1022,seatmap,200,6.97,ok,
+61.0012,hold,200,117.27,ok,
+61.1507,seatmap,200,7.13,ok,
+61.2018,seatmap,200,6.42,ok,
+61.1012,hold,200,123.97,ok,
+61.2505,seatmap,200,6.05,ok,
+61.3017,seatmap,200,8.08,ok,
+61.2011,hold,200,114.34,ok,
+61.3507,seatmap,200,6.47,ok,
+61.4012,seatmap,200,6.46,ok,
+61.3009,hold,200,143.73,ok,
+61.4508,seatmap,200,5.22,ok,
+61.502,seatmap,200,5.43,ok,
+61.4005,hold,200,113.32,ok,
+61.551,seatmap,200,6.32,ok,
+61.6013,seatmap,200,5.85,ok,
+61.5013,hold,200,121.11,ok,
+61.6507,seatmap,200,5.12,ok,
+61.6006,hold,200,102.7,ok,
+61.7018,seatmap,200,5.49,ok,
+61.7505,seatmap,200,6.37,ok,
+61.7011,hold,200,103.15,ok,
+61.8018,seatmap,200,6.57,ok,
+61.8506,seatmap,200,6.42,ok,
+61.9019,seatmap,200,6.56,ok,
+61.8011,hold,200,109.9,ok,
+61.9513,seatmap,200,7.4,ok,
+62.0016,seatmap,200,7.9,ok,
+61.9013,hold,200,123.64,ok,
+62.0523,seatmap,200,6.39,ok,
+62.1018,seatmap,200,7.4,ok,
+62.0009,hold,200,118.98,ok,
+62.1511,seatmap,200,41.6,ok,
+62.2021,seatmap,200,7.95,ok,
+62.101,hold,200,132.11,ok,
+62.2504,seatmap,200,9.7,ok,
+62.3015,seatmap,200,20.23,ok,
+62.2012,hold,200,149.79,ok,
+62.3511,seatmap,200,7.28,ok,
+62.4014,seatmap,200,8.92,ok,
+62.3004,hold,200,132.86,ok,
+62.4505,seatmap,200,8.16,ok,
+62.5019,seatmap,200,9.19,ok,
+62.4007,hold,200,141.43,ok,
+62.5505,seatmap,200,7.82,ok,
+62.6013,seatmap,200,6.86,ok,
+62.5009,hold,200,133.52,ok,
+62.6507,seatmap,200,6.82,ok,
+62.7015,seatmap,200,9.12,ok,
+62.6006,hold,200,114.27,ok,
+62.7522,seatmap,200,6.9,ok,
+62.8015,seatmap,200,6.47,ok,
+62.7008,hold,200,117.25,ok,
+62.8513,seatmap,200,6.2,ok,
+62.9008,seatmap,200,6.46,ok,
+62.8006,hold,200,121.23,ok,
+62.9511,seatmap,200,8.28,ok,
+62.9016,hold,200,127.25,ok,
+63.0016,seatmap,200,33.17,ok,
+63.051,seatmap,200,5.46,ok,
+63.1015,seatmap,200,6.51,ok,
+63.0009,hold,200,147.49,ok,
+63.1507,seatmap,200,6.13,ok,
+63.2018,seatmap,200,6.71,ok,
+63.1008,hold,200,109.04,ok,
+63.2511,seatmap,200,6.33,ok,
+63.3016,seatmap,200,10.89,ok,
+63.2011,hold,200,129.49,ok,
+63.3508,seatmap,200,6.78,ok,
+63.4016,seatmap,200,6.29,ok,
+63.3008,hold,200,116.79,ok,
+63.4508,seatmap,200,6.2,ok,
+63.5019,seatmap,200,6.8,ok,
+63.4009,hold,200,110.69,ok,
+63.5509,seatmap,200,6.33,ok,
+63.6011,seatmap,200,5.67,ok,
+63.5013,hold,200,114.32,ok,
+63.6508,seatmap,200,5.47,ok,
+63.7013,seatmap,200,5.78,ok,
+63.6005,hold,200,135.74,ok,
+63.7505,seatmap,200,5.61,ok,
+63.8012,seatmap,200,6.86,ok,
+63.7006,hold,200,124.46,ok,
+63.8523,seatmap,200,5.4,ok,
+63.9017,seatmap,200,6.29,ok,
+63.8005,hold,200,110.86,ok,
+63.9507,seatmap,200,6.86,ok,
+64.0014,seatmap,200,6.45,ok,
+63.901,hold,200,125.15,ok,
+64.0504,seatmap,200,5.15,ok,
+64.1015,seatmap,200,6.37,ok,
+64.0008,hold,200,115.5,ok,
+64.1505,seatmap,200,38.93,ok,
+64.2013,seatmap,200,6.98,ok,
+64.1009,hold,200,109.81,ok,
+64.2509,seatmap,200,5.16,ok,
+64.301,seatmap,200,7.0,ok,
+64.2007,hold,200,126.77,ok,
+64.3507,seatmap,200,4.88,ok,
+64.4015,seatmap,200,5.3,ok,
+64.3004,hold,200,112.32,ok,
+64.4509,seatmap,200,4.28,ok,
+64.501,seatmap,200,5.4,ok,
+64.4008,hold,200,112.1,ok,
+64.5512,seatmap,200,5.13,ok,
+64.6012,seatmap,200,5.32,ok,
+64.5004,hold,200,113.65,ok,
+64.6513,seatmap,200,4.94,ok,
+64.7011,seatmap,200,4.94,ok,
+64.6006,hold,200,110.07,ok,
+64.7509,seatmap,200,5.15,ok,
+64.801,seatmap,200,5.66,ok,
+64.7005,hold,200,124.82,ok,
+64.8506,seatmap,200,5.64,ok,
+64.9011,seatmap,200,5.78,ok,
+64.8004,hold,200,112.35,ok,
+64.951,seatmap,200,4.97,ok,
+64.9005,hold,200,97.25,ok,
+65.0014,seatmap,200,4.88,ok,
+65.0505,seatmap,200,4.09,ok,
+65.1015,seatmap,200,5.33,ok,
+65.001,hold,200,112.04,ok,
+65.1512,seatmap,200,4.98,ok,
+65.201,seatmap,200,5.01,ok,
+65.1009,hold,200,113.32,ok,
+65.2514,seatmap,200,6.44,ok,
+65.2005,hold,200,104.98,ok,
+65.3017,seatmap,200,4.96,ok,
+65.3509,seatmap,200,5.19,ok,
+65.3011,hold,200,105.35,ok,
+65.4021,seatmap,200,7.05,ok,
+65.4504,seatmap,200,5.16,ok,
+65.5014,seatmap,200,7.54,ok,
+65.4014,hold,200,108.08,ok,
+65.5507,seatmap,200,6.18,ok,
+65.6018,seatmap,200,4.79,ok,
+65.5008,hold,200,111.35,ok,
+65.6504,seatmap,200,5.38,ok,
+65.6012,hold,200,99.28,ok,
+65.7011,seatmap,200,6.69,ok,
+65.751,seatmap,200,5.29,ok,
+65.7006,hold,200,103.31,ok,
+65.8013,seatmap,200,6.18,ok,
+65.8507,seatmap,200,4.43,ok,
+65.9013,seatmap,200,5.85,ok,
+65.8006,hold,200,116.4,ok,
+65.9512,seatmap,200,7.15,ok,
+66.0012,seatmap,200,5.42,ok,
+65.9004,hold,200,110.58,ok,
+66.0512,seatmap,200,4.66,ok,
+66.1018,seatmap,200,5.45,ok,
+66.0006,hold,200,123.73,ok,
+66.1516,seatmap,200,33.43,ok,
+66.2019,seatmap,200,5.34,ok,
+66.1012,hold,200,106.47,ok,
+66.2509,seatmap,200,4.92,ok,
+66.3018,seatmap,200,11.19,ok,
+66.2013,hold,200,134.58,ok,
+66.3511,seatmap,200,5.83,ok,
+66.4017,seatmap,200,4.37,ok,
+66.3011,hold,200,116.0,ok,
+66.4503,seatmap,200,5.61,ok,
+66.4012,hold,200,102.63,ok,
+66.5018,seatmap,200,4.87,ok,
+66.5509,seatmap,200,4.88,ok,
+66.5012,hold,200,98.38,ok,
+66.6013,seatmap,200,4.67,ok,
+66.6511,seatmap,200,4.61,ok,
+66.7016,seatmap,200,4.59,ok,
+66.6008,hold,200,107.75,ok,
+66.7508,seatmap,200,4.81,ok,
+66.8014,seatmap,200,4.77,ok,
+66.701,hold,200,106.36,ok,
+66.8506,seatmap,200,5.34,ok,
+66.9019,seatmap,200,4.79,ok,
+66.8008,hold,200,115.92,ok,
+66.951,seatmap,200,4.21,ok,
+66.9011,hold,200,82.84,ok,
+67.0018,seatmap,200,5.29,ok,
+67.0504,seatmap,200,4.3,ok,
+67.1016,seatmap,200,4.58,ok,
+67.0013,hold,200,107.34,ok,
+67.1508,seatmap,200,5.29,ok,
+67.201,seatmap,200,4.48,ok,
+67.101,hold,200,115.56,ok,
+67.2509,seatmap,200,5.25,ok,
+67.3013,seatmap,200,6.72,ok,
+67.2004,hold,200,112.45,ok,
+67.3512,seatmap,200,7.19,ok,
+67.4013,seatmap,200,7.55,ok,
+67.4511,seatmap,200,6.35,ok,
+67.3005,hold,200,157.63,ok,
+67.501,seatmap,200,5.57,ok,
+67.4007,hold,200,117.34,ok,
+67.5513,seatmap,200,5.6,ok,
+67.6018,seatmap,200,6.06,ok,
+67.5003,hold,200,109.7,ok,
+67.6513,seatmap,200,5.99,ok,
+67.7014,seatmap,200,8.39,ok,
+67.6012,hold,200,124.85,ok,
+67.7513,seatmap,200,6.16,ok,
+67.8015,seatmap,200,6.48,ok,
+67.7006,hold,200,120.98,ok,
+67.851,seatmap,200,6.1,ok,
+67.9023,seatmap,200,8.59,ok,
+67.8007,hold,200,131.58,ok,
+67.9517,seatmap,200,7.01,ok,
+68.002,seatmap,200,8.25,ok,
+68.0505,seatmap,200,6.23,ok,
+67.9014,hold,200,164.66,ok,
+68.1022,seatmap,200,6.9,ok,
+68.0011,hold,200,137.25,ok,
+68.1507,seatmap,200,7.62,ok,
+68.2006,seatmap,200,8.39,ok,
+68.1015,hold,200,140.58,ok,
+68.2524,seatmap,200,16.44,ok,
+68.3019,seatmap,200,10.39,ok,
+68.2013,hold,200,140.46,ok,
+68.352,seatmap,200,7.73,ok,
+68.4021,seatmap,200,9.42,ok,
+68.3011,hold,200,148.07,ok,
+68.4504,seatmap,200,7.38,ok,
+68.5021,seatmap,200,6.5,ok,
+68.401,hold,200,138.28,ok,
+68.5506,seatmap,200,6.38,ok,
+68.6021,seatmap,200,7.45,ok,
+68.5011,hold,200,127.24,ok,
+68.6506,seatmap,200,6.45,ok,
+68.702,seatmap,200,5.89,ok,
+68.6013,hold,200,116.77,ok,
+68.7504,seatmap,200,5.7,ok,
+68.802,seatmap,200,5.58,ok,
+68.7013,hold,200,116.84,ok,
+68.8504,seatmap,200,5.78,ok,
+68.9012,seatmap,200,5.67,ok,
+68.8013,hold,200,109.41,ok,
+68.951,seatmap,200,5.47,ok,
+69.0014,seatmap,200,6.3,ok,
+68.9005,hold,200,109.39,ok,
+69.0511,seatmap,200,4.92,ok,
+69.102,seatmap,200,6.23,ok,
+69.0007,hold,200,116.12,ok,
+69.1511,seatmap,200,5.54,ok,
+69.1013,hold,200,99.55,ok,
+69.2013,seatmap,200,5.47,ok,
+69.251,seatmap,200,5.11,ok,
+69.2009,hold,200,97.25,ok,
+69.301,seatmap,200,4.79,ok,
+69.351,seatmap,200,4.65,ok,
+69.3004,hold,200,101.21,ok,
+69.4022,seatmap,200,5.87,ok,
+69.4504,seatmap,200,5.57,ok,
+69.5018,seatmap,200,5.72,ok,
+69.4016,hold,200,107.06,ok,
+69.5509,seatmap,200,4.71,ok,
+69.5012,hold,200,92.46,ok,
+69.6014,seatmap,200,4.77,ok,
+69.6504,seatmap,200,4.48,ok,
+69.6009,hold,200,78.82,ok,
+69.7014,seatmap,200,4.65,ok,
+69.7513,seatmap,200,4.96,ok,
+69.7009,hold,200,85.03,ok,
+69.8016,seatmap,200,4.44,ok,
+69.8514,seatmap,200,4.43,ok,
+69.8011,hold,200,87.31,ok,
+69.9016,seatmap,200,4.28,ok,
+69.9517,seatmap,200,5.08,ok,
+69.9011,hold,200,69.51,ok,

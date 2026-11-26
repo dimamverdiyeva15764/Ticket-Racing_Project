@@ -1,0 +1,6 @@
+10:16:39.432 load started (10 holds/s + 20 reads/s for 90s)
+10:17:09.065 FAULT docker kill crdb2
+10:17:39.108 RECOVER docker start crdb2
+10:18:09.612 load finished
+10:18:30.157 node status after recovery saved
+10:18:30.183 done

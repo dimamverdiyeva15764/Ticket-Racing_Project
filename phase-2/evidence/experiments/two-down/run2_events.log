@@ -1,0 +1,6 @@
+11:53:17.541 load started (10 holds/s + 20 reads/s for 70s)
+11:53:37.440 FAULT docker stop crdb2 crdb3 (quorum lost)
+11:53:57.114 RECOVER docker start crdb2
+11:54:02.563 RECOVER docker start crdb3
+11:54:28.233 load finished
+11:54:44.942 done

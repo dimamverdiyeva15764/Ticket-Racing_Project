@@ -1,0 +1,27 @@
+%% C4 Level 3 - payment-service components - TARGET STATE
+flowchart TB
+    subgraph PS["payment-service container (one of two identical replicas)"]
+        inbox["Command consumer + inbox<br/>payment.commands; dedup by message_id"]
+        handler["Payment handler<br/>T1: payment PENDING (txn)<br/>call provider (no txn)<br/>T2: result + reply in outbox (txn)"]
+        recon["Reconciliation<br/>timeout -> GET status by key"]
+        breaker["Circuit breaker<br/>CLOSED / OPEN 30 s / HALF_OPEN;<br/>opens after 5 consecutive failures"]
+        adapter["Provider adapter<br/>httpx, 2 s timeout"]
+        outbox["Outbox relay"]
+        dal["Data access: run_txn"]
+        met["/metrics"]
+    end
+    db[("payments_db")]
+    mq["RabbitMQ"]
+    prov["Payment provider (mock)"]
+
+    mq -.->|"AMQP deliver"| inbox
+    inbox --> handler
+    handler --> recon
+    handler --> breaker
+    recon --> breaker
+    breaker --> adapter
+    adapter -->|"HTTP + JSON"| prov
+    handler --> dal
+    dal -->|"SQL"| db
+    outbox -->|"SELECT unsent rows"| db
+    outbox -.->|"AMQP publish"| mq

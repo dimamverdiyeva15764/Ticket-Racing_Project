@@ -1,0 +1,79 @@
+{
+  "experiment": "node-kill",
+  "run": 3,
+  "finished_at": "2026-11-25T10:12:44.828244+00:00",
+  "hold_rate": 30.0,
+  "browse_rate": 50.0,
+  "duration_s": 90.0,
+  "hold": {
+    "requests": 2700,
+    "outcomes": {
+      "ok": 2385,
+      "error": 59,
+      "pending": 256
+    },
+    "error_rate": 0.02185,
+    "success_rate": 0.97815,
+    "latency_ms": {
+      "p50": 9525.16,
+      "p95": 38521.54,
+      "p99": 54908.86,
+      "max": 71088.85
+    }
+  },
+  "seatmap": {
+    "requests": 4500,
+    "outcomes": {
+      "ok": 4438,
+      "error": 62
+    },
+    "error_rate": 0.01378,
+    "success_rate": 0.98622,
+    "latency_ms": {
+      "p50": 7855.24,
+      "p95": 37871.39,
+      "p99": 53854.07,
+      "max": 71715.88
+    }
+  },
+  "all": {
+    "requests": 7200,
+    "outcomes": {
+      "ok": 6823,
+      "error": 121,
+      "pending": 256
+    },
+    "error_rate": 0.01681,
+    "success_rate": 0.98319,
+    "latency_ms": {
+      "p50": 8597.66,
+      "p95": 37918.82,
+      "p99": 54418.84,
+      "max": 71715.88
+    }
+  },
+  "audit": {
+    "checked_at": "2026-11-25T10:12:44.782871+00:00",
+    "events": [
+      "624fc363-87d2-4fc0-91bf-ad3e4fc05c86",
+      "8db4b573-e3d6-4fea-a835-63a81b2eef01",
+      "31a1c02e-5244-441c-9ed9-56e8e6d03e89",
+      "eb77f9a3-98d1-4c05-a430-1d8ca4bead3b",
+      "ba8d1260-6e7d-4c6b-8073-6204380b8ddc",
+      "65a44b18-a7f2-4f0f-853c-46a3b6aefad3"
+    ],
+    "seats_total": 3000,
+    "seats_taken": 2642,
+    "live_held_orders": 2642,
+    "live_held_seats": 2642,
+    "DOUBLE_SALE": 0,
+    "ORDER_WITHOUT_SEAT": 0,
+    "SEAT_WITHOUT_ORDER": 0,
+    "examples": {
+      "double": [],
+      "order_without_seat": [],
+      "seat_without_order": []
+    },
+    "ok": true
+  }
+}

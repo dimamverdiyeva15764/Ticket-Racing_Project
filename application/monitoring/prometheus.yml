@@ -1,0 +1,18 @@
+# Prometheus scrape configuration (bonus B2 base, MNT-4 base).
+# Service replicas are found through Docker DNS, so scaled replicas are scraped automatically.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: order-service
+    dns_sd_configs: [{names: [order-service], type: A, port: 8000, refresh_interval: 10s}]
+  - job_name: inventory-service
+    dns_sd_configs: [{names: [inventory-service], type: A, port: 8000, refresh_interval: 10s}]
+  - job_name: payment-service
+    dns_sd_configs: [{names: [payment-service], type: A, port: 8000, refresh_interval: 10s}]
+  - job_name: rabbitmq
+    static_configs: [{targets: ["rabbitmq:15692"]}]
+  - job_name: cockroachdb
+    metrics_path: /_status/vars
+    static_configs: [{targets: ["crdb1:8080", "crdb2:8080", "crdb3:8080"]}]
