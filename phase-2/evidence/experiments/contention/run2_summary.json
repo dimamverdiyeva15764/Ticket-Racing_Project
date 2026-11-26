@@ -1,0 +1,77 @@
+{
+  "experiment": "contention",
+  "run": 2,
+  "finished_at": "2026-11-25T11:09:09.493064+00:00",
+  "workers": 40,
+  "duration_s": 20,
+  "throughput_ratio_10_vs_1": 3.82,
+  "results": {
+    "1_section": {
+      "sections": 1,
+      "successful_holds": 206,
+      "holds_per_s": 10.3,
+      "hold": {
+        "requests": 236,
+        "outcomes": {
+          "ok": 206,
+          "pending": 30
+        },
+        "error_rate": 0.0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "p50": 1822.9,
+          "p95": 5101.58,
+          "p99": 5186.01,
+          "max": 5203.28
+        }
+      },
+      "release": {
+        "requests": 206,
+        "outcomes": {
+          "ok": 206
+        },
+        "error_rate": 0.0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "p50": 1152.93,
+          "p95": 2740.04,
+          "p99": 4020.82,
+          "max": 4756.86
+        }
+      }
+    },
+    "10_sections": {
+      "sections": 10,
+      "successful_holds": 786,
+      "holds_per_s": 39.3,
+      "hold": {
+        "requests": 786,
+        "outcomes": {
+          "ok": 786
+        },
+        "error_rate": 0.0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "p50": 506.14,
+          "p95": 828.12,
+          "p99": 1004.84,
+          "max": 1154.46
+        }
+      },
+      "release": {
+        "requests": 786,
+        "outcomes": {
+          "ok": 786
+        },
+        "error_rate": 0.0,
+        "success_rate": 1.0,
+        "latency_ms": {
+          "p50": 474.97,
+          "p95": 720.96,
+          "p99": 831.43,
+          "max": 965.93
+        }
+      }
+    }
+  }
+}

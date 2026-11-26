@@ -1,0 +1,102 @@
+ Container ticketrace-nginx-1 Running 
+ Container ticketrace-crdb2-1 Running 
+ Container ticketrace-order-service-1 Running 
+ Container ticketrace-order-service-2 Running 
+ Container ticketrace-crdb1-1 Running 
+ Container ticketrace-rabbitmq-1 Running 
+ Container ticketrace-inventory-service-1 Running 
+ Container ticketrace-inventory-service-2 Running 
+ Container ticketrace-crdb3-1 Running 
+ Container ticketrace-crdb-init-1 Starting 
+ Container ticketrace-crdb-init-1 Started 
+ Container ticketrace-crdb-init-1 Waiting 
+ Container ticketrace-rabbitmq-1 Waiting 
+ Container ticketrace-crdb-init-1 Waiting 
+ Container ticketrace-rabbitmq-1 Waiting 
+ Container ticketrace-rabbitmq-1 Healthy 
+ Container ticketrace-rabbitmq-1 Healthy 
+ Container ticketrace-crdb-init-1 Exited 
+ Container ticketrace-crdb-init-1 Exited 
+ Container ticketrace-inventory-service-2 Waiting 
+ Container ticketrace-inventory-service-1 Waiting 
+ Container ticketrace-order-service-1 Waiting 
+ Container ticketrace-order-service-2 Waiting 
+ Container ticketrace-inventory-service-2 Healthy 
+ Container ticketrace-inventory-service-1 Healthy 
+ Container ticketrace-order-service-1 Healthy 
+ Container ticketrace-order-service-2 Healthy 
+ Container ticketrace-nginx-1 Waiting 
+ Container ticketrace-nginx-1 Healthy 
+ Container ticketrace-tests-run-d014a90b56a5 Creating 
+ Container ticketrace-tests-run-d014a90b56a5 Created 
+READY 2026-11-25T10:49:22.413692+00:00
+{
+  "experiment": "add-node",
+  "run": 1,
+  "finished_at": "2026-11-25T10:50:22.569263+00:00",
+  "hold_rate": 10.0,
+  "browse_rate": 20.0,
+  "duration_s": 60.0,
+  "hold": {
+    "requests": 600,
+    "outcomes": {
+      "ok": 600
+    },
+    "error_rate": 0.0,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "p50": 119.49,
+      "p95": 170.88,
+      "p99": 210.96,
+      "max": 294.31
+    }
+  },
+  "seatmap": {
+    "requests": 1200,
+    "outcomes": {
+      "ok": 1200
+    },
+    "error_rate": 0.0,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "p50": 6.78,
+      "p95": 11.59,
+      "p99": 32.52,
+      "max": 50.21
+    }
+  },
+  "all": {
+    "requests": 1800,
+    "outcomes": {
+      "ok": 1800
+    },
+    "error_rate": 0.0,
+    "success_rate": 1.0,
+    "latency_ms": {
+      "p50": 8.11,
+      "p95": 151.5,
+      "p99": 182.05,
+      "max": 294.31
+    }
+  },
+  "audit": {
+    "checked_at": "2026-11-25T10:50:22.540212+00:00",
+    "events": [
+      "5a486103-3cc3-4003-ae0c-49a42eaded42",
+      "d5dbc853-46d3-4e95-9b93-4597c8c7dc8d"
+    ],
+    "seats_total": 1000,
+    "seats_taken": 600,
+    "live_held_orders": 600,
+    "live_held_seats": 600,
+    "DOUBLE_SALE": 0,
+    "ORDER_WITHOUT_SEAT": 0,
+    "SEAT_WITHOUT_ORDER": 0,
+    "examples": {
+      "double": [],
+      "order_without_seat": [],
+      "seat_without_order": []
+    },
+    "ok": true
+  }
+}

@@ -1,0 +1,5 @@
+id	address	sql_address	build	started_at	updated_at	locality	attrs	is_available	is_live	replicas_leaders	replicas_leaseholders	ranges	ranges_unavailable	ranges_underreplicated
+1	crdb1:26257	crdb1:26257	v26.4.1	2026-11-25 10:48:47.100987 +0000 UTC	2026-11-25 10:50:53.121518 +0000 UTC		[]	true	true	31	31	82	0	0
+2	crdb3:26257	crdb3:26257	v26.4.1	2026-11-25 10:48:47.889531 +0000 UTC	2026-11-25 10:50:50.906405 +0000 UTC		[]	true	true	26	26	85	0	0
+3	crdb2:26257	crdb2:26257	v26.4.1	2026-11-25 10:48:50.970111 +0000 UTC	2026-11-25 10:50:50.995169 +0000 UTC		[]	true	true	25	25	83	0	0
+4	crdb4:26257	crdb4:26257	v26.4.1	2026-11-25 10:49:39.171989 +0000 UTC	2026-11-25 10:50:51.19951 +0000 UTC		[]	true	true	27	27	74	0	0

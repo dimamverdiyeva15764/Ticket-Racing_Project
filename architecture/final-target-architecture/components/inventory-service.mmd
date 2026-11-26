@@ -1,0 +1,26 @@
+%% C4 Level 3 - inventory-service components - TARGET STATE
+flowchart TB
+    nginx["NGINX"]
+    subgraph IS["inventory-service container (one of two identical replicas)"]
+        routers["API routers<br/>events.py: publish (organizer), list, seat map"]
+        catalog["Catalog<br/>create event + sections + seats in one txn;<br/>ALTER TABLE seats SPLIT AT per section"]
+        inbox["Command consumer + inbox<br/>inventory.commands; dedup by message_id"]
+        engine["Seat engine<br/>reserve, lock_for_payment, confirm, release;<br/>conditional UPDATE ... WHERE status/token match"]
+        sweeper["Hold sweeper<br/>every 5 s: HELD and hold_expires < now() -> AVAILABLE,<br/>emit hold_expired"]
+        outbox["Outbox relay<br/>replies + events, publisher confirms"]
+        dal["Data access: run_txn"]
+        met["/metrics"]
+    end
+    db[("inventory_db")]
+    mq["RabbitMQ"]
+
+    nginx -->|"HTTP"| routers
+    routers --> catalog
+    catalog --> dal
+    mq -.->|"AMQP deliver"| inbox
+    inbox --> engine
+    engine --> dal
+    sweeper --> dal
+    dal -->|"SQL"| db
+    outbox -->|"SELECT unsent rows"| db
+    outbox -.->|"AMQP publish"| mq

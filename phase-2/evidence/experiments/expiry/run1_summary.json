@@ -1,0 +1,20 @@
+{
+  "experiment": "expiry",
+  "run": 1,
+  "finished_at": "2026-11-25T11:13:50.856386+00:00",
+  "holds": 20,
+  "hold_seconds": 120,
+  "sweep_interval_s": 5,
+  "poll_interval_s": 1,
+  "seats_released": 20,
+  "orders_expired": 20,
+  "seat_release_delay_after_expiry_s": {
+    "min": 0.740335,
+    "max": 3.859566
+  },
+  "order_expired_delay_after_expiry_s": {
+    "min": 0.740335,
+    "max": 3.859566
+  },
+  "seat_map_hides_expired_holds_immediately": true
+}
