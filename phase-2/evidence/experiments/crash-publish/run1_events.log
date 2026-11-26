@@ -1,0 +1,6 @@
+10:36:05.204 start an extra inventory consumer with CRASH_AT=after_commit_before_publish
+10:36:17.440 load started (10 holds/s + 0 reads/s for 30s)
+10:36:47.619 load finished
+10:36:48.029 crashy container state: exited exit=137
+{"ts": "2026-11-25T10:36:17.156+00:00", "service": "inventory-service", "instance": "bef1e07fbdd4", "level": "CRITICAL", "logger": "trcommon.crash", "event": "crash point reached \u2013 exiting", "crash_point": "after_commit_before_publish"}
+10:36:48.778 done

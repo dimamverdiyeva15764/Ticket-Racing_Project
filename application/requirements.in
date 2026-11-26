@@ -1,0 +1,15 @@
+# Direct dependencies of all TicketRace Python services and tests.
+# Resolved and pinned into requirements.txt inside python:3.12-slim (see application/README.md).
+fastapi
+uvicorn[standard]
+pydantic
+psycopg[binary,pool]
+aio-pika
+httpx
+PyJWT
+bcrypt
+prometheus-client
+pytest
+pytest-asyncio
+pytest-cov
+jsonschema

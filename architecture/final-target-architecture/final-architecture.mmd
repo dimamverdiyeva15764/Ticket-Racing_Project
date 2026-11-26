@@ -1,0 +1,85 @@
+---
+config:
+  layout: elk
+  elk:
+    nodePlacementStrategy: NETWORK_SIMPLEX
+---
+%% TicketRace - Finalized Distributed System Architecture - TARGET STATE
+%% Every element is PLANNED. Nothing is implemented yet (25 Nov 2026).
+%% Legend:
+%%   solid arrow  -->    synchronous request / response (HTTP or SQL)
+%%   dashed arrow -.->   asynchronous message (AMQP) or background pull
+%%   thick arrow  ==>    Raft replication / consensus between CockroachDB nodes
+%%   red dashed border = failure injection (not normal traffic)
+flowchart TB
+    users["Buyer / Organizer / Test Operator<br/>HTTP clients, Race Simulator"]
+
+    subgraph HOST["Docker host - one Docker Compose project"]
+        nginx["NGINX (network tr-edge, only published port 8080)<br/>round robin, passive health checks"]
+
+        subgraph ORD["order-service x2 (stateless)"]
+            oapi["API: auth, orders, KV<br/>idempotency keys, admission control"]
+            saga["Saga orchestrator<br/>state + timers in sagas table,<br/>recovery loop after a crash"]
+            orelay["Outbox relay / Inbox"]
+        end
+        subgraph INV["inventory-service x2 (stateless)"]
+            iapi["API: publish event, browse"]
+            iseat["Seat engine: hold, lock, confirm,<br/>release; expiry sweeper"]
+            irelay["Outbox relay / Inbox"]
+        end
+        subgraph PAY["payment-service x2 (stateless)"]
+            pcore["Payment handler: authorise, void,<br/>status check, circuit breaker"]
+            prelay["Outbox relay / Inbox"]
+        end
+
+        mq["RabbitMQ (1 broker; 3 in extended profile)<br/>quorum queues: inventory.commands, payment.commands,<br/>order.saga-replies, order.saga-events<br/>retry queues 1s/5s/25s, dead-letter queues"]
+
+        subgraph CLUSTER["CockroachDB: 3 nodes, RF = 3, quorum 2 of 3 - every node is a SQL gateway; services connect to any node"]
+            n1[("crdb1")]
+            n2[("crdb2")]
+            n3[("crdb3")]
+        end
+
+        prom["Prometheus (bonus B2)"]
+        graf["Grafana"]
+    end
+
+    provider["Payment Provider - external<br/>(payment-provider-mock in the lab)"]
+    faults["Fault injection scripts (host)<br/>docker kill / stop / network disconnect,<br/>CRASH_AT points, provider failure modes"]
+
+    users -->|"HTTP + JSON :8080<br/>JWT, Idempotency-Key"| nginx
+    nginx -->|"HTTP :8000 /auth /orders /kv"| oapi
+    nginx -->|"HTTP :8000 /events"| iapi
+
+    orelay -.->|"AMQP publish + confirm: commands"| mq
+    mq -.->|"AMQP deliver: replies, events"| orelay
+    mq -.->|"AMQP: seat commands"| irelay
+    irelay -.->|"AMQP: replies, hold_expired"| mq
+    mq -.->|"AMQP: payment commands"| prelay
+    prelay -.->|"AMQP: replies"| mq
+
+    saga -->|"SQL txn: saga state + inbox + outbox"| n1
+    oapi -->|"SQL txn: order + saga + outbox"| n1
+    iseat -->|"SQL txn: conditional seat UPDATE<br/>+ inbox + outbox"| n2
+    iapi -->|"SQL: seat map"| n2
+    pcore -->|"SQL txn: payment + inbox + outbox"| n3
+    pcore -->|"HTTP + JSON :9000, 2 s timeout<br/>key = order_id, outside any DB txn"| provider
+
+    n1 <==>|"Raft per range"| n2
+    n2 <==>|"Raft per range"| n3
+    n3 <==>|"Raft per range"| n1
+
+    graf -->|"PromQL"| prom
+    prom -.->|"pull /metrics"| orelay
+    prom -.->|"pull /metrics"| irelay
+    prom -.->|"pull /metrics"| prelay
+    prom -.->|"pull :15692"| mq
+    prom -.->|"pull /_status/vars"| n3
+
+    faults -.->|"kill replica / CRASH_AT"| saga
+    faults -.->|"stop broker"| mq
+    faults -.->|"kill / stop / disconnect"| n2
+    faults -.->|"failure modes"| provider
+
+    classDef fault stroke:#c0392b,stroke-width:2px,stroke-dasharray: 4 3,fill:#fdecea;
+    class faults fault;

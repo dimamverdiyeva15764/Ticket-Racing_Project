@@ -1,0 +1,57 @@
+---
+config:
+  layout: elk
+---
+%% C4 Level 2 - Containers - TARGET STATE (not implemented yet)
+%% Solid arrow = synchronous request/response. Dashed arrow = asynchronous message.
+flowchart TB
+    client["Clients<br/>curl / HTTP client, Race Simulator"]
+
+    subgraph TR["TicketRace system boundary"]
+        nginx["nginx<br/>[Container: NGINX]<br/>entry point, round robin,<br/>passive health checks"]
+
+        subgraph SVC["Stateless services (Python 3.12, FastAPI)"]
+            order["order-service x2<br/>auth, orders + idempotency,<br/>Saga orchestrator, admission control,<br/>KV service, outbox relay, inbox"]
+            inv["inventory-service x2<br/>events, seats, hold / lock / confirm / release,<br/>expiry sweeper, outbox relay, inbox"]
+            paysvc["payment-service x2<br/>payment records, provider adapter,<br/>circuit breaker, outbox relay, inbox"]
+        end
+
+        mq["rabbitmq<br/>[Container: RabbitMQ 4]<br/>quorum queues, retry queues, DLQs"]
+
+        subgraph CRDB["CockroachDB cluster: 3 nodes, RF = 3"]
+            odb[("orders_db<br/>users, orders, sagas, saga_log,<br/>idempotency_keys, kv_*, outbox, inbox")]
+            idb[("inventory_db<br/>events, sections, seats,<br/>outbox, inbox")]
+            pdb[("payments_db<br/>payments, outbox, inbox")]
+        end
+    end
+
+    mock["payment-provider-mock<br/>[External system stand-in]"]
+
+    subgraph MON["Monitoring - bonus B2"]
+        prom["prometheus"]
+        graf["grafana"]
+    end
+
+    client -->|"HTTP + JSON :8080"| nginx
+    nginx -->|"HTTP :8000 /auth /orders /kv /admin"| order
+    nginx -->|"HTTP :8000 /events"| inv
+
+    order -->|"SQL :26257, serializable txns"| odb
+    inv -->|"SQL :26257, serializable txns"| idb
+    paysvc -->|"SQL :26257, serializable txns"| pdb
+
+    order -.->|"AMQP: ReserveSeat, LockSeatForPayment,<br/>ConfirmSeat, ReleaseSeat, AuthorisePayment, VoidPayment"| mq
+    mq -.->|"AMQP: inventory.commands"| inv
+    mq -.->|"AMQP: payment.commands"| paysvc
+    inv -.->|"AMQP: replies + hold_expired events"| mq
+    paysvc -.->|"AMQP: replies"| mq
+    mq -.->|"AMQP: order.saga-replies, order.saga-events"| order
+
+    paysvc -->|"HTTP + JSON :9000, 2 s timeout"| mock
+
+    prom -.->|"HTTP pull /metrics every 5 s"| order
+    prom -.->|"HTTP pull"| inv
+    prom -.->|"HTTP pull"| paysvc
+    prom -.->|"HTTP pull :15692"| mq
+    prom -.->|"HTTP pull /_status/vars"| CRDB
+    graf -->|"PromQL over HTTP"| prom

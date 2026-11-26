@@ -1,0 +1,7 @@
+10:37:37.044 load started (10 holds/s + 0 reads/s for 30s)
+10:38:07.445 load finished
+10:38:07.736 crashy container state: exited exit=137
+tr_inbox_duplicates_total{queue="inventory.commands"} 1.0
+
+
+10:38:09.303 done

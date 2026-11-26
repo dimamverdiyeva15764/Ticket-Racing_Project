@@ -1,0 +1,91 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 45 items
+
+tests/e2e/test_e2e_flows.py::test_register_login_and_wrong_password PASSED [  2%]
+tests/e2e/test_e2e_flows.py::test_100_concurrent_registrations_of_one_name_exactly_one_succeeds PASSED [  4%]
+tests/e2e/test_e2e_flows.py::test_state_changing_requests_need_authentication PASSED [  6%]
+tests/e2e/test_e2e_flows.py::test_roles_are_enforced PASSED              [  8%]
+tests/e2e/test_e2e_flows.py::test_publish_creates_seats_one_range_per_section_and_browse PASSED [ 11%]
+tests/e2e/test_e2e_flows.py::test_invalid_event_is_rejected PASSED       [ 13%]
+tests/e2e/test_e2e_flows.py::test_hold_shows_on_seat_map_and_only_owner_sees_order PASSED [ 15%]
+tests/e2e/test_e2e_flows.py::test_idempotency_key_returns_same_order PASSED [ 17%]
+tests/e2e/test_e2e_flows.py::test_concurrent_duplicate_requests_create_one_order PASSED [ 20%]
+tests/e2e/test_e2e_flows.py::test_50_buyers_race_for_one_seat_through_the_whole_system PASSED [ 22%]
+tests/e2e/test_e2e_flows.py::test_best_available_gives_distinct_seats PASSED [ 24%]
+tests/e2e/test_e2e_flows.py::test_release_frees_seat_and_is_idempotent PASSED [ 26%]
+tests/e2e/test_e2e_flows.py::test_confirm_is_backlog PASSED              [ 28%]
+tests/e2e/test_e2e_flows.py::test_every_service_reports_health_and_metrics PASSED [ 31%]
+tests/integration/test_db_txn.py::test_conflicting_transactions_are_retried_and_no_update_is_lost PASSED [ 33%]
+tests/integration/test_db_txn.py::test_failed_transaction_leaves_no_partial_changes PASSED [ 35%]
+tests/integration/test_db_txn.py::test_statement_timeout_fails_fast_as_database_unavailable PASSED [ 37%]
+tests/integration/test_messaging.py::test_outbox_row_is_published_with_confirm_and_marked PASSED [ 40%]
+tests/integration/test_messaging.py::test_rolled_back_transaction_publishes_nothing PASSED [ 42%]
+tests/integration/test_messaging.py::test_broker_outage_keeps_rows_until_publish_succeeds PASSED [ 44%]
+tests/integration/test_messaging.py::test_inbox_detects_duplicate PASSED [ 46%]
+tests/integration/test_messaging.py::test_consumer_processes_redelivered_message_exactly_once PASSED [ 48%]
+tests/integration/test_messaging.py::test_invalid_message_goes_to_dead_letter_queue PASSED [ 51%]
+tests/integration/test_messaging.py::test_consumer_requeues_on_database_problem_and_on_handler_error PASSED [ 53%]
+tests/integration/test_messaging.py::test_relay_background_loop_publishes_after_wake PASSED [ 55%]
+tests/integration/test_seat_engine.py::test_hold_specific_seat_and_repeat_is_idempotent PASSED [ 57%]
+tests/integration/test_seat_engine.py::test_taken_seat_is_unavailable_to_another_order PASSED [ 60%]
+tests/integration/test_seat_engine.py::test_expired_hold_is_free_for_the_next_buyer PASSED [ 62%]
+tests/integration/test_seat_engine.py::test_best_available_until_sold_out PASSED [ 64%]
+tests/integration/test_seat_engine.py::test_unknown_section PASSED       [ 66%]
+tests/integration/test_seat_engine.py::test_release_only_by_owner_and_twice_is_harmless PASSED [ 68%]
+tests/integration/test_seat_engine.py::test_200_concurrent_holds_on_one_seat_have_exactly_one_winner PASSED [ 71%]
+tests/integration/test_seat_engine.py::test_command_handler_writes_reply_to_outbox PASSED [ 73%]
+tests/integration/test_seat_engine.py::test_sweeper_releases_expired_holds_and_emits_events PASSED [ 75%]
+tests/unit/test_unit_core.py::test_request_hash_is_order_independent_and_detects_changes PASSED [ 77%]
+tests/unit/test_unit_core.py::test_same_key_different_request_is_refused PASSED [ 80%]
+tests/unit/test_unit_core.py::test_token_roundtrip_and_30_minute_expiry PASSED [ 82%]
+tests/unit/test_unit_core.py::test_expired_and_forged_tokens_are_rejected PASSED [ 84%]
+tests/unit/test_unit_core.py::test_every_work_queue_is_quorum_with_dead_lettering PASSED [ 86%]
+tests/unit/test_unit_core.py::test_dsn_lists_all_nodes_with_connect_timeout PASSED [ 88%]
+tests/unit/test_unit_core.py::test_configuration_comes_from_environment PASSED [ 91%]
+tests/unit/test_unit_core.py::test_ambiguous_commit_becomes_outcome_unknown PASSED [ 93%]
+tests/unit/test_unit_core.py::test_broken_commit_is_not_re_executed PASSED [ 95%]
+tests/unit/test_unit_core.py::test_connection_broken_before_commit_is_retried PASSED [ 97%]
+tests/unit/test_unit_core.py::test_client_retries_at_most_three_times_with_backoff_and_same_key PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_unit_core.py::test_expired_and_forged_tokens_are_rejected
+  /usr/local/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 14 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---------------- generated xml file: /evidence/tests/junit.xml -----------------
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                            Stmts   Miss  Cover
+---------------------------------------------------
+inventory_service/__init__.py       0      0   100%
+inventory_service/catalog.py       81     81     0%
+inventory_service/main.py          15     15     0%
+inventory_service/seats.py         49      3    94%
+inventory_service/sweeper.py       33      7    79%
+trcommon/__init__.py                0      0   100%
+trcommon/amqp.py                   33      1    97%
+trcommon/auth.py                   33      8    76%
+trcommon/config.py                 46      0   100%
+trcommon/consumer.py               72      6    92%
+trcommon/crash.py                   8      2    75%
+trcommon/db.py                     88     20    77%
+trcommon/http.py                   57     37    35%
+trcommon/idempotency.py            23      4    83%
+trcommon/inbox.py                   3      0   100%
+trcommon/log.py                    32     20    38%
+trcommon/metrics.py                16      0   100%
+trcommon/outbox.py                 78      6    92%
+trcommon/runtime.py                62     62     0%
+trcommon/topology.py               16      0   100%
+---------------------------------------------------
+TOTAL                             745    272    63%
+Coverage JSON written to file /evidence/tests/coverage.json
+======================== 45 passed, 1 warning in 33.73s ========================

@@ -1,0 +1,22 @@
+=== node-kill 10 (fresh cluster, ready in 42 s) 11:57:27
+11:58:05.247 FAULT docker kill crdb2
+11:58:35.329 RECOVER docker start crdb2
+11:59:27.371 done
+=== node-kill 11 (fresh cluster, ready in 33 s) 12:00:09
+12:00:47.149 FAULT docker kill crdb2
+12:01:17.258 RECOVER docker start crdb2
+12:02:08.420 done
+=== node-kill 12 (fresh cluster, ready in 35 s) 12:02:50
+12:03:27.255 FAULT docker kill crdb2
+12:03:57.036 RECOVER docker start crdb2
+12:04:48.631 done
+=== partition 3 (fresh cluster, ready in 29 s) 12:05:24
+12:05:53.291 FAULT network disconnect crdb3
+12:06:13.178 RECOVER network connect crdb3
+12:06:49.076 done
+=== two-down 3 (fresh cluster, ready in 37 s) 12:07:32
+12:07:59.221 FAULT docker stop crdb2 crdb3 (quorum lost)
+12:08:19.272 RECOVER docker start crdb2
+12:08:24.520 RECOVER docker start crdb3
+12:09:05.256 done
+=== BATCH COMPLETE 12:09:05

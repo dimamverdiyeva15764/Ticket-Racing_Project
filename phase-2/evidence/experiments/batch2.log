@@ -1,0 +1,59 @@
+=== clean-start 1 (fresh cluster, ready in 32 s) 10:40:08
+=== two-down 1 (fresh cluster, ready in 26 s) 10:40:44
+10:41:14.217 FAULT docker stop crdb2 crdb3 (quorum lost)
+10:41:34.215 RECOVER docker start crdb2
+10:41:39.423 RECOVER docker start crdb3
+10:42:20.630 done
+=== rolling 1 (fresh cluster, ready in 28 s) 10:42:57
+10:43:19.434 RESTART ticketrace-crdb1-1
+10:43:37.611 RESTART ticketrace-crdb2-1
+10:43:54.739 RESTART ticketrace-crdb3-1
+10:44:13.278 RESTART ticketrace-order-service-1
+10:44:28.602 RESTART ticketrace-order-service-2
+10:44:43.852 RESTART ticketrace-inventory-service-1
+10:44:59.928 RESTART ticketrace-inventory-service-2
+10:45:16.529 RESTART ticketrace-payment-service-1
+10:45:31.227 RESTART ticketrace-payment-service-2
+10:46:29.489 done
+=== scale 1 (fresh cluster, ready in 29 s) 10:47:04
+10:47:40.036 SCALE to 3 + 3
+10:48:34.015 done
+=== add-node 1 (fresh cluster, ready in 29 s) 10:49:12
+10:49:37.110 START crdb4
+10:51:06.232 done
+=== perf steady --run 1 (fresh cluster, ready in 36 s) 10:51:51
+      "p95": 83113.36,
+      "p99": 93970.85,
+=== perf steady --run 2 (fresh cluster, ready in 30 s) 10:55:32
+      "p95": 89228.01,
+      "p99": 95463.68,
+=== perf steady --run 3 (fresh cluster, ready in 33 s) 10:58:08
+      "p95": 87288.7,
+      "p99": 94117.0,
+=== perf browse --run 1 (fresh cluster, ready in 28 s) 11:00:44
+      "p95": 18643.64,
+      "p99": 27197.19,
+=== perf browse --run 2 (fresh cluster, ready in 27 s) 11:02:37
+      "p95": 36462.96,
+      "p99": 43219.35,
+=== perf browse --run 3 (fresh cluster, ready in 38 s) 11:04:59
+      "p95": 13.44,
+      "p99": 49.42,
+=== perf contention --run 1 (fresh cluster, ready in 31 s) 11:06:46
+  "throughput_ratio_10_vs_1": 4.29,
+          "p95": 5078.59,
+          "p99": 5127.62,
+          "p95": 3318.32,
+=== perf contention --run 2 (fresh cluster, ready in 30 s) 11:08:16
+  "throughput_ratio_10_vs_1": 3.82,
+          "p95": 5101.58,
+          "p99": 5186.01,
+          "p95": 2740.04,
+=== perf contention --run 3 (fresh cluster, ready in 43 s) 11:09:59
+  "throughput_ratio_10_vs_1": 2.14,
+          "p95": 5090.15,
+          "p99": 5129.08,
+          "p95": 3345.89,
+=== perf expiry --run 1 (fresh cluster, ready in 33 s) 11:11:35
+  "seats_released": 20,
+=== BATCH COMPLETE 11:13:51

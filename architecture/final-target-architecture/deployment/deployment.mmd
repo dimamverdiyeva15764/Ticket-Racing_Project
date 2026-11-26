@@ -1,0 +1,47 @@
+---
+config:
+  layout: elk
+---
+%% Deployment - presentation profile - TARGET STATE
+%% Host: one Windows 11 machine, 14.9 GB RAM, 16 logical cores, Docker Desktop (Linux containers).
+flowchart TB
+    subgraph HOST["Docker host - Compose project 'ticketrace'"]
+        subgraph EDGE["network tr-edge"]
+            nginx["nginx:stable-alpine<br/>published 0.0.0.0:8080<br/>healthcheck GET /nginx-health"]
+        end
+        subgraph NET["network tr-net (internal, no published ports)"]
+            subgraph APP["application tier - healthcheck GET /health on :8000"]
+                o1["order-service-1"]
+                o2["order-service-2"]
+                i1["inventory-service-1"]
+                i2["inventory-service-2"]
+                p1["payment-service-1"]
+                p2["payment-service-2"]
+                mock["payment-provider-mock :9000"]
+            end
+            subgraph MSG["messaging"]
+                mq["rabbitmq:4-management<br/>:5672 AMQP, :15692 metrics<br/>UI on 127.0.0.1:15672<br/>volume rabbitmq-data<br/>healthcheck: rabbitmq-diagnostics ping"]
+            end
+            subgraph DATA["data tier - each node mem limit 1.5 GB"]
+                init["crdb-init (one-off job)<br/>cockroach init, CREATE DATABASE x3,<br/>migrations, exits 0"]
+                c1[("crdb1<br/>:26257, DB Console 127.0.0.1:8081<br/>volume crdb1-data")]
+                c2[("crdb2<br/>volume crdb2-data")]
+                c3[("crdb3<br/>volume crdb3-data")]
+            end
+            subgraph MONI["monitoring"]
+                prom["prometheus<br/>volume prom-data"]
+                graf["grafana<br/>127.0.0.1:3000, volume grafana-data"]
+            end
+        end
+    end
+
+    nginx -->|"HTTP :8000"| o1
+    nginx -->|"HTTP :8000"| o2
+    nginx -->|"HTTP :8000"| i1
+    nginx -->|"HTTP :8000"| i2
+    APP -.->|"depends_on: crdb-init completed,<br/>rabbitmq healthy"| init
+    init -->|"depends_on: healthy"| c1
+    c1 <==>|"Raft :26257"| c2
+    c2 <==>|"Raft :26257"| c3
+    c3 <==>|"Raft :26257"| c1
+    graf --> prom

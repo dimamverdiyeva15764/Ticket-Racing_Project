@@ -1,0 +1,3 @@
+10:39:00.058 RESTART ticketrace-nginx-1 healthy after 6.79 s
+10:39:06.836 RESTART ticketrace-rabbitmq-1 healthy after 6.63 s
+10:39:06.863 done

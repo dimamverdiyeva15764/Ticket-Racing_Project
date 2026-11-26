@@ -1,0 +1,20 @@
+%% C4 Level 1 - System Context - TARGET STATE (not implemented yet)
+flowchart TB
+    buyer["Buyer<br/>[Person]<br/>browses events, holds, buys and releases seats"]
+    org["Event Organizer<br/>[Person]<br/>publishes events, reads sales, stores KV data"]
+    op["Test Operator<br/>[Person]<br/>runs flash-sale, overload and failure drills"]
+    admin["Administrator<br/>[Person]<br/>deploys, monitors, replays dead letters"]
+
+    subgraph SB["TicketRace system boundary"]
+        tr["TicketRace<br/>[Software system]<br/>sells limited seats with no overselling<br/>and no charge without a ticket;<br/>replicated key-value service"]
+    end
+
+    pay["Payment Provider<br/>[External system]<br/>authorise, status, void by idempotency key<br/>(payment-provider-mock in the lab)"]
+    ntp["NTP time source<br/>[External system]<br/>keeps host clocks within CockroachDB's max offset"]
+
+    buyer -->|"HTTP + JSON: register, log in, browse,<br/>hold, confirm, release, my orders"| tr
+    org -->|"HTTP + JSON: publish event, sales summary,<br/>KV PUT / GET / DELETE"| tr
+    op -->|"HTTP + JSON load: 1,000 virtual buyers;<br/>Docker CLI: fault injection"| tr
+    admin -->|"Docker CLI, Grafana UI, DLQ replay tool"| tr
+    tr -->|"HTTP + JSON, 2 s timeout:<br/>authorise / status / void, key = order_id"| pay
+    tr -.->|"NTP, UDP 123: clock synchronisation"| ntp

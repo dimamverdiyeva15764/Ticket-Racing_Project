@@ -1,0 +1,46 @@
+---
+config:
+  layout: elk
+---
+%% CURRENT architecture - Phase 2 baseline v0.2 (verified on the running system, 25 Nov 2026)
+%% green = implemented + verified | grey dashed = running stub (contract only) | white dashed = backlog
+flowchart TB
+    users["Buyers / Organizers<br/>HTTP clients, load generator"]
+    subgraph HOST["Docker Compose project 'ticketrace' (one host)"]
+        nginx["NGINX 1.30.8 :8080<br/>round robin, passive health checks"]
+        subgraph ORD["order-service x2"]
+            oapi["auth (bcrypt, JWT) + orders API<br/>Idempotency-Key"]
+            saga["Saga orchestrator: RESERVING / HELD /<br/>RELEASING / EXPIRED + recovery loop"]
+        end
+        subgraph INV["inventory-service x2"]
+            cat["catalogue + range split per section"]
+            seat["seat engine (conditional UPDATE)<br/>+ expiry sweeper"]
+        end
+        pay["payment-service x2 + provider mock<br/>(stubs: reply NOT_IMPLEMENTED)"]
+        mq["RabbitMQ 4.4.1 - quorum queues, DLQs,<br/>outbox relay + inbox in every service"]
+        subgraph DB["CockroachDB v26.4.1 - 3 nodes, RF 3"]
+            n1[("crdb1")]
+            n2[("crdb2")]
+            n3[("crdb3")]
+        end
+        prom["Prometheus 3.16"]
+    end
+    backlog["BACKLOG: payment + confirm (FR-05), KV (FR-08),<br/>retry queues + replay (FR-10), admission control (FR-11),<br/>Grafana dashboards (FR-12)"]
+    users -->|"HTTP + JSON"| nginx
+    nginx -->|"/auth /orders"| oapi
+    nginx -->|"/events"| cat
+    saga <-.->|"AMQP: ReserveSeat / ReleaseSeat, replies, HoldExpired"| mq
+    mq <-.->|"AMQP"| seat
+    mq <-.->|"AMQP"| pay
+    oapi -->|"SQL serializable"| n1
+    seat -->|"SQL serializable"| n2
+    n1 <==>|"Raft"| n2
+    n2 <==>|"Raft"| n3
+    n3 <==>|"Raft"| n1
+    prom -.->|"pull /metrics"| ORD
+    classDef done fill:#e2efda,stroke:#548235;
+    classDef stub fill:#eeeeee,stroke:#7f7f7f,stroke-dasharray: 4 3;
+    classDef todo fill:#ffffff,stroke:#7f7f7f,stroke-dasharray: 2 2;
+    class oapi,saga,cat,seat,mq,nginx,n1,n2,n3,prom done;
+    class pay stub;
+    class backlog todo;

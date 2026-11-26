@@ -1,0 +1,31 @@
+=== node-kill 5 (fresh cluster) 10:24:49
+10:26:52.152 FAULT docker kill crdb2
+10:27:22.231 RECOVER docker start crdb2
+=== node-kill 6 (fresh cluster) 10:28:57
+10:29:36.143 FAULT docker kill crdb2
+10:30:06.267 RECOVER docker start crdb2
+10:31:01.386 done
+=== partition 1 (fresh cluster) 10:31:56
+10:32:30.135 FAULT network disconnect crdb3
+10:32:50.248 RECOVER network connect crdb3
+10:33:26.357 done
+=== replica-kill 1 (fresh cluster) 10:34:10
+10:34:45.298 FAULT docker kill order-service-1
+10:35:00.209 FAULT docker kill inventory-service-1
+10:35:15.123 RECOVER start both
+10:35:30.463 done
+=== crash-publish 1 (fresh cluster) 10:36:05
+ Container crashy Creating 
+ Container crashy Created 
+10:36:48.029 crashy container state: exited exit=137
+10:36:48.778 done
+=== crash-ack 1 (fresh cluster) 10:37:22
+ Container crashy Creating 
+ Container crashy Created 
+10:38:07.736 crashy container state: exited exit=137
+10:38:09.303 done
+=== restart-times 1 (fresh cluster) 10:38:53
+10:39:00.058 RESTART ticketrace-nginx-1 healthy after 6.79 s
+10:39:06.836 RESTART ticketrace-rabbitmq-1 healthy after 6.63 s
+10:39:06.863 done
+=== BATCH COMPLETE 10:39:06

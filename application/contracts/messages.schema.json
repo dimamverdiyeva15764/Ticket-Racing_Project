@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ticketrace.local/contracts/messages.schema.json",
+  "title": "TicketRace message bodies",
+  "$defs": {
+    "uuid": {"type": "string", "format": "uuid"},
+    "sagaFields": {
+      "type": "object",
+      "required": ["saga_id", "step", "attempt", "order_id"],
+      "properties": {
+        "saga_id": {"$ref": "#/$defs/uuid"},
+        "step": {"enum": ["RESERVE", "RELEASE", "LOCK", "CONFIRM", "AUTHORISE", "VOID"]},
+        "attempt": {"type": "integer", "minimum": 1},
+        "order_id": {"$ref": "#/$defs/uuid"}
+      }
+    },
+    "ReserveSeat": {
+      "allOf": [{"$ref": "#/$defs/sagaFields"}],
+      "required": ["username", "event_id", "section", "seat_no", "best_available", "hold_seconds"],
+      "properties": {
+        "step": {"const": "RESERVE"},
+        "username": {"type": "string"},
+        "event_id": {"$ref": "#/$defs/uuid"},
+        "section": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,16}$"},
+        "seat_no": {"type": ["integer", "null"], "minimum": 1, "maximum": 50},
+        "best_available": {"type": "boolean"},
+        "hold_seconds": {"type": "integer", "minimum": 1, "maximum": 600}
+      }
+    },
+    "ReleaseSeat": {
+      "allOf": [{"$ref": "#/$defs/sagaFields"}],
+      "required": ["event_id", "section"],
+      "properties": {
+        "step": {"const": "RELEASE"},
+        "event_id": {"$ref": "#/$defs/uuid"},
+        "section": {"type": "string"},
+        "seat_no": {"type": ["integer", "null"]}
+      }
+    },
+    "SeatReserved": {
+      "allOf": [{"$ref": "#/$defs/sagaFields"}],
+      "required": ["seat_no", "expires_at"],
+      "properties": {"seat_no": {"type": "integer"}, "expires_at": {"type": "string", "format": "date-time"}}
+    },
+    "SeatUnavailable": {
+      "allOf": [{"$ref": "#/$defs/sagaFields"}],
+      "required": ["reason"],
+      "properties": {"reason": {"type": "string"}}
+    },
+    "SeatReleased": {
+      "allOf": [{"$ref": "#/$defs/sagaFields"}],
+      "required": ["released"],
+      "properties": {"released": {"type": "boolean"}}
+    },
+    "CommandRejected": {
+      "allOf": [{"$ref": "#/$defs/sagaFields"}],
+      "required": ["reason"],
+      "properties": {"reason": {"type": "string"}}
+    },
+    "HoldExpired": {
+      "type": "object",
+      "required": ["order_id", "event_id", "section", "seat_no", "expired_at"],
+      "properties": {
+        "order_id": {"$ref": "#/$defs/uuid"},
+        "event_id": {"$ref": "#/$defs/uuid"},
+        "section": {"type": "string"},
+        "seat_no": {"type": "integer"},
+        "expired_at": {"type": "string", "format": "date-time"}
+      }
+    }
+  }
+}

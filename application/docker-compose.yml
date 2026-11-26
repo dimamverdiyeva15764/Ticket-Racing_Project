@@ -1,0 +1,174 @@
+# TicketRace – presentation profile (Phase 2 baseline).
+#   .\tasks.ps1 init   (once: creates .env with random secrets)
+#   .\tasks.ps1 up     (= docker compose up -d --build --wait)
+# Ports published on the host: 8080 (NGINX, the only public entry point);
+# 127.0.0.1-only: 26257 + 8081 (CockroachDB SQL / DB Console), 15672 (RabbitMQ UI), 9090 (Prometheus).
+name: ticketrace
+
+x-crdb: &crdb
+  image: cockroachdb/cockroach:v26.4.1
+  networks: [tr-net]
+  mem_limit: 1536m
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:8080/health?ready=1"]
+    interval: 5s
+    timeout: 3s
+    retries: 40
+    start_period: 30s
+
+x-app: &app
+  build: .
+  image: ticketrace/app:0.2
+  env_file: .env
+  networks: [tr-net]
+  restart: unless-stopped
+  depends_on:
+    crdb-init: {condition: service_completed_successfully}
+    rabbitmq: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+    interval: 5s
+    timeout: 3s
+    retries: 12
+    start_period: 15s
+
+services:
+  # ---------------------------------------------------------------- CockroachDB: 3 nodes, RF 3
+  crdb1:
+    <<: *crdb
+    hostname: crdb1
+    command: start --insecure --join=crdb1,crdb2,crdb3 --advertise-addr=crdb1:26257 --listen-addr=:26257 --http-addr=:8080 --cache=.25 --max-sql-memory=.25
+    volumes: [crdb1-data:/cockroach/cockroach-data]
+    ports: ["127.0.0.1:26257:26257", "127.0.0.1:8081:8080"]
+  crdb2:
+    <<: *crdb
+    hostname: crdb2
+    command: start --insecure --join=crdb1,crdb2,crdb3 --advertise-addr=crdb2:26257 --listen-addr=:26257 --http-addr=:8080 --cache=.25 --max-sql-memory=.25
+    volumes: [crdb2-data:/cockroach/cockroach-data]
+  crdb3:
+    <<: *crdb
+    hostname: crdb3
+    command: start --insecure --join=crdb1,crdb2,crdb3 --advertise-addr=crdb3:26257 --listen-addr=:26257 --http-addr=:8080 --cache=.25 --max-sql-memory=.25
+    volumes: [crdb3-data:/cockroach/cockroach-data]
+  # 4th node, only for the "add a node without downtime" experiment (SCL-3): docker compose --profile scale up -d crdb4
+  crdb4:
+    <<: *crdb
+    hostname: crdb4
+    profiles: [scale]
+    command: start --insecure --join=crdb1,crdb2,crdb3 --advertise-addr=crdb4:26257 --listen-addr=:26257 --http-addr=:8080 --cache=.25 --max-sql-memory=.25
+    volumes: [crdb4-data:/cockroach/cockroach-data]
+
+  # one-off job: cockroach init + databases + migrations, then exits 0
+  crdb-init:
+    image: cockroachdb/cockroach:v26.4.1
+    networks: [tr-net]
+    entrypoint: ["bash", "/init/init.sh"]
+    volumes:
+      - ./database/init:/init:ro
+      - ./database/migrations:/migrations:ro
+    depends_on: [crdb1, crdb2, crdb3]
+    restart: "no"
+
+  # ---------------------------------------------------------------- RabbitMQ (single broker)
+  rabbitmq:
+    image: rabbitmq:4.4.1-management
+    hostname: rabbitmq
+    networks: [tr-net]
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+      - ./messaging/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    ports: ["127.0.0.1:15672:15672"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+
+  # ---------------------------------------------------------------- application services (2 replicas each)
+  order-service:
+    <<: *app
+    command: uvicorn order_service.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: {SERVICE_NAME: order-service, DB_NAME: orders_db}
+    deploy: {replicas: 2}
+  inventory-service:
+    <<: *app
+    command: uvicorn inventory_service.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: {SERVICE_NAME: inventory-service, DB_NAME: inventory_db}
+    deploy: {replicas: 2}
+  payment-service:
+    <<: *app
+    command: uvicorn payment_service.main:app --host 0.0.0.0 --port 8000 --no-access-log
+    environment: {SERVICE_NAME: payment-service, DB_NAME: payments_db}
+    deploy: {replicas: 2}
+  # stand-in for the EXTERNAL payment provider (outside the system boundary)
+  payment-provider-mock:
+    build: .
+    image: ticketrace/app:0.2
+    networks: [tr-net]
+    command: uvicorn payment_provider_mock.main:app --host 0.0.0.0 --port 9000 --no-access-log
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ---------------------------------------------------------------- entry point
+  nginx:
+    image: nginx:1.30.8-alpine
+    networks: [tr-net, tr-edge]
+    volumes: [./gateway/nginx.conf:/etc/nginx/nginx.conf:ro]
+    ports: ["8080:80"]
+    restart: unless-stopped
+    depends_on:
+      order-service: {condition: service_healthy}
+      inventory-service: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ---------------------------------------------------------------- monitoring (bonus B2 base)
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    networks: [tr-net]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- test runner (not started by `up`)
+  tests:
+    <<: *app
+    profiles: [tools]
+    restart: "no"
+    command: ["pytest", "-q"]
+    environment: {SERVICE_NAME: tests, DB_NAME: inventory_db, TICKETRACE_URL: "http://nginx"}
+    volumes:
+      - ./tests:/app/tests
+      - ./tools:/app/tools
+      - ./database:/app/database:ro
+      - ../phase-2/evidence:/evidence
+    depends_on:
+      nginx: {condition: service_healthy}
+    healthcheck: {disable: true}
+
+networks:
+  tr-net: {}
+  tr-edge: {}
+
+volumes:
+  crdb1-data: {}
+  crdb2-data: {}
+  crdb3-data: {}
+  crdb4-data: {}
+  rabbitmq-data: {}
+  prom-data: {}
