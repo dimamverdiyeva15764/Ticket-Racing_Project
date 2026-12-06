@@ -133,7 +133,50 @@ async def test_command_handler_writes_reply_to_outbox(tests_db):
     rows = await tests_db.run_txn(replies, op="it_read")
     assert rows[0][0] == f"{body['saga_id']}:RESERVE:1:reply" and rows[0][1] == "SeatReserved"
     assert rows[0][3]["step"] == "RESERVE" and rows[0][3]["seat_no"] == 1
-    assert [r[1] for r in rows[1:]] == ["CommandRejected", "CommandRejected"]
+    # ConfirmSeat on a seat that is HELD (not PAYING) is a permanent failure; an unknown command is rejected
+    assert [r[1] for r in rows[1:]] == ["ConfirmFailed", "CommandRejected"]
+
+
+async def test_lock_confirm_and_release_for_payment(tests_db):
+    """FR-05 seat steps: HELD -> PAYING (with the price) -> SOLD; each step idempotent; only the holder
+    can lock; an expired hold cannot be locked; a PAYING seat is released by the compensation."""
+    ev = await make_event(tests_db, {"A": 2})
+    body = reserve_body(ev, seat_no=1)
+    assert (await reserve(tests_db, body))[0] == "SeatReserved"
+    stranger = {**body, "order_id": str(uuid.uuid4())}
+    assert (await tests_db.run_txn(lambda c: seats.lock_for_payment(c, stranger)))[0] == "SeatLockFailed"
+    for _ in range(2):                                             # repeat = same answer
+        kind, reply = await tests_db.run_txn(lambda c: seats.lock_for_payment(c, body))
+        assert kind == "SeatLocked" and reply["seat_no"] == 1 and reply["amount_cents"] >= 0
+    assert (await seat(tests_db, ev, "A", 1))[0] == "PAYING"
+    # nobody can take a PAYING seat, even after its hold time has passed
+    async def age(conn):
+        await conn.execute("UPDATE seats SET hold_expires = now() - INTERVAL '1 second' WHERE hold_token = %s", (body["order_id"],))
+    await tests_db.run_txn(age)
+    assert (await reserve(tests_db, reserve_body(ev, seat_no=1)))[0] == "SeatUnavailable"
+    for _ in range(2):
+        kind, reply = await tests_db.run_txn(lambda c: seats.confirm(c, body))
+        assert kind == "SeatConfirmed" and reply["seat_no"] == 1
+    assert (await seat(tests_db, ev, "A", 1))[0] == "SOLD"
+    # a SOLD seat is never released by a (late) compensation
+    assert (await tests_db.run_txn(lambda c: seats.release(c, body)))[1]["released"] is False
+    assert (await seat(tests_db, ev, "A", 1))[0] == "SOLD"
+
+    # seat 2: lock, then compensation releases the PAYING seat
+    b2 = reserve_body(ev, seat_no=2)
+    await reserve(tests_db, b2)
+    await tests_db.run_txn(lambda c: seats.lock_for_payment(c, b2))
+    assert (await tests_db.run_txn(lambda c: seats.release(c, b2)))[1]["released"] is True
+    assert (await seat(tests_db, ev, "A", 2))[0] == "AVAILABLE"
+
+    # expired HELD seat cannot be locked
+    b3 = reserve_body(ev, seat_no=2)
+    await reserve(tests_db, b3)
+    async def expire(conn):
+        await conn.execute("UPDATE seats SET hold_expires = now() - INTERVAL '1 second' WHERE hold_token = %s", (b3["order_id"],))
+    await tests_db.run_txn(expire)
+    kind, reply = await tests_db.run_txn(lambda c: seats.lock_for_payment(c, b3))
+    assert kind == "SeatLockFailed" and reply["reason"] == "HOLD_EXPIRED"
 
 
 async def test_sweeper_releases_expired_holds_and_emits_events(tests_db):

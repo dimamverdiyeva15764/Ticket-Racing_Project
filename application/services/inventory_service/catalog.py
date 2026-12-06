@@ -5,6 +5,7 @@ import logging
 import re
 import uuid
 from datetime import datetime
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field, field_validator
@@ -15,6 +16,7 @@ from trcommon.http import ApiError
 
 log = logging.getLogger(__name__)
 SECTION_RE = re.compile(r"^[A-Za-z0-9_-]{1,16}$")
+Category = Literal["concert", "sports", "theatre", "comedy", "conference", "festival", "other"]
 
 
 class SectionIn(BaseModel):
@@ -33,6 +35,9 @@ class SectionIn(BaseModel):
 class EventIn(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     venue: str | None = Field(default=None, max_length=200)
+    description: str | None = Field(default=None, max_length=2000)
+    category: Category | None = None
+    image_url: str | None = Field(default=None, max_length=500, pattern=r"^https://[^\s<>\"']+$")
     starts_at: datetime
     sale_opens_at: datetime
     sections: list[SectionIn] = Field(min_length=1, max_length=20)
@@ -55,8 +60,10 @@ def build_router(db: Database) -> APIRouter:
         async def txn(conn):
             # Event, sections and every seat row are written in ONE transaction: all or nothing.
             await conn.execute(
-                "INSERT INTO events (event_id, name, venue, starts_at, sale_opens_at, created_by) VALUES (%s, %s, %s, %s, %s, %s)",
-                (event_id, event.name, event.venue, event.starts_at, event.sale_opens_at, user.username),
+                "INSERT INTO events (event_id, name, venue, description, category, image_url, starts_at, sale_opens_at, created_by) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
+                (event_id, event.name, event.venue, event.description, event.category, event.image_url,
+                 event.starts_at, event.sale_opens_at, user.username),
             )
             for s in event.sections:
                 await conn.execute(
@@ -75,18 +82,14 @@ def build_router(db: Database) -> APIRouter:
 
     @router.get("/events")
     async def list_events():
-        async def q(conn):
-            cur = await conn.execute(
-                "SELECT e.event_id, e.name, e.venue, e.starts_at, e.sale_opens_at, s.section, s.seat_count, s.price_cents "
-                "FROM events e JOIN sections s ON s.event_id = e.event_id "
-                "ORDER BY e.starts_at, e.event_id, s.section LIMIT 2000")
-            return await cur.fetchall()
-        events: dict = {}
-        for eid, name, venue, starts, opens, section, count, price in await db.run_txn(q, op="list_events"):
-            e = events.setdefault(eid, {"event_id": str(eid), "name": name, "venue": venue,
-                                        "starts_at": starts.isoformat(), "sale_opens_at": opens.isoformat(), "sections": []})
-            e["sections"].append({"section": section, "seat_count": count, "price_cents": price})
-        return list(events.values())
+        return await _load_events(db)
+
+    @router.get("/events/{event_id}")
+    async def get_event(event_id: uuid.UUID):
+        events = await _load_events(db, event_id)
+        if not events:
+            raise ApiError(404, "NOT_FOUND", "unknown event")
+        return events[0]
 
     @router.get("/events/{event_id}/seats")
     async def seat_map(event_id: uuid.UUID, section: str = Query(...)):
@@ -107,6 +110,43 @@ def build_router(db: Database) -> APIRouter:
                 "seats": [{"seat_no": n, "status": st} for n, st in rows]}
 
     return router
+
+
+# Live counts per section. PAYING counts as held; an expired HELD seat counts as available (it is free).
+_EVENTS_SQL = """
+SELECT e.event_id, e.name, e.venue, e.description, e.category, e.image_url, e.created_by,
+       e.starts_at, e.sale_opens_at, s.section, s.seat_count, s.price_cents,
+       count(*) FILTER (WHERE st.status = 'AVAILABLE' OR (st.status = 'HELD' AND st.hold_expires < now())),
+       count(*) FILTER (WHERE st.status = 'PAYING' OR (st.status = 'HELD' AND st.hold_expires >= now())),
+       count(*) FILTER (WHERE st.status = 'SOLD')
+  FROM events e
+  JOIN sections s ON s.event_id = e.event_id
+  LEFT JOIN seats st ON st.event_id = s.event_id AND st.section = s.section
+ {where}
+ GROUP BY e.event_id, e.name, e.venue, e.description, e.category, e.image_url, e.created_by,
+          e.starts_at, e.sale_opens_at, s.section, s.seat_count, s.price_cents
+ ORDER BY e.starts_at, e.event_id, s.section
+ LIMIT 2000
+"""
+
+
+async def _load_events(db: Database, event_id: uuid.UUID | None = None) -> list[dict]:
+    async def q(conn):
+        if event_id is None:
+            cur = await conn.execute(_EVENTS_SQL.format(where=""))
+        else:
+            cur = await conn.execute(_EVENTS_SQL.format(where="WHERE e.event_id = %s"), (event_id,))
+        return await cur.fetchall()
+    events: dict = {}
+    for (eid, name, venue, desc, category, image, created_by, starts, opens,
+         section, count, price, available, held, sold) in await db.run_txn(q, op="list_events"):
+        e = events.setdefault(eid, {"event_id": str(eid), "name": name, "venue": venue, "description": desc,
+                                    "category": category, "image_url": image, "created_by": created_by,
+                                    "starts_at": starts.isoformat(), "sale_opens_at": opens.isoformat(),
+                                    "sections": []})
+        e["sections"].append({"section": section, "seat_count": count, "price_cents": price,
+                              "available": available, "held": held, "sold": sold})
+    return list(events.values())
 
 
 async def split_ranges(db: Database, event_id: uuid.UUID, sections: list[str]) -> int:

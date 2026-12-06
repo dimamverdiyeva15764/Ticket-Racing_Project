@@ -27,9 +27,10 @@ async def handle_command(conn, msg_type: str, body: dict, message):
             reply_type, reply = await reserve(conn, body)
         elif msg_type == "ReleaseSeat":
             reply_type, reply = await release(conn, body)
-        elif msg_type in ("LockSeatForPayment", "ConfirmSeat"):
-            # Part of the purchase step (FR-05) – in the backlog. Answer explicitly so the Saga never waits.
-            reply_type, reply = "CommandRejected", {"reason": "NOT_IMPLEMENTED"}
+        elif msg_type == "LockSeatForPayment":
+            reply_type, reply = await lock_for_payment(conn, body)
+        elif msg_type == "ConfirmSeat":
+            reply_type, reply = await confirm(conn, body)
         else:
             reply_type, reply = "CommandRejected", {"reason": f"UNKNOWN_COMMAND:{msg_type}"}
     except KeyError as exc:
@@ -45,7 +46,7 @@ async def handle_command(conn, msg_type: str, body: dict, message):
     )
     return None
 
-
+# Holding 120 seconds for the customer
 async def reserve(conn, body: dict) -> tuple[str, dict]:
     order_id, event_id, section = body["order_id"], body["event_id"], body["section"]
     hold_seconds = int(body.get("hold_seconds") or 120)
@@ -91,11 +92,60 @@ async def reserve(conn, body: dict) -> tuple[str, dict]:
 
 
 async def release(conn, body: dict) -> tuple[str, dict]:
-    """Release a HELD seat, but only if this order holds it. Releasing twice is harmless:
-    the second time 0 rows match and the answer is released=false (still a success)."""
+    """Release a HELD or PAYING seat (also the compensation after a declined payment), but only if this
+    order holds it. Releasing twice is harmless: the second time 0 rows match and the answer is
+    released=false (still a success). A SOLD seat is never released (point of no return, SAGA.md §7)."""
     cur = await conn.execute(
         "UPDATE seats SET status = 'AVAILABLE', hold_token = NULL, holder = NULL, hold_expires = NULL, updated_at = now() "
-        "WHERE hold_token = %s AND event_id = %s AND section = %s AND status = 'HELD' RETURNING seat_no",
+        "WHERE hold_token = %s AND event_id = %s AND section = %s AND status IN ('HELD', 'PAYING') RETURNING seat_no",
         (body["order_id"], body["event_id"], body["section"]))
     released = await cur.fetchone() is not None
     return "SeatReleased", {"released": released}
+
+
+async def lock_for_payment(conn, body: dict) -> tuple[str, dict]:
+    """Saga step S2: HELD -> PAYING, only if this order holds the seat and the hold has not expired.
+    A PAYING seat is never swept or given to anyone else, so the payment can finish without racing the
+    hold timer. The price is read here: the amount charged comes from inventory, never from the client.
+    Idempotent: a seat already PAYING (or SOLD) with this token answers SeatLocked again."""
+    order_id, event_id, section = body["order_id"], body["event_id"], body["section"]
+    cur = await conn.execute(
+        "UPDATE seats SET status = 'PAYING', updated_at = now() "
+        "WHERE hold_token = %s AND event_id = %s AND section = %s AND status = 'HELD' AND hold_expires >= now() "
+        "RETURNING seat_no", (order_id, event_id, section))
+    row = await cur.fetchone()
+    if row is None:
+        cur = await conn.execute(
+            "SELECT seat_no FROM seats WHERE hold_token = %s AND event_id = %s AND section = %s "
+            "AND status IN ('PAYING', 'SOLD')", (order_id, event_id, section))
+        row = await cur.fetchone()
+        if row is None:
+            return "SeatLockFailed", {"reason": "HOLD_EXPIRED"}
+    cur = await conn.execute("SELECT price_cents FROM sections WHERE event_id = %s AND section = %s",
+                             (event_id, section))
+    price = await cur.fetchone()
+    if price is None:
+        raise PermanentError("section does not exist")
+    return "SeatLocked", {"seat_no": row[0], "amount_cents": int(price[0])}
+
+
+async def confirm(conn, body: dict) -> tuple[str, dict]:
+    """Saga step S4: PAYING -> SOLD for this order. Idempotent: a seat already SOLD with this token
+    answers SeatConfirmed again. Anything else is a permanent failure (ConfirmFailed); the orchestrator
+    then voids the payment and releases the seat."""
+    order_id, event_id, section = body["order_id"], body["event_id"], body["section"]
+    cur = await conn.execute(
+        "UPDATE seats SET status = 'SOLD', hold_expires = NULL, updated_at = now() "
+        "WHERE hold_token = %s AND event_id = %s AND section = %s AND status = 'PAYING' RETURNING seat_no",
+        (order_id, event_id, section))
+    row = await cur.fetchone()
+    if row is not None:
+        HOLDS.labels("sold").inc()
+    else:
+        cur = await conn.execute(
+            "SELECT seat_no FROM seats WHERE hold_token = %s AND event_id = %s AND section = %s AND status = 'SOLD'",
+            (order_id, event_id, section))
+        row = await cur.fetchone()
+        if row is None:
+            return "ConfirmFailed", {"reason": "SEAT_NOT_PAYING"}
+    return "SeatConfirmed", {"seat_no": row[0]}
