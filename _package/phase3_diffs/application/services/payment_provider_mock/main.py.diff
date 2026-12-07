@@ -1,0 +1,46 @@
+diff --git a/application/services/payment_provider_mock/main.py b/application/services/payment_provider_mock/main.py
+index 65a820b..b1f25d8 100644
+--- a/application/services/payment_provider_mock/main.py
++++ b/application/services/payment_provider_mock/main.py
+@@ -2,13 +2,14 @@
+ 
+ Represents an external provider so that delays and failures can be injected in experiments.
+ Contract (docs/design/SAGA.md, contracts/MESSAGES.md):
+-  POST /payments/authorize {payment_key, amount_cents} -> {status: AUTHORISED | DECLINED}
++  POST /payments/authorize {payment_key, amount_cents, payment_method?} -> {status: AUTHORISED | DECLINED}
+        idempotent: the same key always returns the first result; a voided key returns DECLINED.
++       payment_method is a test token: pm_card_declined is always DECLINED (like a provider's test card).
+   GET  /payments/{key}                                -> {status: AUTHORISED | DECLINED | VOIDED | NOT_FOUND}
+   POST /payments/{key}/void                           -> {status: VOIDED}  (idempotent, final)
+   POST /admin/mode {delay_ms, fail_rate, decline_rate, late_success}; GET /admin/mode
+ State is in memory: do not restart the mock during an experiment.
+-Used by the payment step of the Saga, which is backlog (FR-05)."""
++Called only by payment-service (payment step of the purchase Saga, FR-05)."""
+ from __future__ import annotations
+ 
+ import asyncio
+@@ -19,12 +20,14 @@ from pydantic import BaseModel, Field
+ 
+ app = FastAPI(title="payment-provider-mock", version="0.2.0")
+ _payments: dict[str, str] = {}
++DECLINING_TEST_METHODS = {"pm_card_declined"}
+ _mode = {"delay_ms": 0, "fail_rate": 0.0, "decline_rate": 0.0, "late_success": False}
+ 
+ 
+ class Authorize(BaseModel):
+     payment_key: str
+     amount_cents: int = Field(ge=0)
++    payment_method: str | None = None
+ 
+ 
+ class Mode(BaseModel):
+@@ -46,7 +49,8 @@ async def authorize(req: Authorize):
+     if req.payment_key not in _payments:
+         if random.random() < _mode["fail_rate"]:
+             raise HTTPException(503, "provider failure (injected)")
+-        _payments[req.payment_key] = "DECLINED" if random.random() < _mode["decline_rate"] else "AUTHORISED"
++        declined = req.payment_method in DECLINING_TEST_METHODS or random.random() < _mode["decline_rate"]
++        _payments[req.payment_key] = "DECLINED" if declined else "AUTHORISED"
+     if _mode["delay_ms"]:
+         # late_success: the result is already recorded, only the answer is late (exceeds client timeouts).
+         await asyncio.sleep(_mode["delay_ms"] / 1000)

@@ -27,3 +27,5 @@ IDEMPOTENT_REPLAYS = Counter("tr_idempotent_replays_total", "Requests answered f
 
 HOLDS = Counter("tr_seat_holds_total", "Seat hold attempts by result", ["result"])
 SWEEPER_RELEASED = Counter("tr_sweeper_released_total", "Expired holds released by the sweeper")
+PAYMENTS = Counter("tr_payments_total", "Payment provider outcomes", ["operation", "result"])
+CIRCUIT_STATE = Gauge("tr_payment_circuit_open", "1 while the payment provider circuit breaker is open")
