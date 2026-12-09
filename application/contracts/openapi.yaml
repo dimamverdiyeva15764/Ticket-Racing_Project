@@ -51,6 +51,9 @@ components:
       properties:
         name: {type: string, maxLength: 200}
         venue: {type: string, maxLength: 200}
+        description: {type: [string, "null"], maxLength: 2000}
+        category: {type: [string, "null"], enum: [concert, sports, theatre, comedy, conference, festival, other, null]}
+        image_url: {type: [string, "null"], maxLength: 500, pattern: "^https://"}
         starts_at: {type: string, format: date-time}
         sale_opens_at: {type: string, format: date-time}
         sections:
@@ -70,6 +73,10 @@ components:
         event_id: {type: string, format: uuid}
         name: {type: string}
         venue: {type: string}
+        description: {type: [string, "null"]}
+        category: {type: [string, "null"]}
+        image_url: {type: [string, "null"]}
+        created_by: {type: string}
         starts_at: {type: string, format: date-time}
         sale_opens_at: {type: string, format: date-time}
         sections:
@@ -80,6 +87,9 @@ components:
               section: {type: string}
               seat_count: {type: integer}
               price_cents: {type: integer}
+              available: {type: integer, description: "free now (incl. expired holds)"}
+              held: {type: integer, description: "held or being paid for"}
+              sold: {type: integer}
     SeatMap:
       type: object
       properties:
@@ -110,6 +120,10 @@ components:
         seat_no: {type: [integer, "null"]}
         expires_at: {type: [string, "null"], format: date-time}
         reason: {type: [string, "null"]}
+        amount_cents: {type: [integer, "null"], description: "set when payment starts; price comes from inventory"}
+        payment_method: {type: [string, "null"]}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
 security:
   - bearer: []
 paths:
@@ -149,6 +163,16 @@ paths:
         "401": {description: UNAUTHENTICATED}
         "403": {description: FORBIDDEN}
         "422": {description: VALIDATION_ERROR}
+  /events/{event_id}:
+    get:
+      x-status: implemented
+      x-requirements: [FR-03]
+      security: []
+      description: "One event with live per-section counts (available, held, sold)."
+      parameters: [{name: event_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        "200": {description: event, content: {application/json: {schema: {$ref: "#/components/schemas/Event"}}}}
+        "404": {description: NOT_FOUND}
   /events/{event_id}/seats:
     get:
       x-status: implemented
@@ -186,12 +210,12 @@ paths:
         "429": {description: "SALES_BUSY (admission control – backlog FR-11)"}
         "503": {description: SALES_PAUSED}
     get:
-      x-status: backlog
-      x-requirements: [FR-07]
+      x-status: implemented
+      x-requirements: [FR-05]
       x-role: buyer
-      description: "?mine=true – the buyer's orders"
+      description: "The caller's own orders, newest first (max 100)."
       responses:
-        "200": {description: list of orders}
+        "200": {description: list of orders, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Order"}}}}}
   /orders/{order_id}:
     get:
       x-status: implemented
@@ -213,16 +237,44 @@ paths:
         "409": {description: NOT_RELEASABLE}
   /orders/{order_id}/confirm:
     post:
-      x-status: backlog
-      x-requirements: [FR-05]
+      x-status: implemented
+      x-requirements: [FR-05, SAF-2, SAF-3]
       x-role: buyer (owner)
+      description: >
+        Pays for a HELD order: the Saga locks the seat (HELD -> PAYING, price read by inventory),
+        authorises the payment (payment key = order_id, so a repeated request never charges twice) and
+        sells the seat. Waits up to ORDER_WAIT_SECONDS for a final state. Repeating the request returns
+        the current state. A declined payment ends as CANCELLED with reason PAYMENT_DECLINED (seat released).
       parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payment_method]
+              properties:
+                payment_method: {type: string, enum: [pm_card_visa, pm_card_mastercard, pm_card_declined],
+                                 description: "tokenised test payment method of the simulated provider – never card data"}
       responses:
-        "200": {description: CONFIRMED}
-        "402": {description: PAYMENT_DECLINED}
-        "409": {description: HOLD_EXPIRED}
-        "501": {description: "NOT_IMPLEMENTED in the Phase 2 baseline"}
-        "503": {description: PAYMENT_UNAVAILABLE}
+        "200": {description: "final state: CONFIRMED, CANCELLED (reason PAYMENT_DECLINED / PAYMENT_TIMEOUT), EXPIRED or UNDER_REVIEW",
+                content: {application/json: {schema: {$ref: "#/components/schemas/Order"}}}}
+        "202": {description: "PAYING: still in progress; poll GET /orders/{id}"}
+        "400": {description: IDEMPOTENCY_KEY_MISSING}
+        "403": {description: FORBIDDEN}
+        "404": {description: NOT_FOUND}
+        "409": {description: "NOT_CONFIRMABLE (hold expired, released or never held)"}
+        "422": {description: "VALIDATION_ERROR (unknown payment_method)"}
+        "503": {description: SALES_PAUSED}
+  /payments:
+    get:
+      x-status: implemented
+      x-requirements: [FR-05]
+      x-role: buyer
+      description: "The caller's own payments, newest first (max 100). Served by payment-service."
+      responses:
+        "200": {description: "[{payment_key, order_id, amount_cents, status: PENDING|AUTHORISED|DECLINED|UNKNOWN|VOIDED, payment_method, created_at, updated_at}]"}
+        "401": {description: UNAUTHENTICATED}
   /kv/{namespace}/{key}:
     put:
       x-status: backlog

@@ -1,49 +1,26 @@
-# Vusat Ahmadzada – Phase 3 (continuation of the Phase 2 package) (Saga orchestration and payment)
+# Dilara Imamverdiyeva – Phase 3 (continuation of the Phase 2 package) (API layer)
 
-**Area (from Phase 2 ownership):** Saga orchestrator, payment-service and provider mock, metrics, failure handling.
-
-This area holds the core of Phase 3: **FR-05 "Confirm a held seat: authorise payment"**, the first item of the team's Phase 3 plan.
+**Area (from Phase 2 ownership):** API layer: order endpoints, idempotency, NGINX gateway, OpenAPI contract, end-to-end and unit tests.
 
 ## Phase 3 changes in this area
 
 **Modified**
 
-- `order_service/saga.py`: the full purchase saga as designed in `SAGA.md`:
-  - main path: HELD → LOCKING → AUTHORISING → CONFIRMING → COMPLETED;
-  - compensation: a decline releases the seat; a timeout voids the payment, then releases the seat; a confirm failure voids, then releases;
-  - CONFIRMING never gives up (it is the point of no return);
-  - NEEDS_ATTENTION keeps retrying every 60 s and accepts late replies;
-  - stale replies are ignored.
-- `payment_service/main.py`, `__init__.py`: the real service replaces the `NOT_IMPLEMENTED` stub, adds `GET /payments`, and shuts down cleanly.
-- `payment_provider_mock/main.py`: accepts `payment_method`; `pm_card_declined` is declined.
-- `libs/trcommon/metrics.py`: `PAYMENTS{operation,result}` counter and `CIRCUIT_STATE` gauge.
+- `order_service/orders_api.py`:
+  - New `POST /orders/{id}/confirm`, which pays for a held order. It requires an Idempotency-Key and the order's owner (403 otherwise). It accepts only tokenized test methods (`pm_card_*`, 422 otherwise). It returns 409 `PAYMENT_METHOD_MISMATCH` or `NOT_CONFIRMABLE` where those apply, and 200 with the final state or 202 `PAYING`.
+  - New `GET /orders` (the buyer's own orders).
+  - Order responses now include `amount_cents`, `payment_method` and timestamps.
+- `order_service/waiters.py`: `order_dict()` and `list_orders()`; new order columns.
+- `gateway/nginx.conf`:
+  - new `payment_service` upstream and `/payments` route;
+  - `/events/{id}` route;
+  - `/metrics` and `/health` return 404 (internal endpoints are no longer public).
+- `contracts/openapi.yaml`: confirm, `/payments`, `GET /orders`, `/events/{id}` and the new schemas.
+- `tests/e2e/test_e2e_flows.py`: removed `test_confirm_is_backlog`, because confirm is now implemented.
 
-**New**
+**New:** none. The payment tests `test_e2e_payment.py` and `test_unit_payment.py` sit in Dilara's test folders under the script rules, but they check FR-05. Task_Distribution.docx §3.2 gives an end-to-end test to the owner of the feature it checks, so they are owned by Vusat and included here as shared.
 
-- `payment_service/payments.py`:
-  - T1 records the payment as PENDING inside the consumer transaction;
-  - the provider call happens **outside** any transaction;
-  - T2 stores the result with a conditional UPDATE and writes the reply to the outbox;
-  - a repeated command gets the same answer;
-  - the number of provider calls in flight is bounded.
-- `payment_service/provider.py`:
-  - HTTP client with a circuit breaker (single half-open trial);
-  - status lookup after an unclear failure;
-  - void is always attempted;
-  - the payment key is the order_id, so the provider charges at most once.
-- `tests/e2e/test_e2e_payment.py`: 7 end-to-end tests of FR-05:
-  - pay and sell;
-  - decline releases the seat;
-  - duplicate or concurrent confirms charge once;
-  - confirm rules;
-  - 20 buyers on 10 seats;
-  - provider outage is compensated;
-  - an expired hold cannot be paid.
-- `tests/unit/test_unit_payment.py`: 10 unit tests of the provider client and circuit breaker.
-
-These two tests sit under `tests/e2e/` and `tests/unit/`, which `build_packages.py` gives to Dilara. Task_Distribution.docx §3.2 says *"an end-to-end test is owned by the student whose feature it checks"*, so they are assigned here (FR-05).
-
-**Dependencies in `_package/dependencies/` (Ali's, Dilara's or Habib's area):** `seats.py` (lock and confirm handlers), `orders_api.py` (confirm endpoint), `MESSAGES.md`, `CONFIG.md`, the payment and order migrations (`payments/001_init.sql`, `payments/002_payment_owner.sql`, `orders/002_payment_method.sql`), `docker-compose.yml`, `outbox.py`, `consumer.py`, `runtime.py`, `db.py`, `tests/conftest.py`, `pytest.ini`. The full list with owners is in `DEPENDENCIES.md`. Task_Distribution.docx §3.2 gives each student the service block of their own containers; the `payment-service` block change (`PAYMENT_PROVIDER_URL`) is in Vusat's block of Habib's file.
+**Dependencies in `_package/dependencies/` (Vusat's or Habib's area):** `saga.py`, `order_service/main.py`, `payments.py`, `provider.py`, `MESSAGES.md`, `test_e2e_payment.py`, `test_unit_payment.py`, `tests/conftest.py`, `tests/__init__.py`, `pytest.ini`. The full list with owners is in `DEPENDENCIES.md`. The confirm endpoint starts the saga, these files show what happens after it, and the tests check the endpoint (e.g. the 422 / 400 / 403 / 401 / 409 confirm rules).
 
 **Phase 2 foundation:** every file tagged `[P2-UNCHANGED]` in `_package/MY_FILES.txt` (the student's Phase 2 work, carried forward unchanged and byte-identical to the Phase 2 baseline `main`). Files from other students' areas are in `_package/dependencies/`.
 

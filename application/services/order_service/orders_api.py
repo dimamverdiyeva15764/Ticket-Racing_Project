@@ -1,9 +1,10 @@
-"""Order endpoints: hold (FR-04), status, release (FR-06). Confirm (FR-05) is backlog."""
+"""Order endpoints: hold (FR-04), status and list, release (FR-06), confirm and pay (FR-05)."""
 from __future__ import annotations
 
 import logging
 import re
 import uuid
+from typing import Literal
 
 from fastapi import APIRouter, Depends, Header
 from fastapi.responses import JSONResponse
@@ -18,10 +19,19 @@ from trcommon.metrics import IDEMPOTENT_REPLAYS
 from trcommon.outbox import OutboxRelay
 
 from .saga import Orchestrator
-from .waiters import Waiters, read_order, wait_for_order
+from .waiters import Waiters, list_orders, read_order, wait_for_order
 
 log = logging.getLogger(__name__)
-PUBLIC_FIELDS = ("order_id", "status", "event_id", "section", "seat_no", "expires_at", "reason")
+PUBLIC_FIELDS = ("order_id", "status", "event_id", "section", "seat_no", "expires_at", "reason",
+                 "amount_cents", "payment_method", "created_at", "updated_at")
+FINAL = {"CONFIRMED", "REJECTED", "CANCELLED", "EXPIRED", "UNDER_REVIEW"}
+# Tokenised test payment methods understood by the (simulated) payment provider. No card data is ever
+# sent to TicketRace: the client only names a token, as with a real provider's saved payment method.
+PaymentMethod = Literal["pm_card_visa", "pm_card_mastercard", "pm_card_declined"]
+
+
+class ConfirmIn(BaseModel):
+    payment_method: PaymentMethod
 
 
 class OrderIn(BaseModel):
@@ -118,9 +128,38 @@ def build_router(db: Database, relay: OutboxRelay, orch: Orchestrator, waiters: 
                                      timeout=settings.order_wait_seconds)
         return JSONResponse(status_code=200 if order["status"] == "CANCELLED" else 202, content=public(order))
 
+    @router.get("/orders")
+    async def my_orders(user: User = Depends(require("buyer"))):
+        return [public(o) for o in await list_orders(db, user.username)]
+
     @router.post("/orders/{order_id}/confirm")
-    async def confirm_order(order_id: uuid.UUID, user: User = Depends(require("buyer"))):
-        raise ApiError(501, "NOT_IMPLEMENTED", "payment and confirmation (FR-05) are not part of the Phase 2 baseline")
+    async def confirm_order(order_id: uuid.UUID, req: ConfirmIn, user: User = Depends(require("buyer")),
+                            _key: uuid.UUID = Depends(idempotency_key)):
+        """Pay for a HELD order (FR-05). The Saga locks the seat, authorises the payment (payment key =
+        order_id, so a repeated request never charges twice), then sells the seat. Repeating the request
+        returns the current state instead of starting a second payment."""
+        order = await read_order(db, order_id)
+        if order is None:
+            raise ApiError(404, "NOT_FOUND", "unknown order")
+        if order["username"] != user.username:
+            raise ApiError(403, "FORBIDDEN", "not your order")
+        if order["payment_method"] and order["payment_method"] != req.payment_method:
+            # A payment for this order was already started with another method: never switch silently.
+            raise ApiError(409, "PAYMENT_METHOD_MISMATCH",
+                           f"payment already started with {order['payment_method']}; order is {order['status']}")
+        if order["status"] == "HELD":
+            state = await db.run_txn(lambda c: orch.request_confirm(c, order_id, req.payment_method), op="confirm_order")
+            if state == "HELD":                             # unreachable in practice: lock was just taken
+                raise ApiError(409, "NOT_CONFIRMABLE", "order is still held – retry")
+            if state in ("EXPIRED", "CANCELLED", "REJECTED", "RELEASING"):
+                raise ApiError(409, "NOT_CONFIRMABLE", f"order can no longer be paid ({state})")
+            relay.wake()
+        elif order["status"] not in ("PAYING", "CONFIRMED") and not (
+                order["status"] in ("CANCELLED", "EXPIRED", "UNDER_REVIEW") and order["payment_method"]):
+            # Never paid for and not payable now (e.g. the hold expired or was released).
+            raise ApiError(409, "NOT_CONFIRMABLE", f"order is {order['status']}")
+        order = await wait_for_order(db, waiters, order_id, until=FINAL, timeout=settings.order_wait_seconds)
+        return JSONResponse(status_code=202 if order["status"] == "PAYING" else 200, content=public(order))
 
     return router
 

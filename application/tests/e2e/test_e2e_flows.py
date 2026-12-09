@@ -163,11 +163,7 @@ async def test_release_frees_seat_and_is_idempotent(http, organizer, buyer, othe
     assert (await hold(http, other_buyer[1], ev, "A", 3)).status_code == 200
 
 
-async def test_confirm_is_backlog(http, organizer, buyer):
-    ev = await publish(http, organizer[1], {"A": 1})
-    oid = (await hold(http, buyer[1], ev, "A", 1)).json()["order_id"]
-    r = await http.post(f"/orders/{oid}/confirm", headers=auth(buyer[1], str(uuid.uuid4())))
-    assert r.status_code == 501 and r.json()["error"] == "NOT_IMPLEMENTED"
+# Confirm / payment (FR-05): tests/e2e/test_e2e_payment.py
 
 
 async def test_every_service_reports_health_and_metrics(http):
