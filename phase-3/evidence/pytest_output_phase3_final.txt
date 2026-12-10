@@ -1,0 +1,126 @@
+# Phase 3 tree (branch feature/fr05-payment, working tree) - full suite, 2026-12-06 22:24
+ Container ticketrace-nginx-1 Running 
+ Container ticketrace-payment-service-1 Running 
+ Container ticketrace-payment-service-2 Running 
+ Container ticketrace-order-service-1 Running 
+ Container ticketrace-order-service-2 Running 
+ Container ticketrace-crdb1-1 Running 
+ Container ticketrace-crdb2-1 Running 
+ Container ticketrace-rabbitmq-1 Running 
+ Container ticketrace-inventory-service-1 Running 
+ Container ticketrace-inventory-service-2 Running 
+ Container ticketrace-crdb3-1 Running 
+ Container ticketrace-crdb-init-1 Starting 
+ Container ticketrace-crdb-init-1 Started 
+ Container ticketrace-crdb-init-1 Waiting 
+ Container ticketrace-rabbitmq-1 Waiting 
+ Container ticketrace-crdb-init-1 Waiting 
+ Container ticketrace-rabbitmq-1 Waiting 
+ Container ticketrace-crdb-init-1 Waiting 
+ Container ticketrace-rabbitmq-1 Waiting 
+ Container ticketrace-rabbitmq-1 Healthy 
+ Container ticketrace-rabbitmq-1 Healthy 
+ Container ticketrace-rabbitmq-1 Healthy 
+ Container ticketrace-crdb-init-1 Exited 
+ Container ticketrace-crdb-init-1 Exited 
+ Container ticketrace-crdb-init-1 Exited 
+ Container ticketrace-order-service-2 Waiting 
+ Container ticketrace-order-service-1 Waiting 
+ Container ticketrace-inventory-service-2 Waiting 
+ Container ticketrace-inventory-service-1 Waiting 
+ Container ticketrace-payment-service-2 Waiting 
+ Container ticketrace-payment-service-1 Waiting 
+ Container ticketrace-payment-service-2 Healthy 
+ Container ticketrace-payment-service-1 Healthy 
+ Container ticketrace-inventory-service-2 Healthy 
+ Container ticketrace-inventory-service-1 Healthy 
+ Container ticketrace-order-service-2 Healthy 
+ Container ticketrace-order-service-1 Healthy 
+ Container ticketrace-nginx-1 Waiting 
+ Container ticketrace-nginx-1 Healthy 
+ Container ticketrace-tests-run-c6314b66efa4 Creating 
+ Container ticketrace-tests-run-c6314b66efa4 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, asyncio-1.5.0, anyio-4.16.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 62 items
+
+tests/e2e/test_e2e_flows.py::test_register_login_and_wrong_password PASSED [  1%]
+tests/e2e/test_e2e_flows.py::test_100_concurrent_registrations_of_one_name_exactly_one_succeeds PASSED [  3%]
+tests/e2e/test_e2e_flows.py::test_state_changing_requests_need_authentication PASSED [  4%]
+tests/e2e/test_e2e_flows.py::test_roles_are_enforced PASSED              [  6%]
+tests/e2e/test_e2e_flows.py::test_publish_creates_seats_one_range_per_section_and_browse PASSED [  8%]
+tests/e2e/test_e2e_flows.py::test_invalid_event_is_rejected PASSED       [  9%]
+tests/e2e/test_e2e_flows.py::test_hold_shows_on_seat_map_and_only_owner_sees_order PASSED [ 11%]
+tests/e2e/test_e2e_flows.py::test_idempotency_key_returns_same_order PASSED [ 12%]
+tests/e2e/test_e2e_flows.py::test_concurrent_duplicate_requests_create_one_order PASSED [ 14%]
+tests/e2e/test_e2e_flows.py::test_50_buyers_race_for_one_seat_through_the_whole_system PASSED [ 16%]
+tests/e2e/test_e2e_flows.py::test_best_available_gives_distinct_seats PASSED [ 17%]
+tests/e2e/test_e2e_flows.py::test_release_frees_seat_and_is_idempotent PASSED [ 19%]
+tests/e2e/test_e2e_flows.py::test_every_service_reports_health_and_metrics PASSED [ 20%]
+tests/e2e/test_e2e_payment.py::test_confirm_pays_and_sells_the_seat PASSED [ 22%]
+tests/e2e/test_e2e_payment.py::test_declined_payment_releases_the_seat PASSED [ 24%]
+tests/e2e/test_e2e_payment.py::test_duplicate_and_concurrent_confirms_charge_once PASSED [ 25%]
+tests/e2e/test_e2e_payment.py::test_confirm_rules PASSED                 [ 27%]
+tests/e2e/test_e2e_payment.py::test_many_buyers_pay_concurrently_without_double_selling PASSED [ 29%]
+tests/e2e/test_e2e_payment.py::test_provider_outage_is_compensated PASSED [ 30%]
+tests/e2e/test_e2e_payment.py::test_expired_hold_cannot_be_paid PASSED   [ 32%]
+tests/integration/test_db_txn.py::test_conflicting_transactions_are_retried_and_no_update_is_lost PASSED [ 33%]
+tests/integration/test_db_txn.py::test_failed_transaction_leaves_no_partial_changes PASSED [ 35%]
+tests/integration/test_db_txn.py::test_statement_timeout_fails_fast_as_database_unavailable PASSED [ 37%]
+tests/integration/test_messaging.py::test_outbox_row_is_published_with_confirm_and_marked PASSED [ 38%]
+tests/integration/test_messaging.py::test_rolled_back_transaction_publishes_nothing PASSED [ 40%]
+tests/integration/test_messaging.py::test_broker_outage_keeps_rows_until_publish_succeeds PASSED [ 41%]
+tests/integration/test_messaging.py::test_inbox_detects_duplicate PASSED [ 43%]
+tests/integration/test_messaging.py::test_consumer_processes_redelivered_message_exactly_once PASSED [ 45%]
+tests/integration/test_messaging.py::test_invalid_message_goes_to_dead_letter_queue PASSED [ 46%]
+tests/integration/test_messaging.py::test_consumer_requeues_on_database_problem_and_on_handler_error PASSED [ 48%]
+tests/integration/test_messaging.py::test_relay_background_loop_publishes_after_wake PASSED [ 50%]
+tests/integration/test_seat_engine.py::test_hold_specific_seat_and_repeat_is_idempotent PASSED [ 51%]
+tests/integration/test_seat_engine.py::test_taken_seat_is_unavailable_to_another_order PASSED [ 53%]
+tests/integration/test_seat_engine.py::test_expired_hold_is_free_for_the_next_buyer PASSED [ 54%]
+tests/integration/test_seat_engine.py::test_best_available_until_sold_out PASSED [ 56%]
+tests/integration/test_seat_engine.py::test_unknown_section PASSED       [ 58%]
+tests/integration/test_seat_engine.py::test_release_only_by_owner_and_twice_is_harmless PASSED [ 59%]
+tests/integration/test_seat_engine.py::test_200_concurrent_holds_on_one_seat_have_exactly_one_winner PASSED [ 61%]
+tests/integration/test_seat_engine.py::test_command_handler_writes_reply_to_outbox PASSED [ 62%]
+tests/integration/test_seat_engine.py::test_lock_confirm_and_release_for_payment PASSED [ 64%]
+tests/integration/test_seat_engine.py::test_sweeper_releases_expired_holds_and_emits_events PASSED [ 66%]
+tests/unit/test_unit_core.py::test_request_hash_is_order_independent_and_detects_changes PASSED [ 67%]
+tests/unit/test_unit_core.py::test_same_key_different_request_is_refused PASSED [ 69%]
+tests/unit/test_unit_core.py::test_token_roundtrip_and_30_minute_expiry PASSED [ 70%]
+tests/unit/test_unit_core.py::test_expired_and_forged_tokens_are_rejected PASSED [ 72%]
+tests/unit/test_unit_core.py::test_every_work_queue_is_quorum_with_dead_lettering PASSED [ 74%]
+tests/unit/test_unit_core.py::test_dsn_lists_all_nodes_with_connect_timeout PASSED [ 75%]
+tests/unit/test_unit_core.py::test_configuration_comes_from_environment PASSED [ 77%]
+tests/unit/test_unit_core.py::test_ambiguous_commit_becomes_outcome_unknown PASSED [ 79%]
+tests/unit/test_unit_core.py::test_broken_commit_is_not_re_executed PASSED [ 80%]
+tests/unit/test_unit_core.py::test_connection_broken_before_commit_is_retried PASSED [ 82%]
+tests/unit/test_unit_core.py::test_client_retries_at_most_three_times_with_backoff_and_same_key PASSED [ 83%]
+tests/unit/test_unit_payment.py::test_circuit_opens_after_threshold_and_half_opens_with_one_trial PASSED [ 85%]
+tests/unit/test_unit_payment.py::test_definite_provider_answers[AUTHORISED-AUTHORISED] PASSED [ 87%]
+tests/unit/test_unit_payment.py::test_definite_provider_answers[DECLINED-DECLINED] PASSED [ 88%]
+tests/unit/test_unit_payment.py::test_definite_provider_answers[VOIDED-DECLINED] PASSED [ 90%]
+tests/unit/test_unit_payment.py::test_failure_then_status_lookup_recovers_the_real_outcome PASSED [ 91%]
+tests/unit/test_unit_payment.py::test_unknown_outcome_when_provider_unreachable PASSED [ 93%]
+tests/unit/test_unit_payment.py::test_client_errors_and_bad_answers_are_unknown_not_crashes[response0] PASSED [ 95%]
+tests/unit/test_unit_payment.py::test_client_errors_and_bad_answers_are_unknown_not_crashes[response1] PASSED [ 96%]
+tests/unit/test_unit_payment.py::test_open_circuit_fails_fast_without_calling_the_provider PASSED [ 98%]
+tests/unit/test_unit_payment.py::test_void_is_attempted_even_when_the_circuit_is_open PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_unit_core.py::test_expired_and_forged_tokens_are_rejected
+  /usr/local/lib/python3.12/site-packages/jwt/api_jwt.py:149: InsecureKeyLengthWarning: The HMAC key is 14 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+../usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /usr/local/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-xcm7q7tl'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 62 passed, 2 warnings in 50.40s ========================

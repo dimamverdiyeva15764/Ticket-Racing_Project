@@ -104,7 +104,8 @@ services:
   payment-service:
     <<: *app
     command: uvicorn payment_service.main:app --host 0.0.0.0 --port 8000 --no-access-log
-    environment: {SERVICE_NAME: payment-service, DB_NAME: payments_db}
+    environment: {SERVICE_NAME: payment-service, DB_NAME: payments_db,
+                  PAYMENT_PROVIDER_URL: "http://payment-provider-mock:9000"}
     deploy: {replicas: 2}
   # stand-in for the EXTERNAL payment provider (outside the system boundary)
   payment-provider-mock:
@@ -129,6 +130,7 @@ services:
     depends_on:
       order-service: {condition: service_healthy}
       inventory-service: {condition: service_healthy}
+      payment-service: {condition: service_healthy}
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
       interval: 5s

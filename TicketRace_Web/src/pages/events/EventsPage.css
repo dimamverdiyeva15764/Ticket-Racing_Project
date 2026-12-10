@@ -1,0 +1,140 @@
+.events-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .events-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .events-layout__toggle {
+    display: none !important;
+  }
+}
+
+.events-layout__toggle {
+  justify-self: start;
+}
+
+.filters {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.filters--open {
+  display: flex;
+}
+
+@media (min-width: 960px) {
+  .filters {
+    display: flex;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+}
+
+.filters__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+}
+
+.filters__title {
+  font-size: var(--text-lg);
+}
+
+.filters__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters__fieldset legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.filters__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .filters__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.filters__date {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.filters__date .input {
+  min-width: 0;
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.filters__value {
+  float: right;
+  font-weight: 700;
+  color: var(--brand-700);
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon__icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.input-icon .input {
+  padding-left: 2.4rem;
+}
+
+.events-results {
+  min-width: 0;
+}
+
+.events-results__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.events-results__count {
+  font-size: var(--text-lg);
+}
+
+.events-results__sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.events-results__sort .select {
+  width: auto;
+  min-width: 210px;
+}

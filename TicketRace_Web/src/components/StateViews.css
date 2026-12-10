@@ -1,0 +1,127 @@
+.spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+  vertical-align: middle;
+}
+
+.spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.spinner--md {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+  color: var(--brand-500);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeleton {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 37%, var(--gray-100) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0 50%;
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.state--compact {
+  padding: var(--space-7) var(--space-4);
+}
+
+.state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brand-50);
+  color: var(--brand-600);
+}
+
+.state--compact .state__icon {
+  width: 44px;
+  height: 44px;
+}
+
+.state--error {
+  border-style: solid;
+  border-color: #fecaca;
+}
+
+.state--error .state__icon {
+  background: var(--danger-100);
+  color: var(--danger-700);
+}
+
+.state__title {
+  font-size: var(--text-lg);
+}
+
+.state__body {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.state__action {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.not-supported {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--gray-50);
+  font-size: var(--text-sm);
+}
+
+.not-supported__icon {
+  margin-top: 2px;
+  color: var(--color-text-subtle);
+}
+
+.not-supported__title {
+  font-weight: 600;
+}
+
+.not-supported__body {
+  color: var(--color-text-muted);
+}

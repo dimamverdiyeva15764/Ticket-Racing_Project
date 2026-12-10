@@ -1,0 +1,15 @@
+diff --git a/application/contracts/CONFIG.md b/application/contracts/CONFIG.md
+index 9607070..7324377 100644
+--- a/application/contracts/CONFIG.md
++++ b/application/contracts/CONFIG.md
+@@ -20,6 +20,10 @@ All settings come from environment variables. Docker Compose reads them from `ap
+ | `SAGA_MAX_ATTEMPTS` | 5 | order | Resends before compensation / NEEDS_ATTENTION |
+ | `SAGA_RECOVERY_INTERVAL_S` | 1 | order | Recovery loop period |
+ | `SWEEP_INTERVAL_S` | 5 | inventory | Expired-hold sweeper period (LIV-1) |
++| `PAYMENT_PROVIDER_URL` | `http://payment-provider-mock:9000` | payment | Base URL of the (simulated) payment provider (FR-05) |
++| `PAYMENT_PROVIDER_TIMEOUT_S` | 3 | payment | Timeout per provider call; below SAGA_STEP_TIMEOUT_S so a resend never overlaps a live call for long |
++| `PAYMENT_CIRCUIT_THRESHOLD` / `PAYMENT_CIRCUIT_COOLDOWN_S` | 5 / 10 | payment | Circuit breaker: open after N consecutive provider failures, retry after the cooldown |
++| `PAYMENT_MAX_CONCURRENCY` | 32 | payment | Most provider calls in flight per replica (commands are acked after T1, so this bounds the work) |
+ | `OUTBOX_POLL_MS` | 500 | all services | Outbox relay safety-net poll |
+ | `CONSUMER_PREFETCH` | 10 | all services | AMQP prefetch |
+ | `CRASH_AT` | *(empty)* | all services | Test-only crash point, e.g. `after_commit_before_publish`, `after_commit_before_ack` |

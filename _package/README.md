@@ -1,28 +1,34 @@
-# Dilara Imamverdiyeva – Phase 3 (continuation of the Phase 2 package) (API layer)
+# Habib Hasanov – Phase 3 (continuation of the Phase 2 package) (messaging, configuration, deployment, integration)
 
-**Area (from Phase 2 ownership):** API layer: order endpoints, idempotency, NGINX gateway, OpenAPI contract, end-to-end and unit tests.
+**Area (from Phase 2 ownership):** reliable messaging library, RabbitMQ, configuration, Docker Compose, test infrastructure, integration and reporting. The ownership rules also give Habib every file not matched by another rule.
 
 ## Phase 3 changes in this area
 
 **Modified**
 
-- `order_service/orders_api.py`:
-  - New `POST /orders/{id}/confirm`, which pays for a held order. It requires an Idempotency-Key and the order's owner (403 otherwise). It accepts only tokenized test methods (`pm_card_*`, 422 otherwise). It returns 409 `PAYMENT_METHOD_MISMATCH` or `NOT_CONFIRMABLE` where those apply, and 200 with the final state or 202 `PAYING`.
-  - New `GET /orders` (the buyer's own orders).
-  - Order responses now include `amount_cents`, `payment_method` and timestamps.
-- `order_service/waiters.py`: `order_dict()` and `list_orders()`; new order columns.
-- `gateway/nginx.conf`:
-  - new `payment_service` upstream and `/payments` route;
-  - `/events/{id}` route;
-  - `/metrics` and `/health` return 404 (internal endpoints are no longer public).
-- `contracts/openapi.yaml`: confirm, `/payments`, `GET /orders`, `/events/{id}` and the new schemas.
-- `tests/e2e/test_e2e_flows.py`: removed `test_confirm_is_backlog`, because confirm is now implemented.
+- `docker-compose.yml`: payment-service gets `PAYMENT_PROVIDER_URL`; NGINX now waits for a healthy payment-service. Habib owns the file, but under Task_Distribution.docx §3.2 the service blocks belong to their container owners: the payment-service block is Vusat's and the nginx block is Dilara's.
+- `.env.example`: optional payment settings (`PAYMENT_PROVIDER_TIMEOUT_S`, circuit breaker, `PAYMENT_MAX_CONCURRENCY`). It contains no secrets.
+- `contracts/CONFIG.md`: the new `PAYMENT_*` variables.
+- `contracts/MESSAGES.md`: payment and seat-lock messages marked as implemented.
 
-**New:** none. The payment tests `test_e2e_payment.py` and `test_unit_payment.py` sit in Dilara's test folders under the script rules, but they check FR-05. Task_Distribution.docx §3.2 gives an end-to-end test to the owner of the feature it checks, so they are owned by Vusat and included here as shared.
+**New: frontend `TicketRace_Web/`** (outside the repository; placed in this package) (React 19, Vite, TypeScript)
 
-**Dependencies in `_package/dependencies/` (Vusat's or Habib's area):** `saga.py`, `order_service/main.py`, `payments.py`, `provider.py`, `MESSAGES.md`, `test_e2e_payment.py`, `test_unit_payment.py`, `tests/conftest.py`, `tests/__init__.py`, `pytest.ini`. The full list with owners is in `DEPENDENCIES.md`. The confirm endpoint starts the saga, these files show what happens after it, and the tests check the endpoint (e.g. the 422 / 400 / 403 / 401 / 409 confirm rules).
+- **Pages:** home, discovery with filters, event details with a live seat map, checkout with payment states, account (bookings, booking details, payment history), organizer console.
+- **API client:** one centralized client that makes real API calls only.
+- **Ownership:** no document assigns the frontend to anyone. It is placed here because the ownership rules give Habib all unmatched files, and because it was built in Habib's workspace. **The team should confirm this.**
+- `node_modules/` and `dist/` are excluded; run `npm install` to restore dependencies.
+- In this copy, `scripts/seed.mjs` has its built-in demo password removed: set `DEMO_PASSWORD` before running it. The README and `RUN_LOCALLY.md` wording was adjusted to match.
+
+**New: Phase 3 docs and evidence `phase-3/`** (continues the `phase-2/` folder; source `Hub\TicketRace_FullStack`)
+
+- `README.md`, `RUN_LOCALLY.md` (step-by-step local run guide), `ARCHITECTURE.md`, `TEST_RESULTS.md`, `STATUS.md` (remaining issues).
+- `evidence/pytest_output.txt`: the 62-passed run from 6 Dec; `evidence/pytest_output_phase3_final.txt`: the run against the packaged Phase 3 tree.
+
+**Dependencies in `_package/dependencies/` (Dilara's area):** `openapi.yaml`, `nginx.conf` (the frontend uses these routes). The full list with owners is in `DEPENDENCIES.md`.
 
 **Phase 2 foundation:** every file tagged `[P2-UNCHANGED]` in `_package/MY_FILES.txt` (the student's Phase 2 work, carried forward unchanged and byte-identical to the Phase 2 baseline `main`). Files from other students' areas are in `_package/dependencies/`.
+
+**Note:** the messaging library itself (outbox, inbox, consumer) did **not** change in Phase 3. The payment flow reuses it unchanged.
 
 ## How this package is organised (same format as the Phase 2 team package)
 

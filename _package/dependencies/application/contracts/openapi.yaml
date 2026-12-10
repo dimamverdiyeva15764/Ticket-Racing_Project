@@ -1,0 +1,298 @@
+openapi: 3.1.0
+info:
+  title: TicketRace HTTP API
+  version: 0.2.0
+  description: >
+    All requests go through NGINX on port 8080. State-changing requests need
+    `Authorization: Bearer <JWT>`. Order-creating and order-changing requests need
+    `Idempotency-Key: <UUID>`; a client that retries MUST reuse the same key.
+    `x-status` marks what exists in the Phase 2 baseline (implemented) and what is in the backlog.
+servers:
+  - url: http://localhost:8080
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: {type: string, format: uuid}
+  schemas:
+    Error:
+      type: object
+      required: [error, message, request_id]
+      properties:
+        error: {type: string, description: "code from ERRORS.md"}
+        message: {type: string}
+        request_id: {type: string}
+    Credentials:
+      type: object
+      required: [username, password]
+      properties:
+        username: {type: string, pattern: "^[a-z0-9_]{3,32}$"}
+        password: {type: string, minLength: 8, maxLength: 128}
+    Registration:
+      allOf:
+        - $ref: "#/components/schemas/Credentials"
+        - type: object
+          required: [role]
+          properties:
+            role: {type: string, enum: [buyer, organizer]}
+    Token:
+      type: object
+      properties:
+        access_token: {type: string}
+        token_type: {type: string, const: bearer}
+        expires_in: {type: integer, const: 1800}
+    EventCreate:
+      type: object
+      required: [name, starts_at, sale_opens_at, sections]
+      properties:
+        name: {type: string, maxLength: 200}
+        venue: {type: string, maxLength: 200}
+        description: {type: [string, "null"], maxLength: 2000}
+        category: {type: [string, "null"], enum: [concert, sports, theatre, comedy, conference, festival, other, null]}
+        image_url: {type: [string, "null"], maxLength: 500, pattern: "^https://"}
+        starts_at: {type: string, format: date-time}
+        sale_opens_at: {type: string, format: date-time}
+        sections:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items:
+            type: object
+            required: [section, seat_count, price_cents]
+            properties:
+              section: {type: string, pattern: "^[A-Za-z0-9_-]{1,16}$"}
+              seat_count: {type: integer, minimum: 1, maximum: 50}
+              price_cents: {type: integer, minimum: 0}
+    Event:
+      type: object
+      properties:
+        event_id: {type: string, format: uuid}
+        name: {type: string}
+        venue: {type: string}
+        description: {type: [string, "null"]}
+        category: {type: [string, "null"]}
+        image_url: {type: [string, "null"]}
+        created_by: {type: string}
+        starts_at: {type: string, format: date-time}
+        sale_opens_at: {type: string, format: date-time}
+        sections:
+          type: array
+          items:
+            type: object
+            properties:
+              section: {type: string}
+              seat_count: {type: integer}
+              price_cents: {type: integer}
+              available: {type: integer, description: "free now (incl. expired holds)"}
+              held: {type: integer, description: "held or being paid for"}
+              sold: {type: integer}
+    SeatMap:
+      type: object
+      properties:
+        event_id: {type: string, format: uuid}
+        section: {type: string}
+        seats:
+          type: array
+          items:
+            type: object
+            properties:
+              seat_no: {type: integer}
+              status: {type: string, enum: [AVAILABLE, HELD, SOLD], description: "PAYING is shown as HELD; an expired HELD as AVAILABLE"}
+    OrderCreate:
+      type: object
+      required: [event_id, section]
+      properties:
+        event_id: {type: string, format: uuid}
+        section: {type: string}
+        seat_no: {type: [integer, "null"], minimum: 1, maximum: 50}
+        best_available: {type: boolean, default: false, description: "required true when seat_no is null"}
+    Order:
+      type: object
+      properties:
+        order_id: {type: string, format: uuid}
+        status: {type: string, enum: [PENDING, HELD, PAYING, CONFIRMED, REJECTED, CANCELLED, EXPIRED, UNDER_REVIEW]}
+        event_id: {type: string, format: uuid}
+        section: {type: string}
+        seat_no: {type: [integer, "null"]}
+        expires_at: {type: [string, "null"], format: date-time}
+        reason: {type: [string, "null"]}
+        amount_cents: {type: [integer, "null"], description: "set when payment starts; price comes from inventory"}
+        payment_method: {type: [string, "null"]}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+security:
+  - bearer: []
+paths:
+  /auth/register:
+    post:
+      x-status: implemented
+      x-requirements: [FR-01, SAF-4]
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/Registration"}}}}
+      responses:
+        "201": {description: created}
+        "409": {description: USERNAME_TAKEN}
+        "422": {description: VALIDATION_ERROR}
+  /auth/login:
+    post:
+      x-status: implemented
+      x-requirements: [FR-01, SEC-1]
+      security: []
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/Credentials"}}}}
+      responses:
+        "200": {description: token, content: {application/json: {schema: {$ref: "#/components/schemas/Token"}}}}
+        "401": {description: INVALID_CREDENTIALS}
+  /events:
+    get:
+      x-status: implemented
+      x-requirements: [FR-03]
+      security: []
+      responses:
+        "200": {description: list of events, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Event"}}}}}
+    post:
+      x-status: implemented
+      x-requirements: [FR-02, SEC-1]
+      x-role: organizer
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/EventCreate"}}}}
+      responses:
+        "201": {description: "{event_id}"}
+        "401": {description: UNAUTHENTICATED}
+        "403": {description: FORBIDDEN}
+        "422": {description: VALIDATION_ERROR}
+  /events/{event_id}:
+    get:
+      x-status: implemented
+      x-requirements: [FR-03]
+      security: []
+      description: "One event with live per-section counts (available, held, sold)."
+      parameters: [{name: event_id, in: path, required: true, schema: {type: string, format: uuid}}]
+      responses:
+        "200": {description: event, content: {application/json: {schema: {$ref: "#/components/schemas/Event"}}}}
+        "404": {description: NOT_FOUND}
+  /events/{event_id}/seats:
+    get:
+      x-status: implemented
+      x-requirements: [FR-03, PERF-1]
+      security: []
+      parameters:
+        - {name: event_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: section, in: query, required: true, schema: {type: string}}
+      responses:
+        "200": {description: seat map, content: {application/json: {schema: {$ref: "#/components/schemas/SeatMap"}}}}
+        "404": {description: NOT_FOUND}
+  /events/{event_id}/summary:
+    get:
+      x-status: backlog
+      x-requirements: [FR-07]
+      x-role: organizer
+      responses:
+        "200": {description: "per section: sold, held, available"}
+  /orders:
+    post:
+      x-status: implemented
+      x-requirements: [FR-04, SAF-1, LIV-2]
+      x-role: buyer
+      description: >
+        Creates an order and starts the purchase Saga (step RESERVING). The API waits up to
+        ORDER_WAIT_SECONDS (5 s) for the hold result. Repeating the request with the same
+        Idempotency-Key returns the same order; the same key with a different body gives 422.
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody: {required: true, content: {application/json: {schema: {$ref: "#/components/schemas/OrderCreate"}}}}
+      responses:
+        "200": {description: "HELD (seat_no, expires_at)", content: {application/json: {schema: {$ref: "#/components/schemas/Order"}}}}
+        "202": {description: "PENDING: outcome not known within 5 s; poll GET /orders/{id} or retry with the same key"}
+        "409": {description: SEAT_UNAVAILABLE}
+        "422": {description: "VALIDATION_ERROR or IDEMPOTENCY_KEY_REUSED"}
+        "429": {description: "SALES_BUSY (admission control – backlog FR-11)"}
+        "503": {description: SALES_PAUSED}
+    get:
+      x-status: implemented
+      x-requirements: [FR-05]
+      x-role: buyer
+      description: "The caller's own orders, newest first (max 100)."
+      responses:
+        "200": {description: list of orders, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Order"}}}}}
+  /orders/{order_id}:
+    get:
+      x-status: implemented
+      x-requirements: [FR-04, LIV-2]
+      x-role: buyer (owner)
+      responses:
+        "200": {description: order, content: {application/json: {schema: {$ref: "#/components/schemas/Order"}}}}
+        "403": {description: FORBIDDEN}
+        "404": {description: NOT_FOUND}
+    delete:
+      x-status: implemented
+      x-requirements: [FR-06]
+      x-role: buyer (owner)
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      responses:
+        "200": {description: "CANCELLED (released); repeating gives the same answer"}
+        "202": {description: "release in progress"}
+        "403": {description: FORBIDDEN}
+        "409": {description: NOT_RELEASABLE}
+  /orders/{order_id}/confirm:
+    post:
+      x-status: implemented
+      x-requirements: [FR-05, SAF-2, SAF-3]
+      x-role: buyer (owner)
+      description: >
+        Pays for a HELD order: the Saga locks the seat (HELD -> PAYING, price read by inventory),
+        authorises the payment (payment key = order_id, so a repeated request never charges twice) and
+        sells the seat. Waits up to ORDER_WAIT_SECONDS for a final state. Repeating the request returns
+        the current state. A declined payment ends as CANCELLED with reason PAYMENT_DECLINED (seat released).
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payment_method]
+              properties:
+                payment_method: {type: string, enum: [pm_card_visa, pm_card_mastercard, pm_card_declined],
+                                 description: "tokenised test payment method of the simulated provider – never card data"}
+      responses:
+        "200": {description: "final state: CONFIRMED, CANCELLED (reason PAYMENT_DECLINED / PAYMENT_TIMEOUT), EXPIRED or UNDER_REVIEW",
+                content: {application/json: {schema: {$ref: "#/components/schemas/Order"}}}}
+        "202": {description: "PAYING: still in progress; poll GET /orders/{id}"}
+        "400": {description: IDEMPOTENCY_KEY_MISSING}
+        "403": {description: FORBIDDEN}
+        "404": {description: NOT_FOUND}
+        "409": {description: "NOT_CONFIRMABLE (hold expired, released or never held)"}
+        "422": {description: "VALIDATION_ERROR (unknown payment_method)"}
+        "503": {description: SALES_PAUSED}
+  /payments:
+    get:
+      x-status: implemented
+      x-requirements: [FR-05]
+      x-role: buyer
+      description: "The caller's own payments, newest first (max 100). Served by payment-service."
+      responses:
+        "200": {description: "[{payment_key, order_id, amount_cents, status: PENDING|AUTHORISED|DECLINED|UNKNOWN|VOIDED, payment_method, created_at, updated_at}]"}
+        "401": {description: UNAUTHENTICATED}
+  /kv/{namespace}/{key}:
+    put:
+      x-status: backlog
+      x-requirements: [FR-08, SAF-6]
+      responses: {"200": {description: "{version}"}, "412": {description: VERSION_MISMATCH}}
+    get:
+      x-status: backlog
+      x-requirements: [FR-08]
+      responses: {"200": {description: "{value, version}"}, "404": {description: NOT_FOUND}}
+    delete:
+      x-status: backlog
+      x-requirements: [FR-08]
+      responses: {"204": {description: deleted}, "412": {description: VERSION_MISMATCH}}
+  /health:
+    get:
+      x-status: implemented
+      security: []
+      description: "Every service exposes /health (used by Docker health checks) and /metrics (Prometheus)."
+      responses:
+        "200": {description: "{status, service, instance, db, broker}"}
+        "503": {description: dependency down}

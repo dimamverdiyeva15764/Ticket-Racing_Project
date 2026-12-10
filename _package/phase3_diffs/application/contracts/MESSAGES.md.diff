@@ -1,0 +1,33 @@
+diff --git a/application/contracts/MESSAGES.md b/application/contracts/MESSAGES.md
+index c970654..8524d62 100644
+--- a/application/contracts/MESSAGES.md
++++ b/application/contracts/MESSAGES.md
+@@ -41,10 +41,10 @@ Every body contains `"saga_id"`, `"step"` and `"attempt"` (commands and replies)
+ |---|---|---|---|
+ | `ReserveSeat` | inventory | `{saga_id, step: "RESERVE", attempt, order_id, username, event_id, section, seat_no \| null, best_available, hold_seconds}` | implemented |
+ | `ReleaseSeat` | inventory | `{saga_id, step: "RELEASE", attempt, order_id, event_id, section, seat_no}` | implemented |
+-| `LockSeatForPayment` | inventory | `{saga_id, step: "LOCK", attempt, order_id, event_id, section, seat_no}` | backlog (FR-05) |
+-| `ConfirmSeat` | inventory | `{saga_id, step: "CONFIRM", attempt, order_id, event_id, section, seat_no}` | backlog (FR-05) |
+-| `AuthorisePayment` | payment | `{saga_id, step: "AUTHORISE", attempt, order_id, payment_key, amount_cents}` | backlog (FR-05) |
+-| `VoidPayment` | payment | `{saga_id, step: "VOID", attempt, order_id, payment_key}` | backlog (FR-05) |
++| `LockSeatForPayment` | inventory | `{saga_id, step: "LOCK", attempt, order_id, event_id, section, seat_no}` | implemented (FR-05) |
++| `ConfirmSeat` | inventory | `{saga_id, step: "CONFIRM", attempt, order_id, event_id, section, seat_no}` | implemented (FR-05) |
++| `AuthorisePayment` | payment | `{saga_id, step: "AUTHORISE", attempt, order_id, payment_key, amount_cents, payment_method, username}` | implemented (FR-05) |
++| `VoidPayment` | payment | `{saga_id, step: "VOID", attempt, order_id, payment_key}` | implemented (FR-05) |
+ 
+ ## Replies (`tr.replies`, routing key `order`)
+ 
+@@ -54,8 +54,11 @@ Every body contains `"saga_id"`, `"step"` and `"attempt"` (commands and replies)
+ | `SeatUnavailable` | `{reason}` | implemented |
+ | `SeatReleased` | `{released: bool}` (`false` = the seat was no longer held by this order; still a success) | implemented |
+ | `CommandRejected` | `{reason}` – e.g. `NOT_IMPLEMENTED`, `INVALID_COMMAND` | implemented |
+-| `SeatLocked`, `HoldExpired`, `SeatConfirmed`, `ConfirmFailed` | see `docs/design/SAGA.md` | backlog |
+-| `PaymentAuthorised`, `PaymentDeclined`, `PaymentUnknown`, `PaymentVoided` | `{payment_key, status}` | backlog |
++| `SeatLocked` | `{seat_no, amount_cents}` (price read by inventory) | implemented |
++| `SeatLockFailed` | `{reason: "HOLD_EXPIRED"}` | implemented |
++| `SeatConfirmed` | `{seat_no}` | implemented |
++| `ConfirmFailed` | `{reason}` – seat not PAYING for this order (permanent) | implemented |
++| `PaymentAuthorised`, `PaymentDeclined`, `PaymentUnknown`, `PaymentVoided` | `{payment_key, status}` (+ `reason` for PaymentUnknown) | implemented |
+ 
+ ## Events (`tr.events`)
+ 
